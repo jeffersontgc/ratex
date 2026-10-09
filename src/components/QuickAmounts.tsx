@@ -2,13 +2,14 @@
 
 import React from 'react'
 import { useConverterStore } from '../store/useConverterStore'
-import { QUICK_AMOUNTS_LIST, UI_TEXTS } from '../utils/data'
+import { QUICK_AMOUNTS_LIST } from '../utils/data'
+import { RotateCcw, Plus } from 'lucide-react'
 
 export interface QuickAmountsProps {
   className?: string
 }
 
-const QuickAmounts = ({ className = '' }: QuickAmountsProps): React.JSX.Element => {
+const QuickAmounts: React.FC<QuickAmountsProps> = ({ className = '' }) => {
   const amount = useConverterStore((state) => state.amount)
   const setAmount = useConverterStore((state) => state.setAmount)
 
@@ -16,12 +17,20 @@ const QuickAmounts = ({ className = '' }: QuickAmountsProps): React.JSX.Element 
     setAmount(val)
   }
 
+  const handleAddAmount = (delta: number): void => {
+    setAmount(Math.max(1, (amount || 0) + delta))
+  }
+
+  const handleReset = (): void => {
+    setAmount(100)
+  }
+
   return (
-    <div className={`flex flex-wrap items-center gap-2 ${className}`}>
-      <span className="text-[12px] font-medium text-[var(--gp-ink-3)]">
-        {UI_TEXTS.quickAmountsLabel}
-      </span>
-      <div className="flex flex-wrap gap-1.5">
+    <div className={`flex flex-wrap items-center justify-between gap-2.5 ${className}`}>
+      <div className="flex flex-wrap items-center gap-1.5">
+        <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--gp-ink-3)] mr-1">
+          Montos:
+        </span>
         {QUICK_AMOUNTS_LIST.map((val: number): React.JSX.Element => {
           const isSelected = amount === val
           return (
@@ -29,16 +38,42 @@ const QuickAmounts = ({ className = '' }: QuickAmountsProps): React.JSX.Element 
               key={val}
               type="button"
               onClick={(): void => handleSelectAmount(val)}
-              className={`rounded-[8px] px-2.5 py-1 text-xs font-semibold tabular-nums transition-colors ${
+              className={`cursor-pointer rounded-lg px-2.5 py-1 text-xs font-semibold tabular-nums transition-all ${
                 isSelected
-                  ? 'bg-[var(--gp-primary)] text-white'
-                  : 'border border-[var(--gp-line)] bg-[var(--gp-canvas)] text-[var(--gp-ink-2)] hover:border-[var(--gp-line-strong)] hover:text-[var(--gp-ink)]'
+                  ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-500/30'
+                  : 'border border-[var(--gp-line)] bg-[var(--gp-surface)] text-[var(--gp-ink-2)] hover:border-indigo-500/40 hover:bg-[var(--gp-elevated)] hover:text-white'
               }`}
             >
               ${new Intl.NumberFormat('en-US').format(val)}
             </button>
           )
         })}
+      </div>
+
+      {/* Delta quick adjustments */}
+      <div className="flex items-center gap-1">
+        <button
+          type="button"
+          onClick={() => handleAddAmount(50)}
+          className="flex cursor-pointer items-center gap-0.5 rounded-lg border border-[var(--gp-line)] bg-[var(--gp-canvas)] px-2 py-1 text-[11px] font-medium text-[var(--gp-ink-2)] hover:border-[var(--gp-line-strong)] hover:text-white"
+        >
+          <Plus className="h-3 w-3" /> 50
+        </button>
+        <button
+          type="button"
+          onClick={() => handleAddAmount(100)}
+          className="flex cursor-pointer items-center gap-0.5 rounded-lg border border-[var(--gp-line)] bg-[var(--gp-canvas)] px-2 py-1 text-[11px] font-medium text-[var(--gp-ink-2)] hover:border-[var(--gp-line-strong)] hover:text-white"
+        >
+          <Plus className="h-3 w-3" /> 100
+        </button>
+        <button
+          type="button"
+          onClick={handleReset}
+          title="Restablecer monto a $100"
+          className="flex cursor-pointer items-center gap-1 rounded-lg border border-[var(--gp-line)] bg-[var(--gp-canvas)] px-2 py-1 text-[11px] font-medium text-[var(--gp-ink-3)] hover:text-rose-400 hover:border-rose-500/30"
+        >
+          <RotateCcw className="h-3 w-3" />
+        </button>
       </div>
     </div>
   )

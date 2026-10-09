@@ -14,6 +14,12 @@ const SIZE_CLASSES: Record<string, string> = {
   lg: 'h-6 w-8',
 }
 
+const DIMENSIONS: Record<string, { width: number; height: number }> = {
+  sm: { width: 20, height: 16 },
+  md: { width: 28, height: 20 },
+  lg: { width: 32, height: 24 },
+}
+
 const FlagIcon = ({
   countryCode,
   alt = '',
@@ -22,11 +28,14 @@ const FlagIcon = ({
 }: FlagIconProps): React.JSX.Element => {
   const src = `${FLAG_ICONS_BASE_URL}/${countryCode.toLowerCase()}.svg`
   const sizeClass = SIZE_CLASSES[size] ?? SIZE_CLASSES['md']
+  const dims = DIMENSIONS[size] ?? DIMENSIONS['md']!
 
   return (
     <img
       src={src}
-      alt={alt || countryCode.toUpperCase()}
+      alt={alt ? `Bandera de ${alt}` : `Bandera de ${countryCode.toUpperCase()}`}
+      width={dims.width}
+      height={dims.height}
       className={`inline-block rounded-[3px] object-cover ${sizeClass} ${className}`}
       loading="lazy"
       draggable={false}

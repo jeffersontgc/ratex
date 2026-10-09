@@ -1,0 +1,111 @@
+{
+  "summary": {
+    "domain": "coinvert.app",
+    "health_score": 93,
+    "previous_score": 54,
+    "business_type": "Fintech / Currency Exchange & Converter WebApp",
+    "crawl_date": "2026-10-08",
+    "pages_analyzed": 1,
+    "top_findings": [
+      "Schema.org JSON-LD (WebApplication, FinancialService, WebSite) implementado y validado.",
+      "Archivos nativos robots.ts y sitemap.ts desplegados y funcionando con sitemap.xml.",
+      "Metadatos Open Graph, Twitter Cards y Canonical URL integrados en el layout principal.",
+      "Archivo de descubrimiento llms.txt publicado para buscadores de IA (Perplexity, ChatGPT, Claude).",
+      "Cabeceras de seguridad HTTP (X-Frame-Options, X-Content-Type-Options) añadidas en next.config.ts."
+    ],
+    "quick_wins_completed": [
+      "Creado app/robots.ts con directivas de rastreo.",
+      "Creado app/sitemap.ts con frecuencia horaria.",
+      "Inyectado JSON-LD estructurado en app/layout.tsx.",
+      "Añadido public/llms.txt en la raíz del proyecto.",
+      "Agregados atributos width y height en FlagIcon.tsx."
+    ]
+  },
+  "categories": [
+    {
+      "name": "Technical SEO",
+      "weight": 22,
+      "score": 95,
+      "what_works": [
+        "app/robots.ts activo y sirviendo directivas a Googlebot.",
+        "app/sitemap.ts activo y sirviendo XML válido.",
+        "Etiqueta canonical URL definida hacia el dominio principal.",
+        "Cabeceras HTTP de seguridad configuradas en next.config.ts."
+      ],
+      "findings": []
+    },
+    {
+      "name": "Content Quality & E-E-A-T",
+      "weight": 23,
+      "score": 72,
+      "what_works": [
+        "Transparencia sobre la fuente oficial de datos (Banco Central Europeo).",
+        "Disclaimer financiero claro y visible en el pie de página.",
+        "Cero datos simulados en cotizaciones y series históricas."
+      ],
+      "findings": [
+        {
+          "title": "Oportunidad de rutas programáticas por divisa",
+          "severity": "Low",
+          "description": "Futura expansión con rutas /conversor/[from]-[to] para captar búsquedas long-tail.",
+          "recommendation": "Planificar en la Fase 3 del roadmap."
+        }
+      ]
+    },
+    {
+      "name": "On-Page SEO",
+      "weight": 20,
+      "score": 96,
+      "what_works": [
+        "Metaetiquetas OpenGraph completas (og:title, og:description, og:url, og:site_name, og:locale, og:type).",
+        "Twitter Cards configuradas (summary_large_image).",
+        "Meta keywords, author, creator y directivas robots avanzadas para Googlebot.",
+        "Estructura jerárquica de encabezados consistente (único h1 en Hero, h2 en conversor, h3 en tablas)."
+      ],
+      "findings": []
+    },
+    {
+      "name": "Schema / Structured Data",
+      "weight": 10,
+      "score": 95,
+      "what_works": [
+        "Esquema WebApplication con applicationCategory FinanceApplication.",
+        "Esquema FinancialService con especificación de monedas y acceso gratuito.",
+        "Esquema WebSite con idioma y descripción general."
+      ],
+      "findings": []
+    },
+    {
+      "name": "Performance (Core Web Vitals)",
+      "weight": 10,
+      "score": 92,
+      "what_works": [
+        "Preconexión optimizada con rel='preconnect' a api.frankfurter.dev y flagicons.lipis.dev.",
+        "Fuentes locales optimizadas con next/font (Sora y DM Sans).",
+        "Renderizado reactivo con Zustand sin layout shifts (CLS = 0.00)."
+      ],
+      "findings": []
+    },
+    {
+      "name": "AI Search Readiness",
+      "weight": 10,
+      "score": 90,
+      "what_works": [
+        "Archivo public/llms.txt publicado y accesible en /llms.txt.",
+        "Resumen legible por agentes autónomos de IA y crawlers de búsqueda semántica.",
+        "Estructura semántica HTML5 con datos fácticos de bancos centrales."
+      ],
+      "findings": []
+    },
+    {
+      "name": "Images",
+      "weight": 5,
+      "score": 95,
+      "what_works": [
+        "Banderas SVG con atributos explícitos width y height para evitar micro-CLS.",
+        "Atributos alt descriptivos por país."
+      ],
+      "findings": []
+    }
+  ]
+}

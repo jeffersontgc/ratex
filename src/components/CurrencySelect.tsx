@@ -25,22 +25,22 @@ const OPTIONS: CurrencyOption[] = CURRENCY_INFO_LIST.map((currency) => ({
   currency,
 }))
 
-// GoalsPay Tokens for React-Select
+// Modern Apex tokens for React-Select
 const customStyles: StylesConfig<CurrencyOption, false> = {
   control: (base, state) => ({
     ...base,
-    backgroundColor: '#111827', // --gp-surface
-    borderColor: state.isFocused ? '#7b93ff' : '#273142', // --gp-link : --gp-line
-    borderRadius: '14px', // radius-control
-    minHeight: '52px',
+    backgroundColor: '#07090e', // --gp-canvas
+    borderColor: state.isFocused ? '#6366f1' : '#1c263a',
+    borderRadius: '16px',
+    minHeight: '56px',
     paddingLeft: '4px',
-    boxShadow: state.isFocused ? '0 0 0 2px rgba(123, 147, 255, 0.25)' : 'none',
+    boxShadow: state.isFocused ? '0 0 0 3px rgba(99, 102, 241, 0.25)' : 'none',
     '&:hover': {
-      borderColor: state.isFocused ? '#7b93ff' : '#3a4658',
+      borderColor: state.isFocused ? '#6366f1' : '#2a3a54',
     },
     cursor: state.isDisabled ? 'not-allowed' : 'pointer',
     opacity: state.isDisabled ? 0.5 : 1,
-    transition: 'border-color 0.15s ease, box-shadow 0.15s ease',
+    transition: 'all 0.2s ease',
   }),
   valueContainer: (base) => ({
     ...base,
@@ -48,86 +48,86 @@ const customStyles: StylesConfig<CurrencyOption, false> = {
   }),
   singleValue: (base) => ({
     ...base,
-    color: '#f6f8fb', // --gp-ink
+    color: '#f8fafc',
     margin: 0,
   }),
   input: (base) => ({
     ...base,
-    color: '#f6f8fb',
+    color: '#f8fafc',
     margin: 0,
     padding: 0,
     fontFamily: 'var(--font-dm-sans), sans-serif',
   }),
   placeholder: (base) => ({
     ...base,
-    color: '#8a96a8', // --gp-ink-placeholder
+    color: '#64748b',
     fontSize: '0.875rem',
   }),
   menu: (base) => ({
     ...base,
-    backgroundColor: '#111827', // --gp-surface
-    border: '1px solid #273142', // --gp-line
-    borderRadius: '14px',
-    boxShadow: '0 12px 32px -8px rgba(0, 0, 0, 0.5)',
+    backgroundColor: '#0e131f',
+    border: '1px solid #1c263a',
+    borderRadius: '16px',
+    boxShadow: '0 20px 40px -10px rgba(0, 0, 0, 0.7)',
     padding: '6px',
-    zIndex: 60,
+    zIndex: 70,
     overflow: 'hidden',
   }),
   menuList: (base) => ({
     ...base,
-    maxHeight: '260px',
+    maxHeight: '280px',
     padding: '2px 0',
     '&::-webkit-scrollbar': {
       width: '6px',
     },
     '&::-webkit-scrollbar-thumb': {
-      backgroundColor: '#273142',
+      backgroundColor: '#1c263a',
       borderRadius: '999px',
     },
   }),
   option: (base, state) => ({
     ...base,
     backgroundColor: state.isSelected
-      ? '#1e2a5a' // --gp-tag-blue
+      ? 'rgba(99, 102, 241, 0.2)'
       : state.isFocused
-      ? '#1f2937' // --gp-elevated
+      ? '#151d30'
       : 'transparent',
-    color: state.isSelected ? '#7b93ff' : '#f6f8fb',
+    color: state.isSelected ? '#818cf8' : '#f8fafc',
     borderRadius: '10px',
     margin: '2px 2px',
     width: 'calc(100% - 4px)',
     cursor: 'pointer',
     padding: '8px 12px',
     fontFamily: 'var(--font-dm-sans), sans-serif',
-    transition: 'background-color 0.12s ease',
+    transition: 'background-color 0.15s ease',
   }),
   indicatorSeparator: () => ({
     display: 'none',
   }),
   dropdownIndicator: (base, state) => ({
     ...base,
-    color: state.isFocused ? '#7b93ff' : '#8a96a8',
+    color: state.isFocused ? '#818cf8' : '#8292a8',
     padding: '8px 12px',
     '&:hover': {
-      color: '#f6f8fb',
+      color: '#f8fafc',
     },
     transition: 'color 0.15s ease',
   }),
   noOptionsMessage: (base) => ({
     ...base,
-    color: '#8a96a8',
+    color: '#8292a8',
     fontSize: '0.875rem',
     padding: '12px',
   }),
 }
 
-const CurrencySelect = ({
+const CurrencySelect: React.FC<CurrencySelectProps> = ({
   id,
   label,
   value,
   onChange,
   disabled = false,
-}: CurrencySelectProps): React.JSX.Element => {
+}) => {
   const [mounted, setMounted] = React.useState(false)
 
   React.useEffect(() => {
@@ -174,7 +174,7 @@ const CurrencySelect = ({
     <div className="flex flex-col gap-1.5">
       <label
         htmlFor={id}
-        className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[var(--gp-ink-2)]"
+        className="text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--gp-ink-3)]"
       >
         {label}
       </label>
@@ -199,7 +199,7 @@ const CurrencySelect = ({
                     alt={option.currency.country}
                     size="md"
                   />
-                  <span className="font-display font-bold text-sm text-[var(--gp-ink)]">
+                  <span className="font-display font-bold text-base text-white">
                     {option.currency.code}
                   </span>
                   <span className="hidden sm:inline text-xs text-[var(--gp-ink-2)] truncate max-w-[130px]">
@@ -220,7 +220,7 @@ const CurrencySelect = ({
                     alt={option.currency.country}
                     size="sm"
                   />
-                  <span className="font-display font-semibold text-sm text-[var(--gp-ink)]">
+                  <span className="font-display font-semibold text-sm text-white">
                     {option.currency.code}
                   </span>
                   <span className="text-xs text-[var(--gp-ink-2)] truncate max-w-[140px] sm:max-w-[180px]">
@@ -237,7 +237,7 @@ const CurrencySelect = ({
           noOptionsMessage={() => 'No se encontraron resultados'}
         />
       ) : (
-        <div className="flex h-[52px] w-full items-center justify-between rounded-[14px] border border-[var(--gp-line)] bg-[var(--gp-surface)] px-3.5 py-2 text-sm text-[var(--gp-ink)]">
+        <div className="flex h-[56px] w-full items-center justify-between rounded-[16px] border border-[var(--gp-line)] bg-[#07090e] px-3.5 py-2 text-sm text-[var(--gp-ink)]">
           <div className="flex items-center gap-2.5">
             <FlagIcon
               countryCode={selectedOption.currency.flag}

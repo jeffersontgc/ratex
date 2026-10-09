@@ -3,53 +3,60 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * Tokens del sistema de diseño GoalsPay (MASTER.md)
- * Pure, calm, precise aesthetics. Sin glassmorphism, sin orbes de desenfoque, sin neones.
+ * Modern Apex Fintech Design System
+ * Deep obsidian canvas, luminous accents, glassmorphic elevation, and crisp financial typography.
  */
 :root {
   color-scheme: dark;
 
-  --gp-canvas: #0b0f19;
-  --gp-surface: #111827;
-  --gp-elevated: #1f2937;
-  --gp-surface-muted: #1a2231;
-  --gp-line: #273142;
-  --gp-line-strong: #3a4658;
+  /* Canvas & Surfaces */
+  --gp-canvas: #07090e;
+  --gp-surface: #0e131f;
+  --gp-surface-glass: rgba(14, 19, 31, 0.75);
+  --gp-elevated: #151d30;
+  --gp-surface-muted: #101726;
+  --gp-line: #1c263a;
+  --gp-line-subtle: rgba(255, 255, 255, 0.07);
+  --gp-line-strong: #2a3a54;
 
-  --gp-ink: #f6f8fb;
-  --gp-ink-2: #c7cbd6;
-  --gp-ink-3: #8a96a8;
-  --gp-ink-placeholder: #8a96a8;
+  /* Typography Colors */
+  --gp-ink: #f8fafc;
+  --gp-ink-2: #cbd5e1;
+  --gp-ink-3: #8292a8;
+  --gp-ink-placeholder: #64748b;
 
-  --gp-pulse: #4c6fff;
-  --gp-link: #7b93ff;
-  --gp-primary: #3452e0;
+  /* Brand Accents & Gradients */
+  --gp-pulse: #6366f1;
+  --gp-link: #818cf8;
+  --gp-primary: #4f46e5;
   --gp-on-primary: #ffffff;
-  --gp-primary-hover: #4562ee;
-  --gp-secondary: #f6f8fb;
-  --gp-on-secondary: #111827;
-  --gp-secondary-hover: #e3e8ef;
-  --gp-sun: #ffb547;
-  --gp-danger: #ff6b6f;
+  --gp-primary-hover: #5b54f6;
+  --gp-secondary: #0f172a;
+  --gp-on-secondary: #f8fafc;
+  --gp-secondary-hover: #1e293b;
 
-  --gp-tag-blue: #1e2a5a;
-  --gp-tag-blue-ink: #7b93ff;
-  --gp-tag-sun: #3a2c12;
-  --gp-tag-sun-ink: #ffb547;
-  --gp-tag-error: #3d1719;
-  --gp-tag-error-ink: #ff6b6f;
-  --gp-tag-muted: #273142;
-  --gp-tag-muted-ink: #c7cbd6;
+  /* Status Colors */
+  --gp-emerald: #10b981;
+  --gp-emerald-ink: #34d399;
+  --gp-sun: #f59e0b;
+  --gp-sun-ink: #fbbf24;
+  --gp-danger: #f43f5e;
+  --gp-danger-ink: #fb7185;
 
-  --gp-band: #111827;
-  --gp-on-band: #ffffff;
-  --gp-on-band-2: #c7cbd6;
-  --gp-on-band-accent: #7b93ff;
-  --gp-band-line: #273142;
-  --gp-band-hover: #1f2937;
+  /* Tags & Micro Badges */
+  --gp-tag-blue: rgba(79, 70, 229, 0.15);
+  --gp-tag-blue-ink: #a5b4fc;
+  --gp-tag-sun: rgba(245, 158, 11, 0.15);
+  --gp-tag-sun-ink: #fcd34d;
+  --gp-tag-error: rgba(244, 63, 94, 0.15);
+  --gp-tag-error-ink: #fda4af;
+  --gp-tag-emerald: rgba(16, 185, 129, 0.15);
+  --gp-tag-emerald-ink: #6ee7b7;
+  --gp-tag-muted: #162033;
+  --gp-tag-muted-ink: #94a3b8;
 
   --gp-logo-wordmark: #ffffff;
-  --gp-logo-pulse: #4c6fff;
+  --gp-logo-pulse: #6366f1;
 }
 
 html {
@@ -60,26 +67,57 @@ html {
 body {
   background-color: var(--gp-canvas);
   color: var(--gp-ink);
-  font-family: var(--font-dm-sans), sans-serif;
+  font-family: var(--font-dm-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  background-image: 
+    radial-gradient(at 10% 10%, rgba(99, 102, 241, 0.08) 0px, transparent 50%),
+    radial-gradient(at 90% 20%, rgba(139, 92, 246, 0.06) 0px, transparent 50%),
+    radial-gradient(at 50% 80%, rgba(16, 185, 129, 0.04) 0px, transparent 50%);
+  background-attachment: fixed;
 }
 
 /* Typography helper classes */
 .font-display {
-  font-family: var(--font-sora), sans-serif;
-  letter-spacing: -0.02em;
+  font-family: var(--font-sora), -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: -0.025em;
 }
 
 .font-body {
-  font-family: var(--font-dm-sans), sans-serif;
+  font-family: var(--font-dm-sans), -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Custom scrollbar matching GoalsPay line tokens */
+/* Modern Glow & Glass Utilities */
+.glass-panel {
+  background: var(--gp-surface-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--gp-line-subtle);
+}
+
+.glass-panel-hover {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel-hover:hover {
+  border-color: rgba(99, 102, 241, 0.35);
+  box-shadow: 0 12px 36px -8px rgba(79, 70, 229, 0.12);
+  transform: translateY(-2px);
+}
+
+.glow-indigo {
+  box-shadow: 0 0 35px -5px rgba(99, 102, 241, 0.25);
+}
+
+.glow-emerald {
+  box-shadow: 0 0 30px -5px rgba(16, 185, 129, 0.2);
+}
+
+/* Custom sleek scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -110,6 +148,41 @@ body {
 
 .animate-snake-border,
 .group:hover .group-hover\:animate-snake-border {
-  animation: snake-rotate 2.8s linear infinite;
+  animation: snake-rotate 3.2s linear infinite;
 }
 
+/* Ambient Pulse Animations */
+@keyframes pulse-subtle {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 3s ease-in-out infinite;
+}
+
+/* Marquee Animation for Market Ticker */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 40s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}

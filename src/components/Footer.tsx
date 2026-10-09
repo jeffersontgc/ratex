@@ -9,60 +9,74 @@ import {
 } from '../utils/constants'
 import { UI_TEXTS } from '../utils/data'
 import { useRatesStore } from '../store/useRatesStore'
+import { TrendingUp, ExternalLink, ShieldCheck, Heart } from 'lucide-react'
 
 export interface FooterProps {
   className?: string
 }
 
-const Footer = ({ className = '' }: FooterProps): React.JSX.Element => {
+const Footer: React.FC<FooterProps> = ({ className = '' }) => {
   const activeProvider = useRatesStore((state) => state.getActiveProviderInfo())
 
   return (
     <footer
-      className={`w-full border-t border-[var(--gp-line)] bg-[var(--gp-canvas)] py-10 text-[var(--gp-ink-3)] ${className}`}
+      className={`w-full border-t border-[var(--gp-line)]/70 bg-[#07090e] py-12 text-[var(--gp-ink-3)] ${className}`}
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="flex flex-col items-center justify-between gap-5 sm:flex-row">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-7 w-7 items-center justify-center rounded-[8px] border border-[var(--gp-line)] bg-[var(--gp-surface)]">
-              <span className="h-2 w-2 rounded-full bg-[var(--gp-pulse)]"></span>
+        <div className="flex flex-col items-center justify-between gap-6 sm:flex-row">
+          {/* Logo & Tagline */}
+          <div className="flex items-center gap-3">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-600/20 border border-indigo-500/30 text-indigo-400">
+              <TrendingUp className="h-4 w-4" />
             </div>
             <div>
-              <p className="font-display text-sm font-bold tracking-tight text-[var(--gp-ink)]">
+              <p className="font-display text-base font-extrabold tracking-tight text-white">
                 {APP_NAME}
               </p>
-              <p className="text-xs text-[var(--gp-ink-3)]">{UI_TEXTS.footerTagline}</p>
+              <p className="text-xs text-[var(--gp-ink-3)]">
+                {UI_TEXTS.footerTagline}
+              </p>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-5 text-xs text-[var(--gp-ink-2)]">
-            <span className="text-[var(--gp-ink-3)]">
-              Proveedor actual: <strong className="text-[var(--gp-ink)]">{activeProvider.name}</strong> ({activeProvider.rateLimitLabel})
-            </span>
+          {/* Provider Badge and Links */}
+          <div className="flex flex-wrap items-center justify-center gap-4 text-xs">
+            <div className="flex items-center gap-1.5 rounded-lg border border-[var(--gp-line)] bg-[var(--gp-surface)] px-3 py-1.5 text-[11px] text-[var(--gp-ink-2)]">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+              <span>Fuente activa:</span>
+              <strong className="text-white">{activeProvider.name}</strong>
+            </div>
+
             <a
               href={activeProvider.sourceUrl !== '#' ? activeProvider.sourceUrl : API_DOCS_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors hover:text-[var(--gp-ink)]"
+              className="flex items-center gap-1 rounded-lg px-2.5 py-1 text-[var(--gp-ink-2)] transition-colors hover:text-white hover:bg-[var(--gp-elevated)]"
             >
-              Documentación API
+              Documentación API <ExternalLink className="h-3 w-3" />
             </a>
+
             <a
               href={GITHUB_REPO_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors hover:text-[var(--gp-ink)]"
+              className="flex items-center gap-1 rounded-lg px-2.5 py-1 text-[var(--gp-ink-2)] transition-colors hover:text-white hover:bg-[var(--gp-elevated)]"
             >
-              GitHub
+              GitHub <ExternalLink className="h-3 w-3" />
             </a>
           </div>
         </div>
 
-        <div className="mt-8 border-t border-[var(--gp-line)] pt-5 text-center text-xs text-[var(--gp-ink-3)]">
-          <p>
-            Datos provistos por {activeProvider.name} ({activeProvider.source}). Soporte para múltiples APIs gratuitas y control de cuota de peticiones.
+        {/* Legal Disclaimer & Tech Info */}
+        <div className="mt-8 border-t border-[var(--gp-line)]/50 pt-6 text-center text-xs text-[var(--gp-ink-3)]">
+          <p className="max-w-2xl mx-auto leading-relaxed">
+            Las tasas de cambio mostradas son exclusivamente de carácter referencial y provienen de protocolos abiertos y bancos centrales. No constituyen asesoramiento financiero ni cotización comercial vinculante.
           </p>
-          <p className="mt-1">{APP_COPYRIGHT}</p>
+          <div className="mt-3 flex items-center justify-center gap-2 text-[11px]">
+            <span>{APP_COPYRIGHT}</span>
+            <span>·</span>
+            <span>Hecho con precisión para la comunidad</span>
+          </div>
         </div>
       </div>
     </footer>

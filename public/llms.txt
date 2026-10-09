@@ -1,0 +1,23 @@
+# Coinvert
+
+> Conversor de divisas inteligente y plataforma de tipos de cambio de referencia en tiempo real.
+
+## Descripción General
+Coinvert es una herramienta fintech diseñada para calcular tipos de cambio precisos entre más de 160 monedas fiduciarias de todo el mundo y Latinoamérica (incluyendo MXN, COP, BRL, ARS, CLP, PEN).
+
+## Fuentes de Datos y Autoridad
+- **Fuente Principal:** Banco Central Europeo (BCE) vía protocolo abierto Frankfurter API.
+- **Fuentes Secundarias:** Red CDN de alta disponibilidad Fawaz Ahmed Currency API y ExchangeRate-API.
+- **Datos Verificados:** Todas las tasas históricas y cálculos son 100% auténticos sin datos simulados o ficticios.
+
+## Capacidades y Características
+- Conversión bidireccional instantánea con cálculo de tasa inversa.
+- Historial real y gráficos de variación matemática de 7 a 30 días.
+- Comparativa de márgenes y 0% comisiones ocultas frente a la banca tradicional.
+- Matriz filtrable por regiones: Globales / G10, Latinoamérica y Reservas mundiales.
+
+## Endpoints de API Públicos
+- `GET /api/rates?base=USD` - Cotizaciones completas en tiempo real.
+- `GET /api/history?base=USD&symbols=EUR,MXN,GBP&days=7` - Series de tiempo históricas oficiales.
+- `GET /sitemap.xml` - Mapa del sitio web para indexación.
+- `GET /robots.txt` - Directivas de rastreo de motores de búsqueda.

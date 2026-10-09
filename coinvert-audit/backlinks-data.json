@@ -1,0 +1,76 @@
+{
+  "target_url": "https://coinvert-five.vercel.app",
+  "domain": "coinvert.app",
+  "audit_date": "2026-10-08",
+  "sources_detected": {
+    "dataforseo": false,
+    "moz": false,
+    "bing": false,
+    "keywordseverywhere": false,
+    "commoncrawl": true,
+    "verification_crawler": true
+  },
+  "health_score": {
+    "status": "INSUFFICIENT DATA",
+    "factors_scored": "0/7",
+    "rationale": "Fewer than 4 data sources available. In accordance with skill validation gate, no numeric score is inferred."
+  },
+  "sections": [
+    {
+      "name": "Profile Overview",
+      "status": "info",
+      "score": "Not Assessed",
+      "source": "Common Crawl",
+      "confidence": 0.5,
+      "referring_domains": 0,
+      "external_backlinks": 0
+    },
+    {
+      "name": "Anchor Distribution",
+      "status": "info",
+      "score": "Not Assessed",
+      "source": "Not Assessed",
+      "confidence": null
+    },
+    {
+      "name": "Referring Domain Quality",
+      "status": "info",
+      "score": "Not Assessed",
+      "source": "Common Crawl",
+      "confidence": 0.5
+    },
+    {
+      "name": "Toxic Links",
+      "status": "pass",
+      "score": "0 toxic links",
+      "source": "Verification Crawler",
+      "confidence": 0.95
+    },
+    {
+      "name": "Top Pages",
+      "status": "info",
+      "score": "Not Assessed",
+      "source": "Verification Crawler",
+      "confidence": 0.95
+    },
+    {
+      "name": "Link Velocity",
+      "status": "info",
+      "score": "Not Assessed",
+      "source": "DataForSEO Required",
+      "confidence": null
+    }
+  ],
+  "link_building_opportunities": [
+    "AlternativeTo (DA 80+)",
+    "Product Hunt (DA 90+)",
+    "GitHub Public APIs Directory (DA 95+)",
+    "Dev.to (DA 85+)",
+    "Indie Hackers (DA 75+)",
+    "BetaList (DA 70+)",
+    "Alternative.me (DA 65+)",
+    "Reddit r/SideProject (DA 90+)",
+    "Foros Freelance LATAM (DA 50+)",
+    "Next.js Showcase (DA 90+)"
+  ]
+}

@@ -62,24 +62,24 @@ export const Pagination = ({
   return (
     <nav
       aria-label="Paginación"
-      className={`flex flex-col items-center justify-between gap-3 border-t border-[var(--gp-line)] bg-[var(--gp-canvas)] px-5 py-3.5 sm:flex-row ${className}`}
+      className={`flex flex-col items-center justify-between gap-3 border-t border-[var(--gp-line)]/70 bg-[#07090e]/90 px-5 py-4 sm:flex-row ${className}`}
     >
       {/* Texto descriptivo de registros */}
       {totalItems !== undefined && computedStartIndex !== undefined && computedEndIndex !== undefined ? (
         <div className="text-xs text-[var(--gp-ink-3)]">
-          Mostrando <span className="font-semibold text-[var(--gp-ink)] tabular-nums">{computedStartIndex}</span>
+          Mostrando <span className="font-semibold text-white tabular-nums">{computedStartIndex}</span>
           –
-          <span className="font-semibold text-[var(--gp-ink)] tabular-nums">{computedEndIndex}</span> de{' '}
-          <span className="font-semibold text-[var(--gp-ink)] tabular-nums">{totalItems}</span> {itemLabel}
+          <span className="font-semibold text-white tabular-nums">{computedEndIndex}</span> de{' '}
+          <span className="font-semibold text-white tabular-nums">{totalItems}</span> {itemLabel}
         </div>
       ) : (
         <div className="text-xs text-[var(--gp-ink-3)]">
-          Página <span className="font-semibold text-[var(--gp-ink)]">{safeCurrentPage}</span> de{' '}
-          <span className="font-semibold text-[var(--gp-ink)]">{totalPages}</span>
+          Página <span className="font-semibold text-white">{safeCurrentPage}</span> de{' '}
+          <span className="font-semibold text-white">{totalPages}</span>
         </div>
       )}
 
-      {/* Navegación con flechas e indicador de página actual premium en los números */}
+      {/* Navegación con flechas e indicador de página actual */}
       <div className="flex items-center gap-2">
         {/* Botón Anterior */}
         <button
@@ -87,7 +87,7 @@ export const Pagination = ({
           onClick={handlePrev}
           disabled={safeCurrentPage === 1}
           aria-label="Página anterior"
-          className="flex h-9 cursor-pointer items-center gap-1.5 rounded-[12px] border border-[var(--gp-line)] bg-[var(--gp-surface)] px-3 text-xs font-medium text-[var(--gp-ink-2)] transition-all hover:border-[var(--gp-line-strong)] hover:bg-[var(--gp-elevated)] hover:text-[var(--gp-ink)] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-[var(--gp-line)] disabled:hover:bg-[var(--gp-surface)] disabled:hover:text-[var(--gp-ink-2)]"
+          className="flex h-9 cursor-pointer items-center gap-1.5 rounded-xl border border-[var(--gp-line)] bg-[var(--gp-surface)] px-3 text-xs font-semibold text-[var(--gp-ink-2)] transition-all hover:border-indigo-500/40 hover:bg-[var(--gp-elevated)] hover:text-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-[var(--gp-line)] disabled:hover:bg-[var(--gp-surface)]"
         >
           <svg
             className="h-3.5 w-3.5"
@@ -102,7 +102,7 @@ export const Pagination = ({
         </button>
 
         {/* Contenedor de números */}
-        <div className="flex items-center gap-1 rounded-[12px] border border-[var(--gp-line)] bg-[var(--gp-surface)] p-1">
+        <div className="flex items-center gap-1 rounded-xl border border-[var(--gp-line)] bg-[var(--gp-surface)] p-1">
           {Array.from({ length: totalPages }, (_, index) => index + 1).map((pageNum) => {
             const isActive = pageNum === safeCurrentPage
 
@@ -112,10 +112,10 @@ export const Pagination = ({
                 type="button"
                 onClick={(): void => onPageChange(pageNum)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`flex h-8 min-w-[32px] cursor-pointer items-center justify-center rounded-[8px] px-2 text-xs tabular-nums transition-colors ${
+                className={`flex h-8 min-w-[32px] cursor-pointer items-center justify-center rounded-lg px-2 text-xs tabular-nums transition-all ${
                   isActive
-                    ? 'bg-[var(--gp-primary)] font-semibold text-white shadow-xs'
-                    : 'text-[var(--gp-ink-3)] hover:bg-[var(--gp-elevated)] hover:text-[var(--gp-ink)]'
+                    ? 'bg-indigo-600 font-bold text-white shadow-sm shadow-indigo-600/30'
+                    : 'text-[var(--gp-ink-3)] hover:bg-[var(--gp-elevated)] hover:text-white'
                 }`}
               >
                 {pageNum}
@@ -130,7 +130,7 @@ export const Pagination = ({
           onClick={handleNext}
           disabled={safeCurrentPage === totalPages}
           aria-label="Página siguiente"
-          className="flex h-9 cursor-pointer items-center gap-1.5 rounded-[12px] border border-[var(--gp-line)] bg-[var(--gp-surface)] px-3 text-xs font-medium text-[var(--gp-ink-2)] transition-all hover:border-[var(--gp-line-strong)] hover:bg-[var(--gp-elevated)] hover:text-[var(--gp-ink)] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-[var(--gp-line)] disabled:hover:bg-[var(--gp-surface)] disabled:hover:text-[var(--gp-ink-2)]"
+          className="flex h-9 cursor-pointer items-center gap-1.5 rounded-xl border border-[var(--gp-line)] bg-[var(--gp-surface)] px-3 text-xs font-semibold text-[var(--gp-ink-2)] transition-all hover:border-indigo-500/40 hover:bg-[var(--gp-elevated)] hover:text-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-[var(--gp-line)] disabled:hover:bg-[var(--gp-surface)]"
         >
           <span className="hidden sm:inline">Siguiente</span>
           <svg
