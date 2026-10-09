@@ -1,8 +1,12 @@
-import React from 'react'
+"use client"
+
+import React, { useEffect } from 'react'
 import ConverterCard from './ConverterCard'
 import HeroSection from './HeroSection'
 import PopularPairs from './PopularPairs'
 import RatesTable from './RatesTable'
+import { useRatesStore } from '../store/useRatesStore'
+import { AlertTriangle, Info } from 'lucide-react'
 
 export interface ConverterProps {
   rates: Record<string, number>
@@ -11,22 +15,61 @@ export interface ConverterProps {
 }
 
 const Converter = ({
-  rates,
-  date,
-  base,
+  rates: initialRates,
+  date: initialDate,
+  base: initialBase,
 }: ConverterProps): React.JSX.Element => {
+  const setInitialRates = useRatesStore((state) => state.setInitialRates)
+  const storeRates = useRatesStore((state) => state.rates)
+  const storeDate = useRatesStore((state) => state.date)
+  const storeBase = useRatesStore((state) => state.base)
+  const error = useRatesStore((state) => state.error)
+  const activeProvider = useRatesStore((state) => state.getActiveProviderInfo())
+
+  useEffect(() => {
+    setInitialRates(initialRates, initialDate, initialBase)
+  }, [initialRates, initialDate, initialBase, setInitialRates])
+
+  const activeRates =
+    storeRates && Object.keys(storeRates).length > 0 ? storeRates : initialRates
+  const activeDate = storeDate || initialDate
+  const activeBase = storeBase || initialBase
+
   return (
     <main className="flex-1 bg-[var(--gp-canvas)] text-[var(--gp-ink)]">
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-16">
         <HeroSection className="mb-10 sm:mb-12" />
 
+        {/* Global Provider Notice / Error Banner if limit reached or connection issue */}
+        {error && (
+          <div className="mb-6 flex items-center gap-3 rounded-2xl border border-[#FF6B6F]/40 bg-[#3D1719]/40 p-4 text-xs text-[#FF6B6F] shadow-lg animate-in fade-in">
+            <AlertTriangle className="h-4 w-4 shrink-0" />
+            <div className="flex-1">
+              <span className="font-semibold">Aviso de cuota / proveedor: </span>
+              <span>{error}</span>
+            </div>
+          </div>
+        )}
+
         <div id="converter" className="scroll-mt-24">
-          <ConverterCard rates={rates} date={date} base={base} />
+          <ConverterCard
+            rates={activeRates}
+            date={activeDate}
+            base={activeBase}
+          />
         </div>
 
-        <PopularPairs rates={rates} base={base} className="mt-14 sm:mt-16" />
+        <PopularPairs
+          rates={activeRates}
+          base={activeBase}
+          className="mt-14 sm:mt-16"
+        />
 
-        <RatesTable rates={rates} base={base} className="mt-14 sm:mt-16" />
+        <RatesTable
+          rates={activeRates}
+          base={activeBase}
+          className="mt-14 sm:mt-16"
+        />
       </div>
     </main>
   )

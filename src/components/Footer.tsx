@@ -1,3 +1,5 @@
+"use client"
+
 import React from 'react'
 import {
   API_DOCS_URL,
@@ -6,12 +8,15 @@ import {
   GITHUB_REPO_URL,
 } from '../utils/constants'
 import { UI_TEXTS } from '../utils/data'
+import { useRatesStore } from '../store/useRatesStore'
 
 export interface FooterProps {
   className?: string
 }
 
 const Footer = ({ className = '' }: FooterProps): React.JSX.Element => {
+  const activeProvider = useRatesStore((state) => state.getActiveProviderInfo())
+
   return (
     <footer
       className={`w-full border-t border-[var(--gp-line)] bg-[var(--gp-canvas)] py-10 text-[var(--gp-ink-3)] ${className}`}
@@ -31,13 +36,16 @@ const Footer = ({ className = '' }: FooterProps): React.JSX.Element => {
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-5 text-xs text-[var(--gp-ink-2)]">
+            <span className="text-[var(--gp-ink-3)]">
+              Proveedor actual: <strong className="text-[var(--gp-ink)]">{activeProvider.name}</strong> ({activeProvider.rateLimitLabel})
+            </span>
             <a
-              href={API_DOCS_URL}
+              href={activeProvider.sourceUrl !== '#' ? activeProvider.sourceUrl : API_DOCS_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="transition-colors hover:text-[var(--gp-ink)]"
             >
-              Frankfurter API
+              Documentación API
             </a>
             <a
               href={GITHUB_REPO_URL}
@@ -51,7 +59,9 @@ const Footer = ({ className = '' }: FooterProps): React.JSX.Element => {
         </div>
 
         <div className="mt-8 border-t border-[var(--gp-line)] pt-5 text-center text-xs text-[var(--gp-ink-3)]">
-          <p>{UI_TEXTS.footerApiNotice}</p>
+          <p>
+            Datos provistos por {activeProvider.name} ({activeProvider.source}). Soporte para múltiples APIs gratuitas y control de cuota de peticiones.
+          </p>
           <p className="mt-1">{APP_COPYRIGHT}</p>
         </div>
       </div>

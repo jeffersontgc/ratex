@@ -1,6 +1,7 @@
 import React from 'react'
 import { APP_NAME } from '../utils/constants'
-import { NAV_ITEMS, UI_TEXTS } from '../utils/data'
+import { NAV_ITEMS } from '../utils/data'
+import ProviderSelector from './ProviderSelector'
 
 export interface HeaderProps {
   className?: string
@@ -41,12 +42,7 @@ const Header = ({ className = '' }: HeaderProps): React.JSX.Element => {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2 rounded-full border border-[var(--gp-line)] bg-[var(--gp-surface)] px-3 py-1">
-          <span className="h-1.5 w-1.5 rounded-full bg-[var(--gp-pulse)]"></span>
-          <span className="text-[11px] font-medium text-[var(--gp-ink-2)]">
-            {UI_TEXTS.liveStatusText}
-          </span>
-        </div>
+        <ProviderSelector />
       </div>
     </header>
   )

@@ -2,6 +2,7 @@
 
 import React from 'react'
 import { useConverterStore } from '../store/useConverterStore'
+import { useRatesStore } from '../store/useRatesStore'
 import {
   DEFAULT_BASE_CURRENCY,
 } from '../utils/constants'
@@ -30,6 +31,7 @@ const ConverterCard = ({
   date,
   base = DEFAULT_BASE_CURRENCY,
 }: ConverterCardProps): React.JSX.Element => {
+  const activeProvider = useRatesStore((state) => state.getActiveProviderInfo())
   const amount = useConverterStore((state) => state.amount)
   const sourceCurrency = useConverterStore((state) => state.sourceCurrency)
   const targetCurrency = useConverterStore((state) => state.targetCurrency)
@@ -79,9 +81,15 @@ const ConverterCard = ({
               {UI_TEXTS.converterSubtitle}
             </p>
           </div>
-          <div className="flex items-center gap-1.5 text-xs text-[var(--gp-ink-3)]">
-            <span>{UI_TEXTS.lastUpdateLabel}</span>
-            <span className="font-semibold text-[var(--gp-ink-2)]">{formatDisplayDate(date)}</span>
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs text-[var(--gp-ink-3)]">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--gp-line)] bg-[var(--gp-canvas)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--gp-ink-2)]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--gp-pulse)]"></span>
+              API: {activeProvider.shortName}
+            </span>
+            <div className="flex items-center gap-1.5">
+              <span>{UI_TEXTS.lastUpdateLabel}</span>
+              <span className="font-semibold text-[var(--gp-ink-2)]">{formatDisplayDate(date)}</span>
+            </div>
           </div>
         </div>
 
