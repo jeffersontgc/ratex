@@ -1,0 +1,32 @@
+export const API_BASE_URL = 'https://api.frankfurter.dev/v2'
+export const API_TIMEOUT_MS = 10000
+export const ENDPOINT_RATES = '/rates'
+
+export const CACHE_REVALIDATE_SECONDS = 3600
+export const CACHE_TAG_RATES = 'exchange-rates-v2'
+
+export const DEFAULT_BASE_CURRENCY = 'USD'
+export const DEFAULT_TARGET_CURRENCY = 'EUR'
+export const DEFAULT_AMOUNT = 1000
+export const MIN_AMOUNT_VALUE = 0
+export const MAX_AMOUNT_VALUE = 1000000000
+
+export const DECIMAL_PLACES_DISPLAY = 2
+export const DECIMAL_PLACES_RATE = 4
+
+export const APP_NAME = 'Coinvert'
+export const APP_TAGLINE = 'Tasas Oficiales de Divisas'
+export const APP_DESCRIPTION = 'Conversor de divisas para América Latina y el mundo con tasas de referencia oficiales.'
+export const APP_COPYRIGHT = '© 2026 Coinvert. Todos los derechos reservados.'
+
+export const API_DOCS_URL = 'https://api.frankfurter.dev'
+export const GITHUB_REPO_URL = 'https://github.com'
+
+export const ERROR_MESSAGE_API_FAILED = 'No fue posible obtener las tasas de cambio de la API de Frankfurter. Usando datos de respaldo.'
+export const ERROR_MESSAGE_INVALID_DATA = 'Los datos de tasas recibidos no cumplen con el formato esperado.'
+export const ERROR_MESSAGE_CONVERSION_FAILED = 'Error al calcular la conversión entre las divisas seleccionadas.'
+
+export const FALLBACK_RATES_DATE = '2026-10-09'
+
+export const FLAG_ICONS_BASE_URL = 'https://flagicons.lipis.dev/flags/4x3'
+export const FLAG_ICON_FALLBACK_CODE = 'xx'

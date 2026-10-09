@@ -1,26 +1,115 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Tokens del sistema de diseño GoalsPay (MASTER.md)
+ * Pure, calm, precise aesthetics. Sin glassmorphism, sin orbes de desenfoque, sin neones.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+
+  --gp-canvas: #0b0f19;
+  --gp-surface: #111827;
+  --gp-elevated: #1f2937;
+  --gp-surface-muted: #1a2231;
+  --gp-line: #273142;
+  --gp-line-strong: #3a4658;
+
+  --gp-ink: #f6f8fb;
+  --gp-ink-2: #c7cbd6;
+  --gp-ink-3: #8a96a8;
+  --gp-ink-placeholder: #8a96a8;
+
+  --gp-pulse: #4c6fff;
+  --gp-link: #7b93ff;
+  --gp-primary: #3452e0;
+  --gp-on-primary: #ffffff;
+  --gp-primary-hover: #4562ee;
+  --gp-secondary: #f6f8fb;
+  --gp-on-secondary: #111827;
+  --gp-secondary-hover: #e3e8ef;
+  --gp-sun: #ffb547;
+  --gp-danger: #ff6b6f;
+
+  --gp-tag-blue: #1e2a5a;
+  --gp-tag-blue-ink: #7b93ff;
+  --gp-tag-sun: #3a2c12;
+  --gp-tag-sun-ink: #ffb547;
+  --gp-tag-error: #3d1719;
+  --gp-tag-error-ink: #ff6b6f;
+  --gp-tag-muted: #273142;
+  --gp-tag-muted-ink: #c7cbd6;
+
+  --gp-band: #111827;
+  --gp-on-band: #ffffff;
+  --gp-on-band-2: #c7cbd6;
+  --gp-on-band-accent: #7b93ff;
+  --gp-band-line: #273142;
+  --gp-band-hover: #1f2937;
+
+  --gp-logo-wordmark: #ffffff;
+  --gp-logo-pulse: #4c6fff;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--gp-canvas);
+  color: var(--gp-ink);
+  font-family: var(--font-dm-sans), sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
+
+/* Typography helper classes */
+.font-display {
+  font-family: var(--font-sora), sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.font-body {
+  font-family: var(--font-dm-sans), sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom scrollbar matching GoalsPay line tokens */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--gp-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gp-line);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gp-line-strong);
+}
+
+/* Animación serpiente en el borde (Snake border beam) */
+@keyframes snake-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-snake-border,
+.group:hover .group-hover\:animate-snake-border {
+  animation: snake-rotate 2.8s linear infinite;
+}
+
