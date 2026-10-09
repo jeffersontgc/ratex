@@ -6,6 +6,7 @@ import HeroSection from './HeroSection'
 import PopularPairs from './PopularPairs'
 import RatesTable from './RatesTable'
 import AdBanner from './AdBanner'
+import HistoricalChartSection from './HistoricalChartSection'
 import { useRatesStore } from '../store/useRatesStore'
 import { AlertTriangle, Camera } from 'lucide-react'
 import PriceScannerModal from './PriceScannerModal'
@@ -71,6 +72,12 @@ const Converter = ({
         <PopularPairs
           rates={activeRates}
           base={activeBase}
+          className="mt-16 sm:mt-20"
+        />
+
+        {/* Real Historical Rates Chart Section (ECB Data) */}
+        <HistoricalChartSection
+          defaultBase={activeBase}
           className="mt-16 sm:mt-20"
         />
 

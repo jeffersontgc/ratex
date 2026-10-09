@@ -29,6 +29,7 @@ export interface NavItem {
 export const NAV_ITEMS: readonly NavItem[] = [
   { id: "converter", label: "Conversor", href: "#converter" },
   { id: "popular", label: "Pares Populares", href: "#popular" },
+  { id: "historical-rates", label: "Histórico", href: "#historical-rates" },
   { id: "rates-table", label: "Tabla de Tasas", href: "#rates-table" },
 ];
 
