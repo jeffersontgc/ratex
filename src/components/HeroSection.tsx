@@ -96,70 +96,77 @@ const HeroSection: React.FC<HeroSectionProps> = ({
       </div>
 
       {/* ── Live Market Ticker ── */}
-      <div className="mt-10 overflow-hidden rounded-2xl border border-[var(--au-border)] bg-[var(--au-surface)] p-2 backdrop-blur-2xl animate-float-up stagger-4">
-        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-1 px-2 sm:justify-center">
-          {/* Live badge */}
-          <span className="shrink-0 flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[var(--au-ink-3)] pl-1 pr-3 border-r border-[var(--au-border)]">
+      <div className="mt-10 relative overflow-hidden rounded-2xl border border-[var(--au-border)] bg-[var(--au-surface)] p-2 backdrop-blur-2xl animate-float-up stagger-4">
+        {/* Left and right gradient fade masks for smooth entry/exit */}
+        <div className="pointer-events-none absolute left-0 top-0 bottom-0 z-10 w-10 bg-gradient-to-r from-[#0a1228] to-transparent sm:w-16" />
+        <div className="pointer-events-none absolute right-0 top-0 bottom-0 z-10 w-10 bg-gradient-to-l from-[#0a1228] to-transparent sm:w-16" />
+
+        <div className="flex items-center overflow-hidden">
+          {/* Live badge pinned on left */}
+          <div className="z-20 shrink-0 flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[var(--au-ink-3)] pl-2 pr-3.5 border-r border-[var(--au-border)] bg-[#0a1228]/90 backdrop-blur-md">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60"></span>
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
             </span>
-            En vivo
-          </span>
+            <span>En vivo</span>
+          </div>
 
-          {TICKER_PAIRS.map((item) => {
-            const currentRate = Object.keys(rates).length > 0
-              ? getSingleRate(item.from, item.to, rates, base)
-              : null
-            const fromMeta = getCurrencyMeta(item.from)
-            const toMeta = getCurrencyMeta(item.to)
+          {/* Infinite smooth scrolling ticker */}
+          <div className="flex items-center gap-2 animate-ticker pl-3 will-change-transform">
+            {[...TICKER_PAIRS, ...TICKER_PAIRS].map((item, index) => {
+              const currentRate = Object.keys(rates).length > 0
+                ? getSingleRate(item.from, item.to, rates, base)
+                : null
+              const fromMeta = getCurrencyMeta(item.from)
+              const toMeta = getCurrencyMeta(item.to)
 
-            // Real delta from ECB history
-            const history = historyData[item.to]
-            const hasRealDelta = history && history.hasHistoricalData
+              // Real delta from ECB history
+              const history = historyData[item.to]
+              const hasRealDelta = history && history.hasHistoricalData
 
-            return (
-              <button
-                key={`${item.from}-${item.to}`}
-                type="button"
-                onClick={() => handlePairClick(item.from, item.to)}
-                title={`Convertir ${item.from} a ${item.to}`}
-                className="group flex shrink-0 cursor-pointer items-center gap-2 rounded-xl border border-transparent bg-[var(--au-void)]/50 px-3 py-2 text-xs transition-all duration-200 hover:border-violet-500/30 hover:bg-[var(--au-elevated)] hover:shadow-lg hover:shadow-violet-500/5"
-              >
-                <div className="flex items-center -space-x-1.5">
-                  <FlagIcon countryCode={fromMeta.flag} alt={fromMeta.name} size="sm" />
-                  <FlagIcon countryCode={toMeta.flag} alt={toMeta.name} size="sm" />
-                </div>
-                <span className="font-semibold text-white">
-                  {item.from}/{item.to}
-                </span>
-                {currentRate !== null && (
-                  <span className="font-display tabular-nums text-[var(--au-ink-2)]">
-                    {formatExchangeRate(currentRate)}
+              return (
+                <button
+                  key={`${item.from}-${item.to}-${index}`}
+                  type="button"
+                  onClick={() => handlePairClick(item.from, item.to)}
+                  title={`Convertir ${item.from} a ${item.to}`}
+                  className="group flex shrink-0 cursor-pointer items-center gap-2 rounded-xl border border-transparent bg-[var(--au-void)]/60 px-3 py-2 text-xs transition-all duration-200 hover:border-violet-500/30 hover:bg-[var(--au-elevated)] hover:shadow-lg hover:shadow-violet-500/5 active:scale-95"
+                >
+                  <div className="flex items-center -space-x-1.5">
+                    <FlagIcon countryCode={fromMeta.flag} alt={fromMeta.name} size="sm" />
+                    <FlagIcon countryCode={toMeta.flag} alt={toMeta.name} size="sm" />
+                  </div>
+                  <span className="font-semibold text-white">
+                    {item.from}/{item.to}
                   </span>
-                )}
-                {hasRealDelta ? (
-                  <span
-                    className={`flex items-center text-[10px] font-bold ${
-                      history.isPositive ? 'text-emerald-400' : 'text-rose-400'
-                    }`}
-                  >
-                    {history.isPositive ? (
-                      <ArrowUpRight className="h-3 w-3" />
-                    ) : (
-                      <ArrowDownRight className="h-3 w-3" />
-                    )}
-                    {history.changePercent > 0 ? '+' : ''}
-                    {history.changePercent.toFixed(2)}%
-                  </span>
-                ) : (
-                  <span className="rounded-md bg-violet-500/10 px-1.5 py-0.5 text-[10px] font-medium text-violet-400">
-                    Spot
-                  </span>
-                )}
-              </button>
-            )
-          })}
+                  {currentRate !== null && (
+                    <span className="font-display tabular-nums text-[var(--au-ink-2)]">
+                      {formatExchangeRate(currentRate)}
+                    </span>
+                  )}
+                  {hasRealDelta ? (
+                    <span
+                      className={`flex items-center text-[10px] font-bold ${
+                        history.isPositive ? 'text-emerald-400' : 'text-rose-400'
+                      }`}
+                    >
+                      {history.isPositive ? (
+                        <ArrowUpRight className="h-3 w-3" />
+                      ) : (
+                        <ArrowDownRight className="h-3 w-3" />
+                      )}
+                      {history.changePercent > 0 ? '+' : ''}
+                      {history.changePercent.toFixed(2)}%
+                    </span>
+                  ) : (
+                    <span className="rounded-md bg-violet-500/10 px-1.5 py-0.5 text-[10px] font-medium text-violet-400">
+                      Spot
+                    </span>
+                  )}
+                </button>
+              )
+            })}
+          </div>
         </div>
       </div>
     </section>

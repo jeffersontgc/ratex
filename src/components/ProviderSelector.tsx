@@ -114,10 +114,10 @@ export const ProviderSelector: React.FC<ProviderSelectorProps> = ({
         onClick={() => setIsOpen(!isOpen)}
         className={`group flex cursor-pointer items-center gap-2.5 rounded-xl border px-3 py-1.5 text-xs transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-violet-500/40 ${
           activeStatus.isLimitReached
-            ? 'border-rose-500/40 bg-rose-950/40 text-rose-300'
+            ? 'border-rose-500/40 bg-rose-950/80 text-rose-300'
             : isOpen
-              ? 'border-violet-500 bg-[var(--au-elevated)] text-white shadow-lg shadow-violet-500/15'
-              : 'border-[var(--au-line)] bg-[var(--au-surface)] text-[var(--au-ink-secondary)] hover:border-violet-500/40 hover:text-white hover:bg-[var(--au-elevated)]'
+              ? 'border-violet-500 bg-[#101c3c] text-white shadow-lg shadow-violet-500/15'
+              : 'border-white/10 bg-[#0a1228] text-slate-300 hover:border-violet-500/40 hover:text-white hover:bg-[#101c3c]'
         }`}
       >
         {/* Status Indicator Dot */}
@@ -139,7 +139,7 @@ export const ProviderSelector: React.FC<ProviderSelectorProps> = ({
 
         {/* Active Provider Tag */}
         <span className="flex items-center gap-1.5 font-medium">
-          <span className="hidden text-[11px] text-[var(--au-ink-muted)] md:inline">
+          <span className="hidden text-[11px] text-slate-400 md:inline">
             API:
           </span>
           <span className="font-semibold text-white">
@@ -166,7 +166,7 @@ export const ProviderSelector: React.FC<ProviderSelectorProps> = ({
 
         {/* Dropdown Chevron */}
         <ChevronDown
-          className={`h-3.5 w-3.5 text-[var(--au-ink-muted)] transition-transform duration-200 group-hover:text-white ${
+          className={`h-3.5 w-3.5 text-slate-400 transition-transform duration-200 group-hover:text-white ${
             isOpen ? 'rotate-180' : ''
           }`}
         />
@@ -177,17 +177,17 @@ export const ProviderSelector: React.FC<ProviderSelectorProps> = ({
         <div
           role="listbox"
           aria-label="Proveedores de datos de tasas"
-          className="absolute right-0 top-full z-50 mt-2 w-[340px] origin-top-right rounded-2xl border border-[var(--au-line-glow)] bg-[var(--au-void)]/95 p-3.5 shadow-2xl shadow-black/90 backdrop-blur-2xl sm:w-[380px]"
+          className="absolute right-0 top-full z-[100] mt-2 w-[340px] origin-top-right rounded-2xl border border-violet-500/30 bg-[#060b18] p-3.5 shadow-2xl shadow-black sm:w-[380px]"
         >
           {/* Header */}
-          <div className="flex items-center justify-between border-b border-[var(--au-line)] px-1 pb-2.5">
+          <div className="flex items-center justify-between border-b border-white/10 px-1 pb-2.5">
             <div className="flex items-center gap-2">
               <Server className="h-4 w-4 text-violet-400" />
               <div>
                 <h4 className="text-xs font-bold uppercase tracking-wider text-white">
                   Proveedor de Tasas (APIs)
                 </h4>
-                <p className="text-[11px] text-[var(--au-ink-muted)]">
+                <p className="text-[11px] text-slate-400">
                   Múltiples fuentes en vivo y control de cuotas
                 </p>
               </div>
@@ -199,8 +199,8 @@ export const ProviderSelector: React.FC<ProviderSelectorProps> = ({
               title="Ajustes de prueba y simulación de límites"
               className={`cursor-pointer rounded-lg p-1.5 text-xs transition-colors ${
                 showSimulateDrawer
-                  ? 'bg-violet-600/20 text-violet-300'
-                  : 'text-[var(--au-ink-muted)] hover:bg-[var(--au-elevated)] hover:text-white'
+                  ? 'bg-violet-600/30 text-violet-300'
+                  : 'text-slate-400 hover:bg-[#101c3c] hover:text-white'
               }`}
             >
               <SlidersHorizontal className="h-3.5 w-3.5" />
@@ -209,13 +209,13 @@ export const ProviderSelector: React.FC<ProviderSelectorProps> = ({
 
           {/* Test / Simulación Drawer */}
           {showSimulateDrawer && (
-            <div className="my-2.5 rounded-xl border border-[var(--au-line)] bg-[var(--au-surface)] p-2.5 text-xs">
+            <div className="my-2.5 rounded-xl border border-white/10 bg-[#0a1228] p-2.5 text-xs">
               <div className="flex items-center justify-between">
                 <div>
                   <span className="font-semibold text-white">
                     Simular límite en ExchangeRate-API
                   </span>
-                  <p className="text-[10px] text-[var(--au-ink-muted)]">
+                  <p className="text-[10px] text-slate-400">
                     Prueba el failover automático ante cuota superada
                   </p>
                 </div>
@@ -225,7 +225,7 @@ export const ProviderSelector: React.FC<ProviderSelectorProps> = ({
                   className={`cursor-pointer rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-all ${
                     providerStatuses.exchangerate_api.isLimitReached
                       ? 'bg-rose-500 text-white hover:bg-rose-600'
-                      : 'border border-[var(--au-line)] bg-[var(--au-canvas)] text-[var(--au-ink-secondary)] hover:border-rose-500 hover:text-rose-400'
+                      : 'border border-white/10 bg-[#060b18] text-slate-300 hover:border-rose-500 hover:text-rose-400'
                   }`}
                 >
                   {providerStatuses.exchangerate_api.isLimitReached
@@ -253,16 +253,16 @@ export const ProviderSelector: React.FC<ProviderSelectorProps> = ({
                   onClick={() => handleSelect(provider)}
                   className={`group relative flex flex-col rounded-xl border p-2.5 text-left transition-all ${
                     isLimit
-                      ? 'cursor-not-allowed border-rose-500/30 bg-rose-950/20 opacity-80'
+                      ? 'cursor-not-allowed border-rose-500/30 bg-rose-950/30 opacity-80'
                       : isSelected
-                        ? 'cursor-pointer border-violet-500/60 bg-violet-500/10 shadow-sm'
-                        : 'cursor-pointer border-transparent bg-transparent hover:border-[var(--au-line)] hover:bg-[var(--au-elevated)]'
+                        ? 'cursor-pointer border-violet-500/60 bg-violet-600/15 shadow-sm'
+                        : 'cursor-pointer border-white/5 bg-[#0a1228]/50 hover:border-white/15 hover:bg-[#101c3c]'
                   }`}
                 >
                   {/* Top Row: Icon, Name, and Status Badge */}
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <div className="flex h-7 w-7 items-center justify-center rounded-lg border border-[var(--au-line)] bg-[var(--au-surface)]">
+                      <div className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-[#060b18]">
                         {getProviderIcon(provider.id)}
                       </div>
                       <div>
@@ -271,7 +271,7 @@ export const ProviderSelector: React.FC<ProviderSelectorProps> = ({
                             className={`text-xs font-semibold ${
                               isSelected
                                 ? 'text-white'
-                                : 'text-[var(--au-ink-secondary)] group-hover:text-white'
+                                : 'text-slate-300 group-hover:text-white'
                             }`}
                           >
                             {provider.name}
@@ -280,7 +280,7 @@ export const ProviderSelector: React.FC<ProviderSelectorProps> = ({
                             <Check className="h-3.5 w-3.5 text-violet-400" />
                           )}
                         </div>
-                        <span className="text-[10px] text-[var(--au-ink-muted)]">
+                        <span className="text-[10px] text-slate-400">
                           {provider.source}
                         </span>
                       </div>
@@ -315,15 +315,15 @@ export const ProviderSelector: React.FC<ProviderSelectorProps> = ({
                   </div>
 
                   {/* Provider Description */}
-                  <p className="mt-1.5 text-[10.5px] leading-relaxed text-[var(--au-ink-muted)]">
+                  <p className="mt-1.5 text-[10.5px] leading-relaxed text-slate-400">
                     {provider.description}
                   </p>
 
                   {/* Quota Details for Providers with Rate Limit */}
                   {provider.hasRateLimit && (
-                    <div className="mt-2 rounded-lg border border-[var(--au-line)] bg-[var(--au-canvas)]/80 p-2">
+                    <div className="mt-2 rounded-lg border border-white/10 bg-[#060b18] p-2">
                       <div className="flex items-center justify-between text-[10px]">
-                        <span className="text-[var(--au-ink-muted)]">
+                        <span className="text-slate-400">
                           {isLimit ? 'Cuota mensual agotada' : 'Peticiones usadas:'}
                         </span>
                         <span
@@ -335,7 +335,7 @@ export const ProviderSelector: React.FC<ProviderSelectorProps> = ({
                         </span>
                       </div>
                       {/* Progress Bar */}
-                      <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[var(--au-line)]">
+                      <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
                         <div
                           className={`h-full transition-all duration-300 ${
                             isLimit
@@ -357,7 +357,7 @@ export const ProviderSelector: React.FC<ProviderSelectorProps> = ({
           </div>
 
           {/* Footer note inside dropdown */}
-          <div className="mt-3 flex items-center justify-between border-t border-[var(--au-line)] pt-2 text-[10px] text-[var(--au-ink-muted)]">
+          <div className="mt-3 flex items-center justify-between border-t border-white/10 pt-2 text-[10px] text-slate-400">
             <span>Cambio instantáneo en conversor y tablas</span>
             {activeProvider.sourceUrl !== '#' && (
               <a
