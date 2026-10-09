@@ -16,8 +16,16 @@ import {
   sanitizeAmountInput,
 } from "../utils/util";
 import CurrencySelect from "./CurrencySelect";
+import {
+  ArrowLeftRight,
+  Copy,
+  Check,
+  Clock,
+  ShieldCheck,
+  Camera,
+} from "lucide-react";
+import PriceScannerModal from "./PriceScannerModal";
 import QuickAmounts from "./QuickAmounts";
-import { ArrowLeftRight, Copy, Check, Clock, ShieldCheck } from "lucide-react";
 
 export interface ConverterCardProps {
   rates: Record<string, number>;
@@ -50,6 +58,7 @@ const ConverterCard: React.FC<ConverterCardProps> = ({
   const [copiedBreakdown, setCopiedBreakdown] = useState<boolean>(false);
   const [showInverseInBadge, setShowInverseInBadge] = useState<boolean>(false);
   const [isSwapping, setIsSwapping] = useState<boolean>(false);
+  const [scannerOpen, setScannerOpen] = useState<boolean>(false);
 
   React.useEffect(() => {
     setRawInputValue(amount.toString());
@@ -162,9 +171,20 @@ const ConverterCard: React.FC<ConverterCardProps> = ({
             <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--au-ink-3)]">
               Tú envías
             </span>
-            <span className="text-[11px] font-semibold text-violet-400">
-              Moneda base
-            </span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setScannerOpen(true)}
+                title="Escanear precio de carta o etiqueta con cámara"
+                className="flex items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-950/40 px-2 py-0.5 text-[11px] font-semibold text-emerald-300 transition-all hover:bg-emerald-900/50 hover:text-white active:scale-95 cursor-pointer shadow-sm"
+              >
+                <Camera className="h-3 w-3 text-emerald-400" />
+                <span>Escanear precio</span>
+              </button>
+              <span className="text-[11px] font-semibold text-violet-400">
+                Moneda base
+              </span>
+            </div>
           </div>
 
           <div className="mt-3 flex items-center justify-between gap-3">
@@ -332,6 +352,12 @@ const ConverterCard: React.FC<ConverterCardProps> = ({
           </button>
         </div>
       </div>
+
+      {/* Camera Price Scanner Modal */}
+      <PriceScannerModal
+        isOpen={scannerOpen}
+        onClose={() => setScannerOpen(false)}
+      />
     </div>
   );
 };

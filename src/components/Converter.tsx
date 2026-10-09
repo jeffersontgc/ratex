@@ -7,7 +7,8 @@ import PopularPairs from './PopularPairs'
 import RatesTable from './RatesTable'
 import AdBanner from './AdBanner'
 import { useRatesStore } from '../store/useRatesStore'
-import { AlertTriangle } from 'lucide-react'
+import { AlertTriangle, Camera } from 'lucide-react'
+import PriceScannerModal from './PriceScannerModal'
 
 export interface ConverterProps {
   rates: Record<string, number>
@@ -25,6 +26,7 @@ const Converter = ({
   const storeDate = useRatesStore((state) => state.date)
   const storeBase = useRatesStore((state) => state.base)
   const error = useRatesStore((state) => state.error)
+  const [scannerOpen, setScannerOpen] = React.useState(false)
 
   useEffect(() => {
     setInitialRates(initialRates, initialDate, initialBase)
@@ -72,7 +74,7 @@ const Converter = ({
           className="mt-16 sm:mt-20"
         />
 
-        {/* AdSense Banner: Coinvert - Banner Principal */}
+        {/* AdSense Banner: Ratex - Banner Principal */}
         <AdBanner dataAdSlot="7591577720" className="mt-12 sm:mt-16" />
 
         {/* Rates Table */}
@@ -82,6 +84,25 @@ const Converter = ({
           className="mt-12 sm:mt-16"
         />
       </div>
+
+      {/* Mobile Floating Action Button (FAB) for Instant Camera Price Scanner */}
+      <div className="fixed bottom-6 right-5 z-40 md:hidden">
+        <button
+          type="button"
+          onClick={() => setScannerOpen(true)}
+          aria-label="Escanear precio con cámara"
+          className="flex items-center gap-2 rounded-full border border-emerald-400/50 bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 px-4 py-3 font-display text-xs font-black text-black shadow-2xl shadow-emerald-500/40 backdrop-blur-xl transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
+        >
+          <Camera className="h-4 w-4 text-black" />
+          <span>Escanear Precio</span>
+        </button>
+      </div>
+
+      {/* Instant Camera Price Scanner Modal */}
+      <PriceScannerModal
+        isOpen={scannerOpen}
+        onClose={() => setScannerOpen(false)}
+      />
     </main>
   )
 }

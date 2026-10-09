@@ -70,11 +70,11 @@ export const PROVIDERS_CONFIG: Record<ProviderId, ProviderInfo> = {
   },
   local_cache: {
     id: 'local_cache',
-    name: 'Caché Local Coinvert',
+    name: 'Caché Local Ratex',
     shortName: 'Caché Local',
     tagline: 'Respaldo Sin Conexión',
     description: 'Conjunto de datos estático embebido para contingencias de red o cuotas agotadas.',
-    source: 'Datos locales Coinvert',
+    source: 'Datos locales Ratex',
     sourceUrl: '#',
     isCompletelyFree: true,
     hasRateLimit: false,

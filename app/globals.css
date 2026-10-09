@@ -96,9 +96,11 @@ body::before {
     radial-gradient(ellipse 40% 30% at 10% 70%, rgba(217, 70, 239, 0.06) 0%, transparent 50%);
 }
 
-body > * {
-  position: relative;
-  z-index: 1;
+@layer base {
+  body > * {
+    position: relative;
+    z-index: 1;
+  }
 }
 
 /* ──── Typography Helpers ──── */

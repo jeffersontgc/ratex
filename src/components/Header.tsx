@@ -4,8 +4,9 @@ import React from 'react'
 import { APP_NAME } from '../utils/constants'
 import { NAV_ITEMS } from '../utils/data'
 import ProviderSelector from './ProviderSelector'
+import PriceScannerModal from './PriceScannerModal'
 import { useRatesStore } from '../store/useRatesStore'
-import { RefreshCw, Activity, Menu, X } from 'lucide-react'
+import { RefreshCw, Activity, Menu, X, Camera } from 'lucide-react'
 
 export interface HeaderProps {
   className?: string
@@ -15,6 +16,7 @@ const Header: React.FC<HeaderProps> = ({ className = '' }) => {
   const isLoading = useRatesStore((state) => state.isLoading)
   const refreshRates = useRatesStore((state) => state.refreshRates)
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false)
+  const [scannerOpen, setScannerOpen] = React.useState(false)
 
   return (
     <header
@@ -83,6 +85,17 @@ const Header: React.FC<HeaderProps> = ({ className = '' }) => {
               />
             </button>
 
+            {/* Camera Price Scanner Button */}
+            <button
+              type="button"
+              onClick={() => setScannerOpen(true)}
+              title="Escanear precios con cámara (AR)"
+              className="flex h-10 items-center gap-1.5 rounded-xl border border-emerald-500/30 bg-emerald-950/40 px-3 text-xs font-semibold text-emerald-300 backdrop-blur-lg transition-all duration-200 hover:border-emerald-400 hover:bg-emerald-900/50 hover:text-white active:scale-95 cursor-pointer shadow-lg shadow-emerald-500/5"
+            >
+              <Camera className="h-4 w-4 text-emerald-400" />
+              <span className="hidden sm:inline">Escanear</span>
+            </button>
+
             {/* Provider Selector */}
             <ProviderSelector />
 
@@ -101,7 +114,20 @@ const Header: React.FC<HeaderProps> = ({ className = '' }) => {
       {/* Mobile Nav Drawer */}
       {mobileMenuOpen && (
         <div className="animate-float-up border-b border-[var(--au-border)] bg-[var(--au-void)]/95 backdrop-blur-2xl p-4 md:hidden">
-          <nav className="flex flex-col gap-1">
+          <nav className="flex flex-col gap-2">
+            {/* Quick Mobile Scanner Access */}
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false)
+                setScannerOpen(true)
+              }}
+              className="flex items-center gap-2.5 rounded-xl border border-emerald-500/30 bg-emerald-950/40 px-4 py-3 text-sm font-bold text-emerald-300 transition-all hover:bg-emerald-900/50 hover:text-white"
+            >
+              <Camera className="h-4 w-4 text-emerald-400" />
+              <span>Escanear Precios con Cámara (AR)</span>
+            </button>
+
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.id}
@@ -115,6 +141,12 @@ const Header: React.FC<HeaderProps> = ({ className = '' }) => {
           </nav>
         </div>
       )}
+
+      {/* Instant Camera Price Scanner Modal */}
+      <PriceScannerModal
+        isOpen={scannerOpen}
+        onClose={() => setScannerOpen(false)}
+      />
     </header>
   )
 }

@@ -14,10 +14,10 @@ export const MAX_AMOUNT_VALUE = 1000000000
 export const DECIMAL_PLACES_DISPLAY = 2
 export const DECIMAL_PLACES_RATE = 4
 
-export const APP_NAME = 'Coinvert'
+export const APP_NAME = 'Ratex'
 export const APP_TAGLINE = 'Tasas Oficiales de Divisas'
-export const APP_DESCRIPTION = 'Conversor de divisas para América Latina y el mundo con tasas de referencia oficiales.'
-export const APP_COPYRIGHT = '© 2026 Coinvert. Todos los derechos reservados.'
+export const APP_DESCRIPTION = 'Conversor de divisas inteligente y tipos de cambio oficiales en tiempo real para América Latina y el mundo.'
+export const APP_COPYRIGHT = '© 2026 Ratex. Todos los derechos reservados.'
 
 export const API_DOCS_URL = 'https://api.frankfurter.dev'
 export const GITHUB_REPO_URL = 'https://github.com'

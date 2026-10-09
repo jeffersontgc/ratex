@@ -9,8 +9,8 @@ import {
 import { DEFAULT_BASE_CURRENCY, FALLBACK_RATES_DATE } from '../utils/constants'
 import { fetchRatesByProvider } from '../services/providerRates.service'
 
-const STORAGE_KEY_PROVIDER = 'coinvert_active_provider'
-const STORAGE_KEY_SIMULATED_LIMITS = 'coinvert_simulated_limits'
+const STORAGE_KEY_PROVIDER = 'ratex_active_provider'
+const STORAGE_KEY_SIMULATED_LIMITS = 'ratex_simulated_limits'
 
 export interface RatesStoreState {
   activeProviderId: ProviderId

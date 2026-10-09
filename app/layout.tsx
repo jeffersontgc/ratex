@@ -37,6 +37,8 @@ export const metadata: Metadata = {
   description:
     'Conversor de divisas inteligente con tasas de cambio oficiales del Banco Central Europeo. Cotizaciones precisas para más de 160 monedas y Latinoamérica sin comisiones ocultas.',
   keywords: [
+    'ratex',
+    'ratex app',
     'conversor de divisas',
     'tipo de cambio',
     'tasas de cambio oficiales',
@@ -48,9 +50,9 @@ export const metadata: Metadata = {
     'fintech',
     'forex',
   ],
-  authors: [{ name: 'Coinvert' }],
-  creator: 'Coinvert',
-  publisher: 'Coinvert',
+  authors: [{ name: 'Ratex' }],
+  creator: 'Ratex',
+  publisher: 'Ratex',
   alternates: {
     canonical: '/',
   },

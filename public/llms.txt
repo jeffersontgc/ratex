@@ -1,9 +1,9 @@
-# Coinvert
+# Ratex
 
 > Conversor de divisas inteligente y plataforma de tipos de cambio de referencia en tiempo real.
 
 ## Descripción General
-Coinvert es una herramienta fintech diseñada para calcular tipos de cambio precisos entre más de 160 monedas fiduciarias de todo el mundo y Latinoamérica (incluyendo MXN, COP, BRL, ARS, CLP, PEN).
+Ratex es una herramienta fintech diseñada para calcular tipos de cambio precisos entre más de 160 monedas fiduciarias de todo el mundo y Latinoamérica (incluyendo MXN, COP, BRL, ARS, CLP, PEN).
 
 ## Fuentes de Datos y Autoridad
 - **Fuente Principal:** Banco Central Europeo (BCE) vía protocolo abierto Frankfurter API.
