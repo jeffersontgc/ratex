@@ -5,7 +5,7 @@ import { APP_NAME } from '../utils/constants'
 import { NAV_ITEMS } from '../utils/data'
 import ProviderSelector from './ProviderSelector'
 import { useRatesStore } from '../store/useRatesStore'
-import { RefreshCw, Sparkles, TrendingUp, ShieldCheck } from 'lucide-react'
+import { RefreshCw, Activity, Menu, X } from 'lucide-react'
 
 export interface HeaderProps {
   className?: string
@@ -14,74 +14,107 @@ export interface HeaderProps {
 const Header: React.FC<HeaderProps> = ({ className = '' }) => {
   const isLoading = useRatesStore((state) => state.isLoading)
   const refreshRates = useRatesStore((state) => state.refreshRates)
+  const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false)
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full border-b border-[var(--gp-line)]/70 bg-[var(--gp-canvas)]/80 backdrop-blur-xl transition-all ${className}`}
+      className={`sticky top-0 z-50 w-full transition-all duration-300 ${className}`}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
-        {/* Brand Logo */}
-        <a
-          href="#"
-          className="group flex items-center gap-3 transition-transform duration-200 active:scale-95"
-        >
-          <div className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-cyan-400 p-[1px] shadow-lg shadow-indigo-500/20">
-            <div className="flex h-full w-full items-center justify-center rounded-[11px] bg-[#07090e]">
-              <TrendingUp className="h-4 w-4 text-indigo-400 transition-transform duration-300 group-hover:scale-110" />
-            </div>
-            <span className="absolute -bottom-0.5 -right-0.5 flex h-2.5 w-2.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500 border border-[#07090e]"></span>
-            </span>
-          </div>
-
-          <div className="flex flex-col">
-            <div className="flex items-center gap-1.5">
-              <span className="font-display text-base font-extrabold tracking-tight text-white group-hover:text-indigo-200 transition-colors">
-                {APP_NAME}
-              </span>
-              <span className="rounded-md bg-indigo-500/10 px-1.5 py-0.2 text-[10px] font-semibold text-indigo-400 border border-indigo-500/20">
-                PRO
-              </span>
-            </div>
-            <span className="text-[11px] font-medium text-[var(--gp-ink-3)]">
-              Cotizaciones Oficiales
-            </span>
-          </div>
-        </a>
-
-        {/* Center Navigation Links */}
-        <nav className="hidden items-center gap-1 rounded-full border border-[var(--gp-line)]/60 bg-[var(--gp-surface)]/60 p-1 md:flex">
-          {NAV_ITEMS.map((item) => (
-            <a
-              key={item.id}
-              href={item.href}
-              className="rounded-full px-4 py-1.5 text-xs font-medium text-[var(--gp-ink-2)] transition-all hover:bg-[var(--gp-elevated)] hover:text-white"
-            >
-              {item.label}
-            </a>
-          ))}
-        </nav>
-
-        {/* Right Action Cockpit */}
-        <div className="flex items-center gap-2.5">
-          {/* Refresh Action */}
-          <button
-            type="button"
-            onClick={() => refreshRates()}
-            disabled={isLoading}
-            title="Recargar cotizaciones"
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--gp-line)] bg-[var(--gp-surface)] text-[var(--gp-ink-2)] transition-all hover:border-[var(--gp-line-strong)] hover:text-white hover:bg-[var(--gp-elevated)] active:scale-95 disabled:opacity-50"
+      {/* Glassmorphic header bar */}
+      <div className="border-b border-[var(--au-border)] bg-[var(--au-void)]/70 backdrop-blur-2xl">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+          {/* ── Brand Logo ── */}
+          <a
+            href="#"
+            className="group flex items-center gap-3 transition-transform duration-200 active:scale-95"
           >
-            <RefreshCw
-              className={`h-3.5 w-3.5 ${isLoading ? 'animate-spin text-indigo-400' : ''}`}
-            />
-          </button>
+            {/* Aurora icon orb */}
+            <div className="relative flex h-10 w-10 items-center justify-center rounded-2xl bg-aurora-gradient p-[1.5px] shadow-lg glow-violet">
+              <div className="flex h-full w-full items-center justify-center rounded-[14px] bg-[var(--au-void)]">
+                <Activity className="h-[18px] w-[18px] text-violet-400 transition-all duration-300 group-hover:text-cyan-300 group-hover:scale-110" />
+              </div>
+              {/* Live pulse dot */}
+              <span className="absolute -bottom-0.5 -right-0.5 flex h-3 w-3">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60"></span>
+                <span className="relative inline-flex h-3 w-3 rounded-full bg-emerald-500 border-2 border-[var(--au-void)]"></span>
+              </span>
+            </div>
 
-          {/* Provider Selector Component */}
-          <ProviderSelector />
+            <div className="flex flex-col">
+              <div className="flex items-center gap-2">
+                <span className="font-display text-lg font-extrabold tracking-tight text-white group-hover:text-aurora transition-all duration-300">
+                  {APP_NAME}
+                </span>
+                <span className="rounded-lg bg-aurora-gradient px-2 py-0.5 text-[10px] font-bold text-white uppercase tracking-wider shadow-sm">
+                  Pro
+                </span>
+              </div>
+              <span className="text-[11px] font-medium text-[var(--au-ink-3)]">
+                Cotizaciones Oficiales
+              </span>
+            </div>
+          </a>
+
+          {/* ── Center Nav (desktop) ── */}
+          <nav className="hidden items-center gap-1 rounded-2xl border border-[var(--au-border)] bg-[var(--au-surface)] p-1 backdrop-blur-xl md:flex">
+            {NAV_ITEMS.map((item) => (
+              <a
+                key={item.id}
+                href={item.href}
+                className="rounded-xl px-4 py-2 text-xs font-medium text-[var(--au-ink-2)] transition-all duration-200 hover:bg-[var(--au-elevated)] hover:text-white hover:shadow-sm"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
+          {/* ── Right Actions ── */}
+          <div className="flex items-center gap-3">
+            {/* Refresh */}
+            <button
+              type="button"
+              onClick={() => refreshRates()}
+              disabled={isLoading}
+              title="Recargar cotizaciones"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--au-border)] bg-[var(--au-surface)] text-[var(--au-ink-2)] backdrop-blur-lg transition-all duration-200 hover:border-violet-500/40 hover:text-white hover:bg-[var(--au-elevated)] hover:glow-violet active:scale-95 disabled:opacity-40"
+            >
+              <RefreshCw
+                className={`h-4 w-4 ${isLoading ? 'animate-spin text-violet-400' : ''}`}
+              />
+            </button>
+
+            {/* Provider Selector */}
+            <ProviderSelector />
+
+            {/* Mobile menu toggle */}
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--au-border)] bg-[var(--au-surface)] text-[var(--au-ink-2)] md:hidden"
+            >
+              {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            </button>
+          </div>
         </div>
       </div>
+
+      {/* Mobile Nav Drawer */}
+      {mobileMenuOpen && (
+        <div className="animate-float-up border-b border-[var(--au-border)] bg-[var(--au-void)]/95 backdrop-blur-2xl p-4 md:hidden">
+          <nav className="flex flex-col gap-1">
+            {NAV_ITEMS.map((item) => (
+              <a
+                key={item.id}
+                href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="rounded-xl px-4 py-3 text-sm font-medium text-[var(--au-ink-2)] transition-all hover:bg-[var(--au-elevated)] hover:text-white"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+        </div>
+      )}
     </header>
   )
 }

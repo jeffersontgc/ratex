@@ -3,84 +3,108 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * Modern Apex Fintech Design System
- * Deep obsidian canvas, luminous accents, glassmorphic elevation, and crisp financial typography.
+ * ✦ AURORA GRADIENT DESIGN SYSTEM ✦
+ * Deep space canvas with vibrant aurora borealis gradients,
+ * premium glassmorphism, luminous borders, and fluid micro-animations.
  */
 :root {
   color-scheme: dark;
 
-  /* Canvas & Surfaces */
-  --gp-canvas: #07090e;
-  --gp-surface: #0e131f;
-  --gp-surface-glass: rgba(14, 19, 31, 0.75);
-  --gp-elevated: #151d30;
-  --gp-surface-muted: #101726;
-  --gp-line: #1c263a;
-  --gp-line-subtle: rgba(255, 255, 255, 0.07);
-  --gp-line-strong: #2a3a54;
+  /* ──── Canvas & Surfaces ──── */
+  --au-void: #030711;
+  --au-canvas: #060b18;
+  --au-surface: rgba(10, 18, 40, 0.65);
+  --au-surface-solid: #0a1228;
+  --au-elevated: rgba(16, 28, 60, 0.55);
+  --au-elevated-solid: #101c3c;
+  --au-card: rgba(8, 14, 32, 0.72);
 
-  /* Typography Colors */
-  --gp-ink: #f8fafc;
-  --gp-ink-2: #cbd5e1;
-  --gp-ink-3: #8292a8;
-  --gp-ink-placeholder: #64748b;
+  /* ──── Borders & Lines ──── */
+  --au-border: rgba(255, 255, 255, 0.08);
+  --au-border-subtle: rgba(255, 255, 255, 0.04);
+  --au-border-strong: rgba(255, 255, 255, 0.14);
+  --au-border-glow: rgba(139, 92, 246, 0.35);
 
-  /* Brand Accents & Gradients */
-  --gp-pulse: #6366f1;
-  --gp-link: #818cf8;
-  --gp-primary: #4f46e5;
-  --gp-on-primary: #ffffff;
-  --gp-primary-hover: #5b54f6;
-  --gp-secondary: #0f172a;
-  --gp-on-secondary: #f8fafc;
-  --gp-secondary-hover: #1e293b;
+  /* ──── Aurora Accent Palette ──── */
+  --au-violet: #8b5cf6;
+  --au-violet-bright: #a78bfa;
+  --au-purple: #7c3aed;
+  --au-fuchsia: #d946ef;
+  --au-cyan: #06b6d4;
+  --au-cyan-bright: #22d3ee;
+  --au-teal: #14b8a6;
+  --au-emerald: #10b981;
+  --au-emerald-bright: #34d399;
+  --au-rose: #f43f5e;
+  --au-amber: #f59e0b;
+  --au-amber-bright: #fbbf24;
 
-  /* Status Colors */
-  --gp-emerald: #10b981;
-  --gp-emerald-ink: #34d399;
-  --gp-sun: #f59e0b;
-  --gp-sun-ink: #fbbf24;
-  --gp-danger: #f43f5e;
-  --gp-danger-ink: #fb7185;
+  /* ──── Typography Colors ──── */
+  --au-ink: #f1f5f9;
+  --au-ink-2: #94a3b8;
+  --au-ink-3: #64748b;
+  --au-ink-muted: #475569;
+  --au-ink-placeholder: #475569;
+  --au-on-accent: #ffffff;
 
-  /* Tags & Micro Badges */
-  --gp-tag-blue: rgba(79, 70, 229, 0.15);
-  --gp-tag-blue-ink: #a5b4fc;
-  --gp-tag-sun: rgba(245, 158, 11, 0.15);
-  --gp-tag-sun-ink: #fcd34d;
-  --gp-tag-error: rgba(244, 63, 94, 0.15);
-  --gp-tag-error-ink: #fda4af;
-  --gp-tag-emerald: rgba(16, 185, 129, 0.15);
-  --gp-tag-emerald-ink: #6ee7b7;
-  --gp-tag-muted: #162033;
-  --gp-tag-muted-ink: #94a3b8;
+  /* ──── Primary Gradient (for buttons, CTAs) ──── */
+  --au-primary-from: #7c3aed;
+  --au-primary-via: #6366f1;
+  --au-primary-to: #06b6d4;
 
-  --gp-logo-wordmark: #ffffff;
-  --gp-logo-pulse: #6366f1;
+  /* ──── Semantic Tags ──── */
+  --au-tag-violet: rgba(139, 92, 246, 0.15);
+  --au-tag-violet-ink: #c4b5fd;
+  --au-tag-cyan: rgba(6, 182, 212, 0.15);
+  --au-tag-cyan-ink: #67e8f9;
+  --au-tag-emerald: rgba(16, 185, 129, 0.12);
+  --au-tag-emerald-ink: #6ee7b7;
+  --au-tag-rose: rgba(244, 63, 94, 0.12);
+  --au-tag-rose-ink: #fda4af;
+  --au-tag-amber: rgba(245, 158, 11, 0.12);
+  --au-tag-amber-ink: #fcd34d;
 }
 
+/* ──── Global Reset & Base ──── */
 html {
   scroll-behavior: smooth;
   color-scheme: dark;
 }
 
 body {
-  background-color: var(--gp-canvas);
-  color: var(--gp-ink);
+  background-color: var(--au-void);
+  color: var(--au-ink);
   font-family: var(--font-dm-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
-  background-image: 
-    radial-gradient(at 10% 10%, rgba(99, 102, 241, 0.08) 0px, transparent 50%),
-    radial-gradient(at 90% 20%, rgba(139, 92, 246, 0.06) 0px, transparent 50%),
-    radial-gradient(at 50% 80%, rgba(16, 185, 129, 0.04) 0px, transparent 50%);
-  background-attachment: fixed;
+  -moz-osx-font-smoothing: grayscale;
+  position: relative;
 }
 
-/* Typography helper classes */
+/* Aurora ambient background — layered radial gradients */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 10%, rgba(139, 92, 246, 0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 15%, rgba(6, 182, 212, 0.10) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 35% at 50% 90%, rgba(16, 185, 129, 0.07) 0%, transparent 50%),
+    radial-gradient(ellipse 90% 60% at 65% 50%, rgba(124, 58, 237, 0.05) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 30% at 10% 70%, rgba(217, 70, 239, 0.06) 0%, transparent 50%);
+}
+
+body > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ──── Typography Helpers ──── */
 .font-display {
   font-family: var(--font-sora), -apple-system, BlinkMacSystemFont, sans-serif;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
 }
 
 .font-body {
@@ -91,98 +115,260 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Modern Glow & Glass Utilities */
-.glass-panel {
-  background: var(--gp-surface-glass);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--gp-line-subtle);
+/* ──── Glass Panel System ──── */
+.aurora-glass {
+  background: var(--au-surface);
+  backdrop-filter: blur(24px) saturate(1.5);
+  -webkit-backdrop-filter: blur(24px) saturate(1.5);
+  border: 1px solid var(--au-border);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.glass-panel-hover {
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+.aurora-glass:hover {
+  border-color: var(--au-border-glow);
+  box-shadow:
+    0 0 0 1px rgba(139, 92, 246, 0.08),
+    0 16px 48px -12px rgba(139, 92, 246, 0.12),
+    0 0 60px -20px rgba(6, 182, 212, 0.08);
 }
 
-.glass-panel-hover:hover {
-  border-color: rgba(99, 102, 241, 0.35);
-  box-shadow: 0 12px 36px -8px rgba(79, 70, 229, 0.12);
-  transform: translateY(-2px);
+.aurora-card {
+  background: var(--au-card);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  border: 1px solid var(--au-border);
+  border-radius: 24px;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.glow-indigo {
-  box-shadow: 0 0 35px -5px rgba(99, 102, 241, 0.25);
+.aurora-card:hover {
+  border-color: rgba(139, 92, 246, 0.3);
+  transform: translateY(-3px);
+  box-shadow:
+    0 20px 60px -15px rgba(139, 92, 246, 0.15),
+    0 0 40px -20px rgba(6, 182, 212, 0.1);
+}
+
+/* ──── Luminous Glow Effects ──── */
+.glow-violet {
+  box-shadow:
+    0 0 40px -8px rgba(139, 92, 246, 0.3),
+    0 0 80px -20px rgba(124, 58, 237, 0.15);
+}
+
+.glow-cyan {
+  box-shadow:
+    0 0 40px -8px rgba(6, 182, 212, 0.25),
+    0 0 80px -20px rgba(34, 211, 238, 0.1);
 }
 
 .glow-emerald {
-  box-shadow: 0 0 30px -5px rgba(16, 185, 129, 0.2);
+  box-shadow:
+    0 0 30px -5px rgba(16, 185, 129, 0.2);
 }
 
-/* Custom sleek scrollbar */
+.glow-aurora {
+  box-shadow:
+    0 0 50px -10px rgba(139, 92, 246, 0.2),
+    0 0 80px -20px rgba(6, 182, 212, 0.15),
+    0 0 120px -30px rgba(16, 185, 129, 0.1);
+}
+
+/* ──── Aurora Gradient Borders (animated) ──── */
+.aurora-border-glow {
+  position: relative;
+  overflow: hidden;
+}
+
+.aurora-border-glow::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--aurora-angle, 0deg),
+    var(--au-violet),
+    var(--au-cyan),
+    var(--au-emerald),
+    var(--au-fuchsia),
+    var(--au-violet)
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  animation: aurora-spin 6s linear infinite;
+}
+
+.aurora-border-glow:hover::before {
+  opacity: 0.5;
+}
+
+.aurora-border-glow::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--au-canvas);
+}
+
+/* ──── Custom Scrollbar ──── */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--gp-canvas);
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--gp-line);
+  background: rgba(139, 92, 246, 0.2);
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--gp-line-strong);
+  background: rgba(139, 92, 246, 0.4);
 }
 
-/* Animación serpiente en el borde (Snake border beam) */
-@keyframes snake-rotate {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* ──── Keyframes ──── */
+@keyframes aurora-spin {
+  from { --aurora-angle: 0deg; }
+  to { --aurora-angle: 360deg; }
 }
 
-.animate-snake-border,
-.group:hover .group-hover\:animate-snake-border {
-  animation: snake-rotate 3.2s linear infinite;
-}
-
-/* Ambient Pulse Animations */
-@keyframes pulse-subtle {
+@keyframes aurora-drift {
   0%, 100% {
-    opacity: 0.6;
-    transform: scale(1);
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.5;
+    box-shadow: 0 0 20px -5px rgba(139, 92, 246, 0.3);
   }
   50% {
     opacity: 1;
-    transform: scale(1.05);
+    box-shadow: 0 0 30px -5px rgba(139, 92, 246, 0.5);
   }
 }
 
-.animate-pulse-subtle {
-  animation: pulse-subtle 3s ease-in-out infinite;
-}
-
-/* Marquee Animation for Market Ticker */
-@keyframes marquee-scroll {
+@keyframes float-up {
   0% {
-    transform: translateX(0%);
+    opacity: 0;
+    transform: translateY(16px);
   }
   100% {
-    transform: translateX(-50%);
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-.animate-marquee {
-  display: flex;
-  width: max-content;
-  animation: marquee-scroll 40s linear infinite;
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
 }
 
-.animate-marquee:hover {
+@keyframes breath {
+  0%, 100% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+
+@keyframes ticker-scroll {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ──── Animation Utilities ──── */
+.animate-aurora-drift {
+  background-size: 200% 200%;
+  animation: aurora-drift 8s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.animate-float-up {
+  animation: float-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 25%,
+    rgba(139, 92, 246, 0.06) 50%,
+    transparent 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2.5s ease-in-out infinite;
+}
+
+.animate-breath {
+  animation: breath 4s ease-in-out infinite;
+}
+
+.animate-ticker {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 45s linear infinite;
+}
+
+.animate-ticker:hover {
   animation-play-state: paused;
+}
+
+/* ──── Gradient Text Utility ──── */
+.text-aurora {
+  background: linear-gradient(135deg, var(--au-violet-bright), var(--au-cyan-bright), var(--au-emerald-bright));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-aurora-warm {
+  background: linear-gradient(135deg, var(--au-fuchsia), var(--au-violet-bright), var(--au-cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ──── Gradient Backgrounds ──── */
+.bg-aurora-gradient {
+  background: linear-gradient(135deg, var(--au-primary-from), var(--au-primary-via), var(--au-primary-to));
+}
+
+.bg-aurora-gradient-soft {
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.15), rgba(99, 102, 241, 0.1), rgba(6, 182, 212, 0.08));
+}
+
+/* ──── No Scrollbar utility ──── */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ──── Stagger animation helpers ──── */
+.stagger-1 { animation-delay: 0.05s; }
+.stagger-2 { animation-delay: 0.1s; }
+.stagger-3 { animation-delay: 0.15s; }
+.stagger-4 { animation-delay: 0.2s; }
+.stagger-5 { animation-delay: 0.25s; }
+.stagger-6 { animation-delay: 0.3s; }
+.stagger-7 { animation-delay: 0.35s; }
+.stagger-8 { animation-delay: 0.4s; }
+
+/* ──── Focus ring (accessibility) ──── */
+.focus-aurora:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--au-canvas),
+    0 0 0 4px var(--au-violet);
 }

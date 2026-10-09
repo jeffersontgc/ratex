@@ -8,19 +8,19 @@ import './globals.css'
 const sora = Sora({
   subsets: ['latin'],
   variable: '--font-sora',
-  weight: ['600', '700', '800'],
+  weight: ['400', '500', '600', '700', '800'],
   display: 'swap',
 })
 
 const dmSans = DM_Sans({
   subsets: ['latin'],
   variable: '--font-dm-sans',
-  weight: ['400', '500', '700'],
+  weight: ['400', '500', '600', '700'],
   display: 'swap',
 })
 
 export const viewport: Viewport = {
-  themeColor: '#07090e',
+  themeColor: '#030711',
   width: 'device-width',
   initialScale: 1,
 }
@@ -142,7 +142,15 @@ const RootLayout = ({ children }: RootLayoutProps): React.JSX.Element => {
         <link rel="preconnect" href="https://api.frankfurter.dev" />
         <link rel="preconnect" href="https://flagicons.lipis.dev" />
         <link rel="preconnect" href="https://www.googletagmanager.com" />
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
+
+        {/* Google AdSense Script for Account Verification & Auto Ads */}
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1043527544055863"
+          crossOrigin="anonymous"
+        />
 
         {/* Structured Data JSON-LD */}
         <script
@@ -150,7 +158,7 @@ const RootLayout = ({ children }: RootLayoutProps): React.JSX.Element => {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="flex min-h-full flex-col font-body selection:bg-indigo-500/30 selection:text-indigo-300">
+      <body className="flex min-h-full flex-col font-body selection:bg-violet-500/30 selection:text-violet-200">
         {/* Google tag (gtag.js) */}
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}

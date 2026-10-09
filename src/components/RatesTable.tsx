@@ -11,7 +11,7 @@ import {
 } from '../utils/util'
 import FlagIcon from './FlagIcon'
 import Pagination from './utils/pagination'
-import { Search, ArrowUpDown, Globe2, Sparkles, ArrowRight } from 'lucide-react'
+import { Search, Globe2, ArrowRight } from 'lucide-react'
 
 export interface RatesTableProps {
   rates: Record<string, number>
@@ -100,78 +100,63 @@ const RatesTable: React.FC<RatesTableProps> = ({
 
   return (
     <section id="rates-table" className={`w-full ${className}`}>
-      {/* Header section with search & regional tabs */}
-      <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+      {/* ── Header ── */}
+      <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
         <div>
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-indigo-500/10 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-indigo-400 border border-indigo-500/20">
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-cyan-500/8 px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider text-cyan-400 border border-cyan-500/20">
             <Globe2 className="h-3 w-3" />
             <span>Matriz de Cotizaciones Globales</span>
           </div>
-          <h3 className="font-display mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+          <h3 className="font-display mt-3 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
             {UI_TEXTS.ratesTableTitle}
           </h3>
-          <p className="mt-1 text-xs text-[var(--gp-ink-2)] sm:text-sm">
-            Cotizaciones de referencia relativas a la moneda base seleccionada: <strong className="text-indigo-400 font-semibold">{sourceCurrency}</strong>
+          <p className="mt-1.5 text-xs text-[var(--au-ink-2)] sm:text-sm">
+            Cotizaciones de referencia relativas a la moneda base seleccionada: <strong className="text-violet-400 font-semibold">{sourceCurrency}</strong>
           </p>
         </div>
 
-        {/* Search input with sleek design */}
+        {/* Search */}
         <div className="w-full md:w-80">
           <div className="relative">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--gp-ink-3)]" />
+            <Search className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--au-ink-3)]" />
             <input
               type="search"
               value={filterQuery}
               onChange={handleFilterChange}
               placeholder="Buscar por divisa, país..."
-              className="h-[46px] w-full rounded-2xl border border-[var(--gp-line)] bg-[var(--gp-surface)] pl-10 pr-4 text-xs text-white placeholder-[var(--gp-ink-placeholder)] transition-all hover:border-[var(--gp-line-strong)] focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+              className="h-12 w-full rounded-2xl border border-[var(--au-border)] bg-[var(--au-surface)] pl-11 pr-4 text-xs text-white placeholder-[var(--au-ink-placeholder)] backdrop-blur-lg transition-all hover:border-[var(--au-border-strong)] focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20"
             />
           </div>
         </div>
       </div>
 
-      {/* Regional filter pills */}
+      {/* ── Regional Filters ── */}
       <div className="mt-4 flex flex-wrap items-center gap-2">
-        <button
-          type="button"
-          onClick={() => handleRegionChange('all')}
-          className={`cursor-pointer rounded-xl px-3 py-1.5 text-xs font-semibold transition-all ${
-            regionFilter === 'all'
-              ? 'bg-indigo-600 text-white shadow-sm'
-              : 'border border-[var(--gp-line)] bg-[var(--gp-surface)] text-[var(--gp-ink-2)] hover:border-indigo-500/40 hover:text-white'
-          }`}
-        >
-          Todas las divisas ({CURRENCY_INFO_LIST.length})
-        </button>
-        <button
-          type="button"
-          onClick={() => handleRegionChange('latam')}
-          className={`cursor-pointer rounded-xl px-3 py-1.5 text-xs font-semibold transition-all ${
-            regionFilter === 'latam'
-              ? 'bg-indigo-600 text-white shadow-sm'
-              : 'border border-[var(--gp-line)] bg-[var(--gp-surface)] text-[var(--gp-ink-2)] hover:border-indigo-500/40 hover:text-white'
-          }`}
-        >
-          Latinoamérica ({CURRENCY_INFO_LIST.filter(c => LATAM_CODES.has(c.code)).length})
-        </button>
-        <button
-          type="button"
-          onClick={() => handleRegionChange('g10')}
-          className={`cursor-pointer rounded-xl px-3 py-1.5 text-xs font-semibold transition-all ${
-            regionFilter === 'g10'
-              ? 'bg-indigo-600 text-white shadow-sm'
-              : 'border border-[var(--gp-line)] bg-[var(--gp-surface)] text-[var(--gp-ink-2)] hover:border-indigo-500/40 hover:text-white'
-          }`}
-        >
-          G10 / Reservas
-        </button>
+        {[
+          { key: 'all' as const, label: `Todas las divisas (${CURRENCY_INFO_LIST.length})` },
+          { key: 'latam' as const, label: `Latinoamérica (${CURRENCY_INFO_LIST.filter(c => LATAM_CODES.has(c.code)).length})` },
+          { key: 'g10' as const, label: 'G10 / Reservas' },
+        ].map((item) => (
+          <button
+            key={item.key}
+            type="button"
+            onClick={() => handleRegionChange(item.key)}
+            className={`cursor-pointer rounded-xl px-3.5 py-2 text-xs font-semibold transition-all duration-200 ${
+              regionFilter === item.key
+                ? 'bg-aurora-gradient text-white shadow-sm shadow-violet-500/20'
+                : 'border border-[var(--au-border)] bg-[var(--au-surface)] text-[var(--au-ink-2)] hover:border-violet-500/30 hover:text-white backdrop-blur-lg'
+            }`}
+          >
+            {item.label}
+          </button>
+        ))}
       </div>
 
-      {/* Table Container */}
-      <div className="mt-4 overflow-hidden rounded-[24px] border border-[var(--gp-line)] bg-gradient-to-b from-[#0e1422] to-[#07090e] shadow-xl">
+      {/* ── Table ── */}
+      <div className="mt-5 overflow-hidden rounded-[28px] border border-[var(--au-border)] bg-[var(--au-card)] shadow-xl backdrop-blur-2xl">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-[var(--gp-line)] bg-[#07090e]/80 text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--gp-ink-3)]">
+            <thead className="border-b border-[var(--au-border)] bg-[var(--au-void)]/60 text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--au-ink-3)]">
               <tr>
                 <th scope="col" className="px-5 py-4">
                   {UI_TEXTS.tableColCurrency}
@@ -190,15 +175,15 @@ const RatesTable: React.FC<RatesTableProps> = ({
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[var(--gp-line)]/50">
+            <tbody className="divide-y divide-[var(--au-border)]">
               {paginatedCurrencies.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="px-5 py-12 text-center text-sm text-[var(--gp-ink-3)]">
+                  <td colSpan={5} className="px-5 py-14 text-center text-sm text-[var(--au-ink-3)]">
                     <p>No se encontraron divisas para &ldquo;{filterQuery}&rdquo;.</p>
                     <button
                       type="button"
                       onClick={() => { setFilterQuery(''); setRegionFilter('all'); }}
-                      className="mt-2 text-xs font-semibold text-indigo-400 hover:underline"
+                      className="mt-2 text-xs font-semibold text-violet-400 hover:underline"
                     >
                       Limpiar búsqueda
                     </button>
@@ -214,10 +199,10 @@ const RatesTable: React.FC<RatesTableProps> = ({
                     <tr
                       key={item.code}
                       onClick={(): void => handleRowClick(item.code)}
-                      className={`group cursor-pointer transition-colors ${
+                      className={`group cursor-pointer transition-all duration-200 ${
                         isCurrentBase
-                          ? 'bg-indigo-500/10'
-                          : 'hover:bg-[var(--gp-elevated)]/60'
+                          ? 'bg-violet-500/8'
+                          : 'hover:bg-[var(--au-elevated)]/40'
                       }`}
                     >
                       {/* Currency Flag & Code */}
@@ -225,15 +210,15 @@ const RatesTable: React.FC<RatesTableProps> = ({
                         <div className="flex items-center gap-3">
                           <FlagIcon countryCode={item.flag} alt={item.name} size="md" />
                           <div className="flex flex-col">
-                            <span className="font-display text-sm font-bold text-white group-hover:text-indigo-200">
+                            <span className="font-display text-sm font-bold text-white group-hover:text-violet-300 transition-colors">
                               {item.code}
                             </span>
-                            <span className="text-[11px] text-[var(--gp-ink-3)] font-normal">
+                            <span className="text-[11px] text-[var(--au-ink-3)] font-normal">
                               {item.symbol}
                             </span>
                           </div>
                           {isCurrentBase && (
-                            <span className="rounded-md bg-indigo-600 px-2 py-0.5 text-[10px] font-bold text-white shadow-xs">
+                            <span className="rounded-lg bg-aurora-gradient px-2 py-0.5 text-[10px] font-bold text-white shadow-xs">
                               BASE
                             </span>
                           )}
@@ -242,26 +227,26 @@ const RatesTable: React.FC<RatesTableProps> = ({
 
                       {/* Name & Country */}
                       <td className="px-5 py-4">
-                        <div className="font-medium text-white group-hover:text-indigo-100">{item.name}</div>
-                        <div className="text-xs text-[var(--gp-ink-3)]">{item.country}</div>
+                        <div className="font-medium text-white group-hover:text-violet-200 transition-colors">{item.name}</div>
+                        <div className="text-xs text-[var(--au-ink-3)]">{item.country}</div>
                       </td>
 
                       {/* Direct Rate */}
                       <td className="px-5 py-4 font-display font-semibold tabular-nums text-white">
                         {formatExchangeRate(rate)}{' '}
-                        <span className="text-xs font-normal text-indigo-400">{item.code}</span>
+                        <span className="text-xs font-normal text-cyan-400">{item.code}</span>
                       </td>
 
                       {/* Inverse Rate */}
-                      <td className="px-5 py-4 font-display font-medium tabular-nums text-[var(--gp-ink-2)]">
+                      <td className="px-5 py-4 font-display font-medium tabular-nums text-[var(--au-ink-2)]">
                         {formatExchangeRate(inverseRate)}{' '}
-                        <span className="text-xs font-normal text-[var(--gp-ink-3)]">{sourceCurrency}</span>
+                        <span className="text-xs font-normal text-[var(--au-ink-3)]">{sourceCurrency}</span>
                       </td>
 
-                      {/* Action Button */}
+                      {/* Action */}
                       <td className="px-5 py-4 text-right">
                         {isCurrentBase ? (
-                          <span className="text-[11px] font-semibold text-indigo-400">
+                          <span className="text-[11px] font-semibold text-violet-400">
                             Base actual
                           </span>
                         ) : (
@@ -269,12 +254,12 @@ const RatesTable: React.FC<RatesTableProps> = ({
                             <button
                               type="button"
                               onClick={(e) => handleSetAsBase(item.code, e)}
-                              className="rounded-lg border border-[var(--gp-line)] bg-[var(--gp-canvas)] px-2.5 py-1 text-[11px] font-medium text-[var(--gp-ink-3)] opacity-0 group-hover:opacity-100 hover:border-indigo-500 hover:text-white transition-all"
+                              className="rounded-lg border border-[var(--au-border)] bg-[var(--au-void)]/50 px-2.5 py-1 text-[11px] font-medium text-[var(--au-ink-3)] opacity-0 group-hover:opacity-100 hover:border-violet-500/40 hover:text-white transition-all"
                               title={`Establecer ${item.code} como moneda base`}
                             >
                               Fijar base
                             </button>
-                            <span className="flex items-center gap-1 rounded-lg bg-indigo-600/10 px-2.5 py-1 text-xs font-semibold text-indigo-400 group-hover:bg-indigo-600 group-hover:text-white transition-all">
+                            <span className="flex items-center gap-1 rounded-xl bg-violet-500/10 px-2.5 py-1 text-xs font-semibold text-violet-400 group-hover:bg-aurora-gradient group-hover:text-white transition-all">
                               Convertir <ArrowRight className="h-3 w-3" />
                             </span>
                           </div>
@@ -288,7 +273,7 @@ const RatesTable: React.FC<RatesTableProps> = ({
           </table>
         </div>
 
-        {/* Pagination Bar */}
+        {/* Pagination */}
         {totalItems > 0 && (
           <Pagination
             currentPage={safeCurrentPage}
