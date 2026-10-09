@@ -103,7 +103,7 @@ export const ProviderSelector: React.FC<ProviderSelectorProps> = ({
   }
 
   return (
-    <div className={`relative ${className}`} ref={dropdownRef}>
+    <div className={`relative z-50 ${className}`} ref={dropdownRef}>
       {/* Trigger Button */}
       <button
         type="button"
