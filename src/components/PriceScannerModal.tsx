@@ -477,134 +477,107 @@ export const PriceScannerModal: React.FC<PriceScannerModalProps> = ({
         />
       )}
 
-      {/* ── FLOATING TOP HEADER ── */}
+      {/* ── TOP-RIGHT CLOSE BUTTON ── */}
+      <div className="absolute top-0 right-0 z-40 p-4 sm:p-6 pt-[max(env(safe-area-inset-top),16px)] pointer-events-none">
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Cerrar escáner"
+          className="pointer-events-auto flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-white/20 bg-black/45 text-white backdrop-blur-xl transition-all hover:bg-rose-600/80 hover:border-rose-500/50 active:scale-90 shadow-xl shadow-black/50 cursor-pointer"
+        >
+          <X className="h-5 w-5" />
+        </button>
+      </div>
+
+      {/* ── FLOATING TOP HEADER (Centered with top spacing) ── */}
       <header
-        className="absolute top-0 inset-x-0 z-30 flex flex-col items-center gap-2 px-3 pt-[max(env(safe-area-inset-top),14px)] sm:px-5 pointer-events-none"
+        className="absolute top-0 inset-x-0 z-30 flex flex-col items-center gap-2.5 px-4 pt-[max(env(safe-area-inset-top),24px)] sm:pt-7 pointer-events-none"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="w-full flex items-center justify-between">
-          {/* Circular Close Button */}
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Cerrar escáner"
-            className="pointer-events-auto flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-white/20 bg-black/45 text-white backdrop-blur-xl transition-transform hover:bg-rose-600/80 active:scale-90 shadow-lg shadow-black/50 cursor-pointer"
-          >
-            <X className="h-5 w-5" />
-          </button>
-
-          {/* Floating Currency Pill [ AED ⇄ EUR ] */}
-          <div className="pointer-events-auto flex items-center gap-0.5 rounded-full border border-white/20 bg-[#0a1228]/85 p-1 shadow-2xl backdrop-blur-xl">
-            {/* From Currency */}
-            <div className="relative">
-              <button
-                type="button"
-                onClick={() => {
-                  setShowFromDropdown(!showFromDropdown)
-                  setShowToDropdown(false)
-                }}
-                className="flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold text-white transition-colors hover:bg-white/10 cursor-pointer"
-              >
-                <FlagIcon countryCode={fromMeta.flag} className="h-3.5 w-5 rounded-xs object-cover shadow-xs" />
-                <span>{fromCurrency}</span>
-                <ChevronDown className="h-3 w-3 text-slate-400" />
-              </button>
-
-              {showFromDropdown && (
-                <div className="absolute left-0 top-full mt-2 max-h-56 w-44 overflow-y-auto rounded-2xl border border-white/20 bg-[#060b18]/95 p-1.5 shadow-2xl z-50 backdrop-blur-xl">
-                  {CURRENCY_INFO_LIST.slice(0, 20).map((curr) => (
-                    <button
-                      key={curr.code}
-                      type="button"
-                      onClick={() => {
-                        setFromCurrency(curr.code)
-                        setShowFromDropdown(false)
-                      }}
-                      className={`flex w-full items-center gap-2 rounded-xl px-2.5 py-1.5 text-xs text-left transition-colors cursor-pointer ${
-                        curr.code === fromCurrency ? 'bg-emerald-500/20 text-emerald-300 font-bold' : 'text-slate-200 hover:bg-white/10'
-                      }`}
-                    >
-                      <FlagIcon countryCode={curr.flag} className="h-3 w-4 rounded-xs object-cover" />
-                      <span>{curr.code} - {curr.name}</span>
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            {/* Swap Button */}
+        {/* Floating Currency Capsules [ Flag AED ] ⇄ [ Flag EUR ] */}
+        <div className="pointer-events-auto flex items-center gap-2.5 sm:gap-3">
+          {/* From Currency Pill */}
+          <div className="relative">
             <button
               type="button"
-              onClick={handleSwapCurrencies}
-              title="Invertir divisas"
-              className="flex h-7 w-7 items-center justify-center rounded-full text-slate-300 transition-transform hover:bg-white/15 hover:text-white active:scale-90 cursor-pointer"
+              onClick={() => {
+                setShowFromDropdown(!showFromDropdown)
+                setShowToDropdown(false)
+              }}
+              className="flex items-center gap-2 rounded-full border border-white/15 bg-[#252f44]/85 hover:bg-[#2f3b54] px-4 py-2 sm:px-4.5 sm:py-2.5 text-xs sm:text-sm font-semibold text-white shadow-xl backdrop-blur-xl transition-all active:scale-95 cursor-pointer"
             >
-              <ArrowLeftRight className="h-3.5 w-3.5" />
+              <FlagIcon countryCode={fromMeta.flag} className="h-3.5 w-5 rounded-[3px] object-cover shadow-xs" />
+              <span className="tracking-wide">{fromCurrency}</span>
+              <ChevronDown className="h-3.5 w-3.5 text-slate-400 -mr-0.5" />
             </button>
 
-            {/* To Currency */}
-            <div className="relative">
-              <button
-                type="button"
-                onClick={() => {
-                  setShowToDropdown(!showToDropdown)
-                  setShowFromDropdown(false)
-                }}
-                className="flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold text-white transition-colors hover:bg-white/10 cursor-pointer"
-              >
-                <FlagIcon countryCode={toMeta.flag} className="h-3.5 w-5 rounded-xs object-cover shadow-xs" />
-                <span>{toCurrency}</span>
-                <ChevronDown className="h-3 w-3 text-slate-400" />
-              </button>
-
-              {showToDropdown && (
-                <div className="absolute right-0 top-full mt-2 max-h-56 w-44 overflow-y-auto rounded-2xl border border-white/20 bg-[#060b18]/95 p-1.5 shadow-2xl z-50 backdrop-blur-xl">
-                  {CURRENCY_INFO_LIST.slice(0, 20).map((curr) => (
-                    <button
-                      key={curr.code}
-                      type="button"
-                      onClick={() => {
-                        setToCurrency(curr.code)
-                        setShowToDropdown(false)
-                      }}
-                      className={`flex w-full items-center gap-2 rounded-xl px-2.5 py-1.5 text-xs text-left transition-colors cursor-pointer ${
-                        curr.code === toCurrency ? 'bg-emerald-500/20 text-emerald-300 font-bold' : 'text-slate-200 hover:bg-white/10'
-                      }`}
-                    >
-                      <FlagIcon countryCode={curr.flag} className="h-3 w-4 rounded-xs object-cover" />
-                      <span>{curr.code} - {curr.name}</span>
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
+            {showFromDropdown && (
+              <div className="absolute left-1/2 -translate-x-1/2 sm:left-0 sm:translate-x-0 top-full mt-2 max-h-56 w-48 overflow-y-auto rounded-2xl border border-white/20 bg-[#070e1e]/95 p-1.5 shadow-2xl z-50 backdrop-blur-xl">
+                {CURRENCY_INFO_LIST.slice(0, 24).map((curr) => (
+                  <button
+                    key={curr.code}
+                    type="button"
+                    onClick={() => {
+                      setFromCurrency(curr.code)
+                      setShowFromDropdown(false)
+                    }}
+                    className={`flex w-full items-center gap-2.5 rounded-xl px-2.5 py-1.5 text-xs text-left transition-colors cursor-pointer ${
+                      curr.code === fromCurrency ? 'bg-emerald-500/20 text-emerald-300 font-bold' : 'text-slate-200 hover:bg-white/10'
+                    }`}
+                  >
+                    <FlagIcon countryCode={curr.flag} className="h-3 w-4 rounded-xs object-cover" />
+                    <span>{curr.code} - {curr.name}</span>
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
-          {/* Quick Action Icons: Flash & Flip */}
-          <div className="pointer-events-auto flex items-center gap-1.5">
-            {hasTorchCapability && (
-              <button
-                type="button"
-                onClick={toggleTorch}
-                title="Linterna"
-                className={`flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border backdrop-blur-xl transition-transform active:scale-90 shadow-lg cursor-pointer ${
-                  torchEnabled
-                    ? 'border-amber-400 bg-amber-400/30 text-amber-300 shadow-amber-400/30'
-                    : 'border-white/20 bg-black/45 text-slate-300'
-                }`}
-              >
-                <Zap className="h-4 w-4" />
-              </button>
-            )}
+          {/* Swap Button (Arrows) */}
+          <button
+            type="button"
+            onClick={handleSwapCurrencies}
+            title="Invertir divisas"
+            className="flex h-8 w-8 items-center justify-center rounded-full text-slate-300 transition-all hover:text-white hover:scale-110 active:rotate-180 cursor-pointer"
+          >
+            <ArrowLeftRight className="h-4 w-4" />
+          </button>
 
+          {/* To Currency Pill */}
+          <div className="relative">
             <button
               type="button"
-              onClick={toggleFacingMode}
-              title="Cambiar cámara"
-              className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-white/20 bg-black/45 text-slate-200 backdrop-blur-xl transition-transform active:scale-90 shadow-lg shadow-black/50 cursor-pointer"
+              onClick={() => {
+                setShowToDropdown(!showToDropdown)
+                setShowFromDropdown(false)
+              }}
+              className="flex items-center gap-2 rounded-full border border-white/15 bg-[#252f44]/85 hover:bg-[#2f3b54] px-4 py-2 sm:px-4.5 sm:py-2.5 text-xs sm:text-sm font-semibold text-white shadow-xl backdrop-blur-xl transition-all active:scale-95 cursor-pointer"
             >
-              <RotateCcw className="h-4 w-4" />
+              <FlagIcon countryCode={toMeta.flag} className="h-3.5 w-5 rounded-[3px] object-cover shadow-xs" />
+              <span className="tracking-wide">{toCurrency}</span>
+              <ChevronDown className="h-3.5 w-3.5 text-slate-400 -mr-0.5" />
             </button>
+
+            {showToDropdown && (
+              <div className="absolute right-1/2 translate-x-1/2 sm:right-0 sm:translate-x-0 top-full mt-2 max-h-56 w-48 overflow-y-auto rounded-2xl border border-white/20 bg-[#070e1e]/95 p-1.5 shadow-2xl z-50 backdrop-blur-xl">
+                {CURRENCY_INFO_LIST.slice(0, 24).map((curr) => (
+                  <button
+                    key={curr.code}
+                    type="button"
+                    onClick={() => {
+                      setToCurrency(curr.code)
+                      setShowToDropdown(false)
+                    }}
+                    className={`flex w-full items-center gap-2.5 rounded-xl px-2.5 py-1.5 text-xs text-left transition-colors cursor-pointer ${
+                      curr.code === toCurrency ? 'bg-emerald-500/20 text-emerald-300 font-bold' : 'text-slate-200 hover:bg-white/10'
+                    }`}
+                  >
+                    <FlagIcon countryCode={curr.flag} className="h-3 w-4 rounded-xs object-cover" />
+                    <span>{curr.code} - {curr.name}</span>
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         </div>
 
@@ -681,14 +654,40 @@ export const PriceScannerModal: React.FC<PriceScannerModalProps> = ({
         </div>
       </div>
 
-      {/* ── MINIMAL BOTTOM BAR (Zero Shutter Buttons, Only Gallery Option) ── */}
+      {/* ── MINIMAL BOTTOM BAR (Controls: Flash, Flip Camera & Gallery) ── */}
       <footer className="absolute bottom-0 inset-x-0 z-20 pb-[max(env(safe-area-inset-bottom),20px)] flex flex-col items-center justify-center pointer-events-none">
-        <div className="pointer-events-auto flex items-center gap-3">
+        <div className="pointer-events-auto flex items-center gap-2 rounded-full border border-white/20 bg-black/60 px-2.5 py-1.5 backdrop-blur-xl shadow-2xl">
+          {hasTorchCapability && (
+            <button
+              type="button"
+              onClick={toggleTorch}
+              title="Linterna"
+              className={`flex h-9 w-9 items-center justify-center rounded-full transition-transform active:scale-90 cursor-pointer ${
+                torchEnabled
+                  ? 'border border-amber-400 bg-amber-400/30 text-amber-300 shadow-amber-400/30'
+                  : 'text-slate-300 hover:bg-white/15 hover:text-white'
+              }`}
+            >
+              <Zap className="h-4 w-4" />
+            </button>
+          )}
+
+          <button
+            type="button"
+            onClick={toggleFacingMode}
+            title="Cambiar cámara"
+            className="flex h-9 w-9 items-center justify-center rounded-full text-slate-300 transition-transform hover:bg-white/15 hover:text-white active:scale-90 cursor-pointer"
+          >
+            <RotateCcw className="h-4 w-4" />
+          </button>
+
+          <div className="h-4 w-px bg-white/20 my-auto mx-0.5" />
+
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
             title="Subir foto desde galería"
-            className="flex items-center gap-1.5 rounded-full border border-white/20 bg-black/50 px-3.5 py-1.5 text-xs font-semibold text-slate-300 backdrop-blur-xl transition-all hover:bg-white/10 active:scale-95 shadow-lg cursor-pointer"
+            className="flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold text-slate-300 transition-all hover:bg-white/15 hover:text-white active:scale-95 cursor-pointer"
           >
             <Upload className="h-3.5 w-3.5 text-cyan-300" />
             <span>Galería</span>
