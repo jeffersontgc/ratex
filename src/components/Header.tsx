@@ -20,7 +20,8 @@ const Header: React.FC<HeaderProps> = ({ className = '' }) => {
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full transition-all duration-300 ${className}`}
+      data-app-header
+      className={`sticky top-0 z-50 w-full transition-all duration-300 ${scannerOpen ? 'hidden opacity-0 pointer-events-none' : ''} ${className}`}
     >
       {/* Glassmorphic header bar */}
       <div className="border-b border-[var(--au-border)] bg-[var(--au-void)]/70 backdrop-blur-2xl">

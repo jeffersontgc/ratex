@@ -96,6 +96,15 @@ body::before {
     radial-gradient(ellipse 40% 30% at 10% 70%, rgba(217, 70, 239, 0.06) 0%, transparent 50%);
 }
 
+/* Hide app header completely in camera scanner mode */
+body.scanner-active header,
+body.scanner-active [data-app-header] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
 @layer base {
   body > * {
     position: relative;
