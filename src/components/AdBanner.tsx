@@ -36,8 +36,7 @@ export const AdBanner: React.FC<AdBannerProps> = ({
 
     try {
       if (typeof window !== 'undefined') {
-        const adsbygoogle = window.adsbygoogle || []
-        adsbygoogle.push({})
+        ;(window.adsbygoogle = window.adsbygoogle || []).push({})
         isInitialized.current = true
       }
     } catch {
