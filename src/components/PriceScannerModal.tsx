@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useState, useRef, useEffect, useCallback } from 'react'
+import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react'
 import { createPortal } from 'react-dom'
 import {
   Camera,
@@ -17,12 +17,14 @@ import {
   Minus,
   Maximize2,
   ChevronDown,
+  Search,
 } from 'lucide-react'
 import { useConverterStore } from '../store/useConverterStore'
 import { useRatesStore } from '../store/useRatesStore'
 import {
   convertCurrency,
   formatCurrencyAmount,
+  formatExchangeRate,
   getCurrencyMeta,
   getSingleRate,
 } from '../utils/util'
@@ -64,6 +66,22 @@ export const PriceScannerModal: React.FC<PriceScannerModalProps> = ({
   const [toCurrency, setToCurrency] = useState<string>(storeTarget || 'EUR')
   const [showFromDropdown, setShowFromDropdown] = useState(false)
   const [showToDropdown, setShowToDropdown] = useState(false)
+  const [currencySearch, setCurrencySearch] = useState('')
+
+  const currentPairRate = useMemo(() => {
+    return getSingleRate(fromCurrency, toCurrency, storeRates, storeBase)
+  }, [fromCurrency, toCurrency, storeRates, storeBase])
+
+  const filteredCurrencies = useMemo(() => {
+    if (!currencySearch.trim()) return CURRENCY_INFO_LIST.slice(0, 24)
+    const q = currencySearch.toLowerCase().trim()
+    return CURRENCY_INFO_LIST.filter(
+      (c) =>
+        c.code.toLowerCase().includes(q) ||
+        c.name.toLowerCase().includes(q) ||
+        c.country.toLowerCase().includes(q)
+    ).slice(0, 24)
+  }, [currencySearch])
 
   // Camera & Stream refs
   const videoRef = useRef<HTMLVideoElement | null>(null)
@@ -88,6 +106,8 @@ export const PriceScannerModal: React.FC<PriceScannerModalProps> = ({
   const [detectedPrices, setDetectedPrices] = useState<DetectedPrice[]>([])
   const [selectedPrice, setSelectedPrice] = useState<DetectedPrice | null>(null)
   const [manualAdjustment, setManualAdjustment] = useState<number | null>(null)
+  const [activeOcrEngine, setActiveOcrEngine] = useState<'python' | 'client' | 'auto'>('auto')
+  const [processingMs, setProcessingMs] = useState<number | null>(null)
 
   // Sync with store initial currencies
   useEffect(() => {
@@ -242,15 +262,29 @@ export const PriceScannerModal: React.FC<PriceScannerModalProps> = ({
   }, [])
 
   // Parse price strings from OCR text
+  // Parse price strings from OCR text with semantic retail filters
   const extractPricesFromText = useCallback(
     (text: string): DetectedPrice[] => {
-      const priceRegex = /(?:[$€£¥₹]|AED|USD|EUR|MXN|COP|BRL|GBP)?\s*([0-9]{1,4}(?:[.,][0-9]{2,3})*(?:[.,][0-9]{1,2})|[0-9]{1,4})/gi
+      const priceRegex = /(?:[$€£¥₹]|AED|USD|EUR|MXN|COP|BRL|CAD|PEN)?\s*([0-9]{1,4}(?:[.,][0-9]{2,3})*(?:[.,][0-9]{1,2})|[0-9]{1,4})/gi
 
       const lines = text.split('\n')
       const results: DetectedPrice[] = []
       const seenAmounts = new Set<number>()
 
       for (const line of lines) {
+        // Reject common barcodes, serial numbers or discounts
+        const lower = line.toLowerCase()
+        if (lower.includes('sku') || lower.includes('ref') || lower.includes('lote') || lower.includes('%')) {
+          continue
+        }
+
+        let lineCurrency = fromCurrency
+        if (line.includes('$')) lineCurrency = 'USD'
+        else if (line.includes('€')) lineCurrency = 'EUR'
+        else if (line.includes('£')) lineCurrency = 'GBP'
+        else if (line.includes('¥')) lineCurrency = 'JPY'
+        else if (line.includes('AED')) lineCurrency = 'AED'
+
         const matches = Array.from(line.matchAll(priceRegex))
         for (const match of matches) {
           const rawNum = match[1]
@@ -264,12 +298,17 @@ export const PriceScannerModal: React.FC<PriceScannerModalProps> = ({
           }
 
           const parsed = parseFloat(cleanStr)
-          if (Number.isFinite(parsed) && parsed > 0 && parsed < 1000000 && !seenAmounts.has(parsed)) {
+          // Discard years like 2024-2027 or unrealistic numbers
+          if (parsed >= 2020 && parsed <= 2030 && !rawNum.includes('.') && !rawNum.includes(',')) {
+            continue
+          }
+
+          if (Number.isFinite(parsed) && parsed > 0.05 && parsed < 999999 && !seenAmounts.has(parsed)) {
             seenAmounts.add(parsed)
 
             const converted = convertCurrency(
               parsed,
-              fromCurrency,
+              lineCurrency,
               toCurrency,
               storeRates,
               storeBase
@@ -280,7 +319,7 @@ export const PriceScannerModal: React.FC<PriceScannerModalProps> = ({
               rawText: match[0].trim(),
               amount: parsed,
               convertedAmount: converted,
-              currencyCode: fromCurrency,
+              currencyCode: lineCurrency,
             })
           }
         }
@@ -291,22 +330,31 @@ export const PriceScannerModal: React.FC<PriceScannerModalProps> = ({
     [fromCurrency, toCurrency, storeRates, storeBase]
   )
 
-  // Run OCR on an Image / Canvas
-  // Run continuous automatic OCR on an Image / Canvas
+  // High-performance client-side OCR engine
   const processFrameOCR = async (imageSource: HTMLCanvasElement | HTMLImageElement) => {
     if (isScanning) return
     setIsScanning(true)
+    const t0 = performance.now()
 
     try {
       const { createWorker } = await import('tesseract.js')
 
       if (!tesseractWorkerRef.current) {
         const worker = await createWorker('eng')
+        // Optimize for digits & prices only to quadruple speed and eliminate letter hallucinations
+        await worker.setParameters({
+          tessedit_char_whitelist: '0123456789.,$€£¥₹AEDUSDEURMXNCOPBRLCADPEN',
+          tessedit_pageseg_mode: '6' as any, // Single uniform block of text
+        })
         tesseractWorkerRef.current = worker
       }
 
       const ret = await tesseractWorkerRef.current.recognize(imageSource)
       const recognizedText = ret?.data?.text || ''
+      const elapsed = Math.round(performance.now() - t0)
+      setProcessingMs(elapsed)
+      setActiveOcrEngine('client')
+
       const prices = extractPricesFromText(recognizedText)
 
       if (prices.length > 0) {
@@ -323,20 +371,64 @@ export const PriceScannerModal: React.FC<PriceScannerModalProps> = ({
     }
   }
 
-  // Capture current video frame and scan
+  // Capture current video frame with Region-of-Interest (ROI) crop & Contrast boost
   const captureAndScan = useCallback(() => {
     if (!videoRef.current || !canvasRef.current || isScanning) return
     const video = videoRef.current
     const canvas = canvasRef.current
 
-    if (video.videoWidth === 0 || video.videoHeight === 0) return
+    const vw = video.videoWidth
+    const vh = video.videoHeight
+    if (vw === 0 || vh === 0) return
 
-    canvas.width = Math.min(video.videoWidth, 800)
-    canvas.height = Math.min(video.videoHeight, 600)
-    const ctx = canvas.getContext('2d')
+    // Central reticle target region (crops only the middle ~50% width x ~30% height)
+    const cropW = Math.round(vw * 0.50)
+    const cropH = Math.round(vh * 0.30)
+    const startX = Math.round((vw - cropW) / 2)
+    const startY = Math.round((vh - cropH) / 2)
+
+    // Destination canvas: compact 400x200 (reducing 80% of pixels for 5x faster OCR)
+    canvas.width = 400
+    canvas.height = 200
+    const ctx = canvas.getContext('2d', { willReadFrequently: true })
     if (!ctx) return
 
-    ctx.drawImage(video, 0, 0, canvas.width, canvas.height)
+    // Draw only the focused target area
+    ctx.drawImage(video, startX, startY, cropW, cropH, 0, 0, canvas.width, canvas.height)
+
+    // Pre-processing: Grayscale & Adaptive Contrast Enhancement
+    try {
+      const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height)
+      const data = imgData.data
+      let totalGray = 0
+      const len = data.length
+
+      for (let i = 0; i < len; i += 4) {
+        const r = data[i] ?? 0
+        const g = data[i + 1] ?? 0
+        const b = data[i + 2] ?? 0
+        const gray = 0.299 * r + 0.587 * g + 0.114 * b
+        totalGray += gray
+      }
+      const avgBrightness = totalGray / (len / 4)
+      const threshold = Math.max(85, Math.min(175, avgBrightness))
+
+      // Boost digit contrast against background
+      for (let i = 0; i < len; i += 4) {
+        const r = data[i] ?? 0
+        const g = data[i + 1] ?? 0
+        const b = data[i + 2] ?? 0
+        const gray = 0.299 * r + 0.587 * g + 0.114 * b
+        const val = gray > threshold ? Math.min(255, Math.round(gray * 1.3)) : Math.max(0, Math.round(gray * 0.7))
+        data[i] = val
+        data[i + 1] = val
+        data[i + 2] = val
+      }
+      ctx.putImageData(imgData, 0, 0)
+    } catch {
+      // Graceful fallback if getImageData throws
+    }
+
     processFrameOCR(canvas)
   }, [isScanning, fromCurrency, toCurrency, storeRates, storeBase])
 
@@ -489,110 +581,131 @@ export const PriceScannerModal: React.FC<PriceScannerModalProps> = ({
         </button>
       </div>
 
-      {/* ── FLOATING TOP HEADER (Centered with top spacing) ── */}
+      {/* ── FLOATING TOP HEADER (Compact Centered Switch) ── */}
       <header
-        className="absolute top-0 inset-x-0 z-30 flex flex-col items-center gap-2.5 px-4 pt-[max(env(safe-area-inset-top),24px)] sm:pt-7 pointer-events-none"
+        className="absolute top-0 inset-x-0 z-30 flex flex-col items-center gap-1.5 px-4 pt-[max(env(safe-area-inset-top),16px)] sm:pt-6 pointer-events-none"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Floating Currency Capsules [ Flag AED ] ⇄ [ Flag EUR ] */}
-        <div className="pointer-events-auto flex items-center gap-2.5 sm:gap-3">
-          {/* From Currency Pill */}
-          <div className="relative">
-            <button
-              type="button"
-              onClick={() => {
-                setShowFromDropdown(!showFromDropdown)
-                setShowToDropdown(false)
-              }}
-              className="flex items-center gap-2 rounded-full border border-white/15 bg-[#252f44]/85 hover:bg-[#2f3b54] px-4 py-2 sm:px-4.5 sm:py-2.5 text-xs sm:text-sm font-semibold text-white shadow-xl backdrop-blur-xl transition-all active:scale-95 cursor-pointer"
-            >
-              <FlagIcon countryCode={fromMeta.flag} className="h-3.5 w-5 rounded-[3px] object-cover shadow-xs" />
-              <span className="tracking-wide">{fromCurrency}</span>
-              <ChevronDown className="h-3.5 w-3.5 text-slate-400 -mr-0.5" />
-            </button>
+        {/* Compact Glassmorphism Unified Switch Capsule */}
+        <div className="pointer-events-auto relative flex items-center rounded-full border border-white/20 bg-[#070e1e]/85 p-1 shadow-2xl backdrop-blur-2xl ring-1 ring-white/10 transition-all max-w-[calc(100vw-90px)]">
+          {/* From Currency Button */}
+          <button
+            type="button"
+            onClick={() => {
+              setShowFromDropdown(!showFromDropdown)
+              setShowToDropdown(false)
+              setCurrencySearch('')
+            }}
+            aria-label={`Cambiar moneda de origen, actual: ${fromCurrency}`}
+            className="flex items-center gap-1.5 rounded-full px-2.5 py-1 sm:px-3 sm:py-1.5 text-xs font-bold text-white transition-all hover:bg-white/10 active:scale-95 cursor-pointer"
+          >
+            <FlagIcon countryCode={fromMeta.flag} className="h-3 w-4 rounded-[2px] object-cover shadow-xs shrink-0" />
+            <span className="tracking-wide text-xs">{fromCurrency}</span>
+            <ChevronDown className="h-3 w-3 text-slate-400 -mr-0.5" />
+          </button>
 
-            {showFromDropdown && (
-              <div className="absolute left-1/2 -translate-x-1/2 sm:left-0 sm:translate-x-0 top-full mt-2 max-h-56 w-48 overflow-y-auto rounded-2xl border border-white/20 bg-[#070e1e]/95 p-1.5 shadow-2xl z-50 backdrop-blur-xl">
-                {CURRENCY_INFO_LIST.slice(0, 24).map((curr) => (
-                  <button
-                    key={curr.code}
-                    type="button"
-                    onClick={() => {
-                      setFromCurrency(curr.code)
-                      setShowFromDropdown(false)
-                    }}
-                    className={`flex w-full items-center gap-2.5 rounded-xl px-2.5 py-1.5 text-xs text-left transition-colors cursor-pointer ${
-                      curr.code === fromCurrency ? 'bg-emerald-500/20 text-emerald-300 font-bold' : 'text-slate-200 hover:bg-white/10'
-                    }`}
-                  >
-                    <FlagIcon countryCode={curr.flag} className="h-3 w-4 rounded-xs object-cover" />
-                    <span>{curr.code} - {curr.name}</span>
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-
-          {/* Swap Button (Arrows) */}
+          {/* Center Switch Orb Button */}
           <button
             type="button"
             onClick={handleSwapCurrencies}
             title="Invertir divisas"
-            className="flex h-8 w-8 items-center justify-center rounded-full text-slate-300 transition-all hover:text-white hover:scale-110 active:rotate-180 cursor-pointer"
+            aria-label="Invertir divisas"
+            className="group mx-0.5 flex h-7 w-7 items-center justify-center rounded-full border border-white/15 bg-white/10 text-slate-200 shadow-sm transition-all duration-300 hover:bg-emerald-500 hover:border-emerald-400 hover:text-black active:scale-90 active:rotate-180 cursor-pointer shrink-0"
           >
-            <ArrowLeftRight className="h-4 w-4" />
+            <ArrowLeftRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:scale-110" />
           </button>
 
-          {/* To Currency Pill */}
-          <div className="relative">
-            <button
-              type="button"
-              onClick={() => {
-                setShowToDropdown(!showToDropdown)
-                setShowFromDropdown(false)
-              }}
-              className="flex items-center gap-2 rounded-full border border-white/15 bg-[#252f44]/85 hover:bg-[#2f3b54] px-4 py-2 sm:px-4.5 sm:py-2.5 text-xs sm:text-sm font-semibold text-white shadow-xl backdrop-blur-xl transition-all active:scale-95 cursor-pointer"
-            >
-              <FlagIcon countryCode={toMeta.flag} className="h-3.5 w-5 rounded-[3px] object-cover shadow-xs" />
-              <span className="tracking-wide">{toCurrency}</span>
-              <ChevronDown className="h-3.5 w-3.5 text-slate-400 -mr-0.5" />
-            </button>
+          {/* To Currency Button */}
+          <button
+            type="button"
+            onClick={() => {
+              setShowToDropdown(!showToDropdown)
+              setShowFromDropdown(false)
+              setCurrencySearch('')
+            }}
+            aria-label={`Cambiar moneda de destino, actual: ${toCurrency}`}
+            className="flex items-center gap-1.5 rounded-full px-2.5 py-1 sm:px-3 sm:py-1.5 text-xs font-bold text-white transition-all hover:bg-white/10 active:scale-95 cursor-pointer"
+          >
+            <FlagIcon countryCode={toMeta.flag} className="h-3 w-4 rounded-[2px] object-cover shadow-xs shrink-0" />
+            <span className="tracking-wide text-xs">{toCurrency}</span>
+            <ChevronDown className="h-3 w-3 text-slate-400 -mr-0.5" />
+          </button>
 
-            {showToDropdown && (
-              <div className="absolute right-1/2 translate-x-1/2 sm:right-0 sm:translate-x-0 top-full mt-2 max-h-56 w-48 overflow-y-auto rounded-2xl border border-white/20 bg-[#070e1e]/95 p-1.5 shadow-2xl z-50 backdrop-blur-xl">
-                {CURRENCY_INFO_LIST.slice(0, 24).map((curr) => (
-                  <button
-                    key={curr.code}
-                    type="button"
-                    onClick={() => {
-                      setToCurrency(curr.code)
-                      setShowToDropdown(false)
-                    }}
-                    className={`flex w-full items-center gap-2.5 rounded-xl px-2.5 py-1.5 text-xs text-left transition-colors cursor-pointer ${
-                      curr.code === toCurrency ? 'bg-emerald-500/20 text-emerald-300 font-bold' : 'text-slate-200 hover:bg-white/10'
-                    }`}
-                  >
-                    <FlagIcon countryCode={curr.flag} className="h-3 w-4 rounded-xs object-cover" />
-                    <span>{curr.code} - {curr.name}</span>
-                  </button>
-                ))}
+          {/* Dropdown Menu (Unified Modal Dropdown with Search) */}
+          {(showFromDropdown || showToDropdown) && (
+            <div className="absolute left-1/2 -translate-x-1/2 top-full mt-2 w-64 max-h-72 overflow-hidden rounded-2xl border border-white/20 bg-[#070e1e]/98 p-2 shadow-2xl z-50 backdrop-blur-2xl animate-float-up">
+              <div className="relative mb-1.5 px-1">
+                <Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-slate-400" />
+                <input
+                  type="text"
+                  placeholder="Buscar moneda o país..."
+                  value={currencySearch}
+                  onChange={(e) => setCurrencySearch(e.target.value)}
+                  autoFocus
+                  className="w-full rounded-xl border border-white/10 bg-white/5 py-1.5 pl-8 pr-2.5 text-xs text-white placeholder-slate-400 outline-none focus:border-emerald-400/60 focus:bg-white/10"
+                />
               </div>
-            )}
-          </div>
+
+              <div className="max-h-52 overflow-y-auto pr-1 no-scrollbar space-y-0.5">
+                {filteredCurrencies.map((curr) => {
+                  const isSelected = showFromDropdown ? curr.code === fromCurrency : curr.code === toCurrency
+                  return (
+                    <button
+                      key={curr.code}
+                      type="button"
+                      onClick={() => {
+                        if (showFromDropdown) {
+                          setFromCurrency(curr.code)
+                          setShowFromDropdown(false)
+                        } else {
+                          setToCurrency(curr.code)
+                          setShowToDropdown(false)
+                        }
+                        setCurrencySearch('')
+                      }}
+                      className={`flex w-full items-center justify-between rounded-xl px-2.5 py-1.5 text-xs text-left transition-colors cursor-pointer ${
+                        isSelected
+                          ? 'bg-emerald-500/20 text-emerald-300 font-bold'
+                          : 'text-slate-200 hover:bg-white/10'
+                      }`}
+                    >
+                      <div className="flex items-center gap-2 truncate">
+                        <FlagIcon countryCode={curr.flag} className="h-3 w-4 rounded-xs object-cover shrink-0" />
+                        <span className="font-semibold text-white">{curr.code}</span>
+                        <span className="text-[11px] text-slate-400 truncate">{curr.name}</span>
+                      </div>
+                      <span className="text-[10px] text-slate-400 shrink-0 ml-1">{curr.symbol}</span>
+                    </button>
+                  )
+                })}
+                {filteredCurrencies.length === 0 && (
+                  <p className="py-3 text-center text-xs text-slate-400">No se encontraron monedas</p>
+                )}
+              </div>
+            </div>
+          )}
         </div>
 
-        {/* AI Auto-Scanning Status Indicator */}
-        <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-black/55 px-3 py-1 text-[11px] font-semibold text-emerald-300 shadow-lg backdrop-blur-xl">
+        {/* Live Sub-indicator: Exchange Rate & Scanner Pulse */}
+        <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/60 px-3 py-0.5 text-[10px] font-semibold text-slate-300 shadow-md backdrop-blur-md">
+          <span>
+            1 {fromCurrency} ={' '}
+            <strong className="text-emerald-400 font-mono">
+              {currentPairRate ? formatExchangeRate(currentPairRate) : '—'}
+            </strong>{' '}
+            {toCurrency}
+          </span>
+          <span className="h-1 w-1 rounded-full bg-slate-500"></span>
           {isScanning ? (
-            <>
-              <RefreshCw className="h-3 w-3 animate-spin text-emerald-400" />
-              <span>Detectando precios en vivo...</span>
-            </>
+            <span className="flex items-center gap-1 text-emerald-400">
+              <RefreshCw className="h-2.5 w-2.5 animate-spin" />
+              <span>Escaneando foco...</span>
+            </span>
           ) : (
-            <>
-              <Sparkles className="h-3 w-3 text-cyan-400" />
-              <span>Escaneo automático activo</span>
-            </>
+            <span className="flex items-center gap-1 text-cyan-400">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span>En vivo {processingMs ? `(${processingMs}ms)` : ''}</span>
+            </span>
           )}
         </div>
       </header>

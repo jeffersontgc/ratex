@@ -24,6 +24,7 @@
   --au-border-subtle: rgba(255, 255, 255, 0.04);
   --au-border-strong: rgba(255, 255, 255, 0.14);
   --au-border-glow: rgba(139, 92, 246, 0.35);
+  --au-line: rgba(255, 255, 255, 0.08);
 
   /* ──── Aurora Accent Palette ──── */
   --au-violet: #8b5cf6;
@@ -43,6 +44,7 @@
   --au-ink: #f1f5f9;
   --au-ink-2: #94a3b8;
   --au-ink-3: #64748b;
+  --au-ink-secondary: #94a3b8;
   --au-ink-muted: #475569;
   --au-ink-placeholder: #475569;
   --au-on-accent: #ffffff;
@@ -63,6 +65,15 @@
   --au-tag-rose-ink: #fda4af;
   --au-tag-amber: rgba(245, 158, 11, 0.12);
   --au-tag-amber-ink: #fcd34d;
+}
+
+/* Hide scrollbars for mobile carousel/chip bars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* ──── Global Reset & Base ──── */

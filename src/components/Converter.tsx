@@ -40,17 +40,17 @@ const Converter = ({
 
   return (
     <main className="flex-1 text-[var(--au-ink)]">
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-14 lg:px-8">
+      <div className="mx-auto max-w-7xl px-3 py-6 sm:px-6 sm:py-14 lg:px-8">
         {/* Hero Section */}
         <HeroSection
           rates={activeRates}
           base={activeBase}
-          className="mb-8 sm:mb-14"
+          className="mb-6 sm:mb-14"
         />
 
         {/* Error Banner */}
         {error && (
-          <div className="mb-6 flex items-center gap-3 rounded-2xl border border-rose-500/30 bg-rose-950/20 p-4 text-xs text-rose-300 shadow-xl backdrop-blur-lg animate-float-up">
+          <div className="mb-5 flex items-center gap-3 rounded-2xl border border-rose-500/30 bg-rose-950/20 p-3.5 sm:p-4 text-xs text-rose-300 shadow-xl backdrop-blur-lg animate-float-up">
             <AlertTriangle className="h-4 w-4 shrink-0 text-rose-400" />
             <div className="flex-1">
               <span className="font-semibold">Aviso de cuota / proveedor: </span>
@@ -72,23 +72,23 @@ const Converter = ({
         <PopularPairs
           rates={activeRates}
           base={activeBase}
-          className="mt-16 sm:mt-20"
+          className="mt-10 sm:mt-20"
         />
 
         {/* Real Historical Rates Chart Section (ECB Data) */}
         <HistoricalChartSection
           defaultBase={activeBase}
-          className="mt-16 sm:mt-20"
+          className="mt-10 sm:mt-20"
         />
 
         {/* AdSense Banner: Ratex - Banner Principal */}
-        <AdBanner dataAdSlot="7591577720" className="mt-12 sm:mt-16" />
+        <AdBanner dataAdSlot="7591577720" className="mt-8 sm:mt-16" />
 
         {/* Rates Table */}
         <RatesTable
           rates={activeRates}
           base={activeBase}
-          className="mt-12 sm:mt-16"
+          className="mt-10 sm:mt-16"
         />
       </div>
 

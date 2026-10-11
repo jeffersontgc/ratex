@@ -90,7 +90,7 @@ const PopularPairs: React.FC<PopularPairsProps> = ({
         </div>
 
         {/* Filters */}
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar -mx-1 px-1 pb-1 sm:pb-0 sm:flex-wrap">
           {/* Category Tabs */}
           <div className="flex items-center gap-1 rounded-2xl border border-[var(--au-border)] bg-[var(--au-surface)] p-1 backdrop-blur-lg">
             {(['all', 'majors', 'latam'] as const).map((f) => (
@@ -98,7 +98,7 @@ const PopularPairs: React.FC<PopularPairsProps> = ({
                 key={f}
                 type="button"
                 onClick={() => setFilter(f)}
-                className={`cursor-pointer rounded-xl px-3.5 py-2 text-xs font-semibold transition-all duration-200 ${
+                className={`cursor-pointer rounded-xl px-3 sm:px-3.5 py-2 text-xs font-semibold transition-all duration-200 whitespace-nowrap shrink-0 ${
                   filter === f
                     ? 'bg-aurora-gradient text-white shadow-sm shadow-violet-500/20'
                     : 'text-[var(--au-ink-3)] hover:text-white'
@@ -110,7 +110,7 @@ const PopularPairs: React.FC<PopularPairsProps> = ({
           </div>
 
           {/* History Period */}
-          <div className="flex items-center gap-1 rounded-2xl border border-[var(--au-border)] bg-[var(--au-void)]/50 p-1 text-[11px] backdrop-blur-lg">
+          <div className="flex items-center gap-1 rounded-2xl border border-[var(--au-border)] bg-[var(--au-void)]/50 p-1 text-[11px] backdrop-blur-lg shrink-0">
             <Clock className="h-3 w-3 text-cyan-400 ml-2 mr-0.5" />
             {[7, 14, 30].map((days) => (
               <button
@@ -131,7 +131,7 @@ const PopularPairs: React.FC<PopularPairsProps> = ({
       </div>
 
       {/* ── Pair Cards Grid ── */}
-      <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-5 sm:mt-7 grid grid-cols-1 gap-3 sm:gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {filteredPairs.map((pair: PopularPair, index: number): React.JSX.Element => {
           const rate = getSingleRate(pair.from, pair.to, rates, base)
           const fromMeta = getCurrencyMeta(pair.from)
@@ -146,7 +146,7 @@ const PopularPairs: React.FC<PopularPairsProps> = ({
               key={pair.id}
               type="button"
               onClick={() => handleSelectPair(pair)}
-              className="group relative flex cursor-pointer flex-col overflow-hidden rounded-[24px] border border-[var(--au-border)] bg-[var(--au-card)] p-5 text-left backdrop-blur-xl shadow-lg transition-all duration-300 hover:border-violet-500/40 hover:shadow-xl hover:shadow-violet-500/8 hover:-translate-y-1.5 active:scale-[0.99] animate-float-up"
+              className="group relative flex cursor-pointer flex-col overflow-hidden rounded-[20px] sm:rounded-[24px] border border-[var(--au-border)] bg-[var(--au-card)] p-4 sm:p-5 text-left backdrop-blur-xl shadow-lg transition-all duration-300 hover:border-violet-500/40 hover:shadow-xl hover:shadow-violet-500/8 hover:-translate-y-1.5 active:scale-[0.99] animate-float-up"
               style={{ animationDelay: `${index * 0.05}s` }}
             >
               {/* Aurora top highlight */}

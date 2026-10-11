@@ -56,15 +56,15 @@ const HeroSection: React.FC<HeroSectionProps> = ({
       </div>
 
       {/* ── Eyebrow Badge ── */}
-      <div className="animate-float-up relative inline-flex items-center gap-2.5 rounded-full border border-violet-500/25 bg-violet-500/8 px-4 py-1.5 text-xs font-semibold text-violet-300 shadow-lg shadow-violet-500/5">
-        <Sparkles className="h-3.5 w-3.5 text-violet-400 animate-breath" />
-        <span>Tasas de cambio oficiales en tiempo real</span>
-        <span className="h-1 w-1 rounded-full bg-violet-400 animate-pulse"></span>
-        <span className="text-[11px] text-cyan-400/90">0% márgenes bancarios</span>
+      <div className="animate-float-up relative inline-flex items-center gap-2 rounded-full border border-violet-500/25 bg-violet-500/8 px-3 sm:px-4 py-1.5 text-[11px] sm:text-xs font-semibold text-violet-300 shadow-lg shadow-violet-500/5 max-w-[92vw]">
+        <Sparkles className="h-3.5 w-3.5 text-violet-400 animate-breath shrink-0" />
+        <span className="truncate">Tasas de cambio oficiales en tiempo real</span>
+        <span className="hidden sm:inline-block h-1 w-1 rounded-full bg-violet-400"></span>
+        <span className="hidden sm:inline text-[11px] text-cyan-400/90">0% márgenes bancarios</span>
       </div>
 
       {/* ── Main Headline ── */}
-      <h1 className="font-display mt-7 text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-7xl text-balance animate-float-up stagger-1">
+      <h1 className="font-display mt-5 sm:mt-7 text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-7xl text-balance animate-float-up stagger-1">
         El conversor de divisas{' '}
         <br className="hidden sm:block" />
         <span className="text-aurora">
@@ -73,13 +73,13 @@ const HeroSection: React.FC<HeroSectionProps> = ({
       </h1>
 
       {/* ── Subtitle ── */}
-      <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-[var(--au-ink-2)] sm:text-base lg:text-lg animate-float-up stagger-2">
+      <p className="mx-auto mt-4 sm:mt-5 max-w-2xl px-2 text-xs sm:text-base lg:text-lg leading-relaxed text-[var(--au-ink-2)] animate-float-up stagger-2">
         Cotizaciones oficiales respaldadas por bancos centrales y redes financieras globales.
         Convierte al instante con total transparencia.
       </p>
 
       {/* ── Trust Pills ── */}
-      <div className="mt-7 flex flex-wrap items-center justify-center gap-3 animate-float-up stagger-3">
+      <div className="mt-5 sm:mt-7 flex flex-wrap items-center justify-center gap-2 sm:gap-3 animate-float-up stagger-3">
         {[
           { icon: <Zap className="h-3.5 w-3.5 text-amber-400" />, text: 'Cálculo instantáneo' },
           { icon: <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />, text: 'Datos verificados' },
@@ -87,7 +87,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({
         ].map((pill, i) => (
           <div
             key={i}
-            className="flex items-center gap-2 rounded-xl border border-[var(--au-border)] bg-[var(--au-surface)] px-3.5 py-2 text-xs font-medium text-[var(--au-ink-2)] backdrop-blur-lg transition-all hover:border-violet-500/30 hover:text-white"
+            className="flex items-center gap-1.5 sm:gap-2 rounded-xl border border-[var(--au-border)] bg-[var(--au-surface)] px-2.5 sm:px-3.5 py-1.5 sm:py-2 text-[11px] sm:text-xs font-medium text-[var(--au-ink-2)] backdrop-blur-lg transition-all hover:border-violet-500/30 hover:text-white"
           >
             {pill.icon}
             <span>{pill.text}</span>

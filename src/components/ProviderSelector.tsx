@@ -149,7 +149,7 @@ export const ProviderSelector: React.FC<ProviderSelectorProps> = ({
 
         {/* Small Limit Badge */}
         <span
-          className={`rounded-md px-1.5 py-0.5 text-[10px] font-semibold leading-none ${
+          className={`hidden sm:inline-block rounded-md px-1.5 py-0.5 text-[10px] font-semibold leading-none ${
             activeStatus.isLimitReached
               ? 'bg-rose-500/20 text-rose-300'
               : activeProvider.hasRateLimit
@@ -177,7 +177,7 @@ export const ProviderSelector: React.FC<ProviderSelectorProps> = ({
         <div
           role="listbox"
           aria-label="Proveedores de datos de tasas"
-          className="absolute right-0 top-full z-[100] mt-2 w-[340px] origin-top-right rounded-2xl border border-violet-500/30 bg-[#060b18] p-3.5 shadow-2xl shadow-black sm:w-[380px]"
+          className="fixed inset-x-3 top-16 z-[100] sm:absolute sm:inset-auto sm:right-0 sm:top-full mt-2 max-w-sm origin-top-right rounded-2xl border border-violet-500/30 bg-[#060b18] p-3.5 shadow-2xl shadow-black sm:w-[380px]"
         >
           {/* Header */}
           <div className="flex items-center justify-between border-b border-white/10 px-1 pb-2.5">

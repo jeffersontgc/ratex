@@ -140,13 +140,13 @@ export const HistoricalChartSection: React.FC<HistoricalChartSectionProps> = ({
         </div>
 
         {/* Timeframe Selector Pills */}
-        <div className="flex items-center gap-1.5 rounded-2xl border border-[var(--au-border)] bg-[var(--au-surface)] p-1 backdrop-blur-xl shadow-lg">
+        <div className="flex items-center gap-1 sm:gap-1.5 rounded-2xl border border-[var(--au-border)] bg-[var(--au-surface)] p-1 backdrop-blur-xl shadow-lg w-fit">
           {PRESET_TIMEFRAMES.map((tf) => (
             <button
               key={tf.days}
               type="button"
               onClick={() => setDays(tf.days)}
-              className={`rounded-xl px-3 py-1.5 text-xs font-bold transition-all cursor-pointer ${
+              className={`rounded-xl px-2.5 sm:px-3 py-1.5 text-xs font-bold transition-all cursor-pointer ${
                 days === tf.days
                   ? 'bg-aurora-gradient text-white shadow-md'
                   : 'text-[var(--au-ink-2)] hover:text-white hover:bg-[var(--au-elevated)]'
@@ -159,9 +159,9 @@ export const HistoricalChartSection: React.FC<HistoricalChartSectionProps> = ({
       </div>
 
       {/* ── Main Chart Card ── */}
-      <div className="relative overflow-hidden rounded-3xl border border-[var(--au-border)] bg-[var(--au-card)] p-5 sm:p-7 shadow-2xl backdrop-blur-2xl">
+      <div className="relative overflow-hidden rounded-[20px] sm:rounded-3xl border border-[var(--au-border)] bg-[var(--au-card)] p-4 sm:p-7 shadow-2xl backdrop-blur-2xl">
         {/* Top Control Bar: Pair Pickers & Price Overview */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-white/5">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 sm:pb-6 border-b border-white/5">
           {/* Pair Selectors */}
           <div className="flex flex-wrap items-center gap-2">
             {/* Base Currency Dropdown */}
@@ -253,16 +253,16 @@ export const HistoricalChartSection: React.FC<HistoricalChartSectionProps> = ({
           </div>
 
           {/* Current Rate & Performance Summary */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center justify-between sm:justify-start gap-3 sm:gap-4">
             <div>
               <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">
                 {activePoint?.date ? `Cotización al ${activePoint.date}` : 'Cotización actual'}
               </span>
-              <div className="flex items-baseline gap-2">
-                <span className="font-display text-2xl sm:text-3xl font-black text-white">
+              <div className="flex items-baseline gap-1.5 sm:gap-2">
+                <span className="font-display text-xl sm:text-2xl md:text-3xl font-black text-white">
                   {formatExchangeRate(activePoint?.rate || currentRate)}
                 </span>
-                <span className="text-xs font-bold text-slate-400">
+                <span className="text-[11px] sm:text-xs font-bold text-slate-400">
                   {targetCurrency}
                 </span>
               </div>
@@ -270,7 +270,7 @@ export const HistoricalChartSection: React.FC<HistoricalChartSectionProps> = ({
 
             {/* Percent Change Badge */}
             <div
-              className={`flex items-center gap-1 rounded-2xl px-3 py-1.5 text-xs font-extrabold shadow-sm ${
+              className={`flex items-center gap-1 rounded-2xl px-2.5 sm:px-3 py-1.5 text-xs font-extrabold shadow-sm shrink-0 ${
                 isPositive
                   ? 'border border-emerald-500/30 bg-emerald-500/10 text-emerald-400'
                   : 'border border-rose-500/30 bg-rose-500/10 text-rose-400'
@@ -283,7 +283,7 @@ export const HistoricalChartSection: React.FC<HistoricalChartSectionProps> = ({
         </div>
 
         {/* ── Interactive SVG Chart ── */}
-        <div className="relative mt-6 h-64 sm:h-72 w-full">
+        <div className="relative mt-5 sm:mt-6 h-56 sm:h-72 w-full">
           {isLoading ? (
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
               <div className="h-8 w-8 animate-spin rounded-full border-3 border-violet-500 border-t-transparent" />
@@ -391,8 +391,8 @@ export const HistoricalChartSection: React.FC<HistoricalChartSectionProps> = ({
         </div>
 
         {/* ── Key Statistics Footer Cards ── */}
-        <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 pt-5 border-t border-white/5">
-          <div className="rounded-2xl border border-white/5 bg-white/[0.02] p-3 text-center sm:text-left">
+        <div className="mt-5 sm:mt-6 grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 pt-4 sm:pt-5 border-t border-white/5">
+          <div className="rounded-2xl border border-white/5 bg-white/[0.02] p-2.5 sm:p-3 text-center sm:text-left">
             <span className="text-[10px] text-slate-400 block font-semibold uppercase tracking-wider">
               Tasa Inicial
             </span>
@@ -401,7 +401,7 @@ export const HistoricalChartSection: React.FC<HistoricalChartSectionProps> = ({
             </span>
           </div>
 
-          <div className="rounded-2xl border border-white/5 bg-white/[0.02] p-3 text-center sm:text-left">
+          <div className="rounded-2xl border border-white/5 bg-white/[0.02] p-2.5 sm:p-3 text-center sm:text-left">
             <span className="text-[10px] text-slate-400 block font-semibold uppercase tracking-wider">
               Tasa Actual
             </span>
