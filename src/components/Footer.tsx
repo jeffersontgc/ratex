@@ -1,93 +1,77 @@
 "use client"
 
 import React from 'react'
-import {
-  API_DOCS_URL,
-  APP_COPYRIGHT,
-  APP_NAME,
-  GITHUB_REPO_URL,
-} from '../utils/constants'
-import { UI_TEXTS } from '../utils/data'
+import { ArrowUpRight } from 'lucide-react'
+import { API_DOCS_URL, APP_COPYRIGHT, APP_NAME, GITHUB_REPO_URL } from '../utils/constants'
+import { NAV_ITEMS, UI_TEXTS } from '../utils/data'
 import { useRatesStore } from '../store/useRatesStore'
 import AdBanner from './AdBanner'
-import { TrendingUp, ExternalLink, ShieldCheck, Heart } from 'lucide-react'
 
 export interface FooterProps {
   className?: string
 }
 
-const Footer: React.FC<FooterProps> = ({ className = '' }) => {
+const EXTERNAL_LINK_CLASSES =
+  'inline-flex min-h-11 items-center gap-1.5 text-forest-ink/80 transition-colors duration-200 hover:text-lime'
+
+const Footer = ({ className = '' }: FooterProps): React.JSX.Element => {
   const activeProvider = useRatesStore((state) => state.getActiveProviderInfo())
+  const providerDocsUrl = activeProvider.sourceUrl !== '#' ? activeProvider.sourceUrl : API_DOCS_URL
 
   return (
-    <footer
-      className={`w-full border-t border-[var(--au-line)] bg-[var(--au-void)]/95 py-12 text-[var(--au-ink-muted)] relative overflow-hidden ${className}`}
-    >
-      {/* Subtle Aurora top ambient line */}
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-violet-500/30 to-transparent" />
+    <footer className={`w-full px-3 pb-3 sm:px-6 sm:pb-6 lg:px-8 ${className}`}>
+      <AdBanner dataAdSlot="7328777287" className="!mt-0 !mb-4 !max-w-7xl !px-0" />
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        {/* Footer Ads: ca-pub-1043527544055863 / 7328777287 */}
-        <div className="mb-10">
-          <AdBanner dataAdSlot="7328777287" className="!my-0 !px-0" />
-        </div>
-
-        <div className="flex flex-col items-center justify-between gap-6 sm:flex-row">
-          {/* Logo & Tagline */}
-          <div className="flex items-center gap-3">
-            <div className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 via-indigo-600 to-cyan-500 p-px shadow-lg shadow-violet-500/20">
-              <div className="flex h-full w-full items-center justify-center rounded-[11px] bg-[var(--au-void)]/80 text-violet-300 backdrop-blur-sm">
-                <TrendingUp className="h-4 w-4" />
-              </div>
-            </div>
-            <div>
-              <p className="font-display text-base font-extrabold tracking-tight text-white">
-                {APP_NAME}
-              </p>
-              <p className="text-xs text-[var(--au-ink-muted)]">
-                {UI_TEXTS.footerTagline}
-              </p>
-            </div>
+      <div className="dot-grid mx-auto max-w-7xl overflow-hidden rounded-3xl bg-forest px-6 pb-8 pt-10 text-forest-ink sm:px-10 lg:px-12 lg:pt-14">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <p className="font-display text-5xl font-semibold leading-none text-white sm:text-7xl lg:text-8xl">
+              {APP_NAME}
+              <span className="text-lime">.</span>
+            </p>
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-forest-ink/80">{UI_TEXTS.footerTagline}</p>
+            <p className="mt-6 inline-flex items-center gap-2 rounded-full bg-forest-ink/10 px-3 py-1.5 text-xs">
+              <span className="h-1.5 w-1.5 rounded-full bg-lime" aria-hidden="true" />
+              Fuente activa: <strong className="font-semibold text-white">{activeProvider.name}</strong>
+            </p>
           </div>
 
-          {/* Provider Badge and Links */}
-          <div className="flex flex-wrap items-center justify-center gap-3 text-xs">
-            <div className="flex items-center gap-1.5 rounded-xl border border-[var(--au-line)] bg-[var(--au-surface)] px-3 py-1.5 text-[11px] text-[var(--au-ink-secondary)]">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
-              <span>Fuente activa:</span>
-              <strong className="text-white">{activeProvider.name}</strong>
-            </div>
+          <nav aria-label="Secciones del pie" className="lg:col-span-3">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-lime">Explorar</p>
+            <ul className="mt-3">
+              {NAV_ITEMS.map((item) => (
+                <li key={item.id}>
+                  <a href={item.href} className={EXTERNAL_LINK_CLASSES}>
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
-            <a
-              href={activeProvider.sourceUrl !== '#' ? activeProvider.sourceUrl : API_DOCS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1 rounded-xl px-2.5 py-1.5 text-[var(--au-ink-secondary)] transition-all hover:bg-[var(--au-elevated)] hover:text-white"
-            >
-              Documentación API <ExternalLink className="h-3 w-3" />
-            </a>
-
-            <a
-              href={GITHUB_REPO_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1 rounded-xl px-2.5 py-1.5 text-[var(--au-ink-secondary)] transition-all hover:bg-[var(--au-elevated)] hover:text-white"
-            >
-              GitHub <ExternalLink className="h-3 w-3" />
-            </a>
+          <div className="lg:col-span-3">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-lime">Recursos</p>
+            <ul className="mt-3">
+              <li>
+                <a href={providerDocsUrl} target="_blank" rel="noopener noreferrer" className={EXTERNAL_LINK_CLASSES}>
+                  Documentación API <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </li>
+              <li>
+                <a href={GITHUB_REPO_URL} target="_blank" rel="noopener noreferrer" className={EXTERNAL_LINK_CLASSES}>
+                  GitHub <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </li>
+            </ul>
           </div>
         </div>
 
-        {/* Legal Disclaimer & Tech Info */}
-        <div className="mt-8 border-t border-[var(--au-line)]/60 pt-6 text-center text-xs text-[var(--au-ink-muted)]">
-          <p className="max-w-2xl mx-auto leading-relaxed">
-            Las tasas de cambio mostradas son exclusivamente de carácter referencial y provienen de protocolos abiertos y bancos centrales. No constituyen asesoramiento financiero ni cotización comercial vinculante.
+        <div className="mt-10 flex flex-col gap-3 border-t border-forest-ink/15 pt-6 text-xs text-forest-ink/70 lg:flex-row lg:items-center lg:justify-between">
+          <p className="max-w-2xl leading-relaxed">
+            Tasas de carácter referencial procedentes de protocolos abiertos y bancos centrales. No
+            constituyen asesoramiento financiero ni una cotización comercial vinculante.
           </p>
-          <div className="mt-3 flex items-center justify-center gap-2 text-[11px]">
-            <span>{APP_COPYRIGHT}</span>
-            <span>·</span>
-            <span>Hecho con precisión para la comunidad</span>
-          </div>
+          <p className="shrink-0">{APP_COPYRIGHT}</p>
         </div>
       </div>
     </footer>

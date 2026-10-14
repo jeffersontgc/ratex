@@ -30,3 +30,9 @@ export const FALLBACK_RATES_DATE = '2026-10-09'
 
 export const FLAG_ICONS_BASE_URL = 'https://flagicons.lipis.dev/flags/4x3'
 export const FLAG_ICON_FALLBACK_CODE = 'xx'
+
+export const RATES_TABLE_PAGE_SIZE = 10
+export const QUICK_AMOUNT_RESET_VALUE = 100
+export const QUICK_AMOUNT_STEPS = [50, 100] as const
+export const COPY_FEEDBACK_DURATION_MS = 2000
+export const CONVERTER_ANCHOR_ID = 'converter'

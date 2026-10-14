@@ -9,6 +9,12 @@ const HomePage = async (): Promise<React.JSX.Element> => {
 
   return (
     <>
+      <a
+        href="#converter"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:rounded-full focus:bg-forest focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-lime"
+      >
+        Saltar al conversor
+      </a>
       <Header />
       <Converter rates={rates} date={date} base={base} />
       <Footer />

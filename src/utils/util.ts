@@ -1,4 +1,5 @@
 import {
+  CONVERTER_ANCHOR_ID,
   DECIMAL_PLACES_DISPLAY,
   DECIMAL_PLACES_RATE,
   FLAG_ICON_FALLBACK_CODE,
@@ -136,4 +137,26 @@ export const sanitizeAmountInput = (rawInput: string): number => {
   }
 
   return parsed
+}
+
+/**
+ * Desplaza la vista hasta el conversor principal (usado por ticker, pares, gráfico y tabla).
+ */
+export const scrollToConverter = (): void => {
+  if (typeof window === 'undefined') return
+  document.getElementById(CONVERTER_ANCHOR_ID)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
+
+const CURRENCY_SEARCH_LIMIT = 24
+
+/**
+ * Busca divisas por código, nombre o país. Sin consulta devuelve las más usadas.
+ */
+export const searchCurrencies = (query: string, limit: number = CURRENCY_SEARCH_LIMIT): CurrencyInfo[] => {
+  const normalizedQuery = query.trim().toLowerCase()
+  if (!normalizedQuery) return CURRENCY_INFO_LIST.slice(0, limit)
+
+  return CURRENCY_INFO_LIST.filter((currency) =>
+    [currency.code, currency.name, currency.country].some((field) => field.toLowerCase().includes(normalizedQuery)),
+  ).slice(0, limit)
 }

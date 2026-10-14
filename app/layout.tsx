@@ -1,32 +1,33 @@
 import type { Metadata, Viewport } from 'next'
-import { Sora, DM_Sans } from 'next/font/google'
+import { Outfit, Work_Sans } from 'next/font/google'
 import Script from 'next/script'
 import React from 'react'
 import { APP_DESCRIPTION, APP_NAME, APP_TAGLINE } from '../src/utils/constants'
 import './globals.css'
 
-const sora = Sora({
+const outfit = Outfit({
   subsets: ['latin'],
-  variable: '--font-sora',
+  variable: '--font-outfit',
   weight: ['400', '500', '600', '700', '800'],
   display: 'swap',
 })
 
-const dmSans = DM_Sans({
+const workSans = Work_Sans({
   subsets: ['latin'],
-  variable: '--font-dm-sans',
+  variable: '--font-work-sans',
   weight: ['400', '500', '600', '700'],
   display: 'swap',
 })
 
 export const viewport: Viewport = {
-  themeColor: '#030711',
+  themeColor: '#f4f3ee',
   width: 'device-width',
   initialScale: 1,
 }
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://coinvert-five.vercel.app'
 const GA_MEASUREMENT_ID = 'G-HJ0TY847SG'
+const ADSENSE_CLIENT_ID = 'ca-pub-1043527544055863'
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -137,7 +138,7 @@ const RootLayout = ({ children }: RootLayoutProps): React.JSX.Element => {
   return (
     <html
       lang="es"
-      className={`${sora.variable} ${dmSans.variable} dark h-full antialiased`}
+      className={`${outfit.variable} ${workSans.variable} h-full antialiased`}
     >
       <head>
         {/* Preconnect to external critical CDNs */}
@@ -146,21 +147,24 @@ const RootLayout = ({ children }: RootLayoutProps): React.JSX.Element => {
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
-
-        {/* Google AdSense Script for Account Verification & Auto Ads */}
+      </head>
+      <body className="flex min-h-full flex-col font-body selection:bg-lime selection:text-forest">
+        {/* Structured Data JSON-LD (en el body, como indica la guía de JSON-LD de Next.js) */}
         <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1043527544055863"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
+        />
+
+        {/* Google AdSense (verificación y Auto Ads). Con next/script se inyecta tras la
+            hidratación: como <script async> en <head> insertaba sus propios scripts antes
+            de que React hidratara y provocaba un hydration mismatch. */}
+        <Script
+          id="google-adsense"
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`}
+          strategy="afterInteractive"
           crossOrigin="anonymous"
         />
 
-        {/* Structured Data JSON-LD */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-      </head>
-      <body className="flex min-h-full flex-col font-body selection:bg-violet-500/30 selection:text-violet-200">
         {/* Google tag (gtag.js) */}
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}

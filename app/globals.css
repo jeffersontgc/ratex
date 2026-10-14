@@ -1,114 +1,96 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 /*
- * ✦ AURORA GRADIENT DESIGN SYSTEM ✦
- * Deep space canvas with vibrant aurora borealis gradients,
- * premium glassmorphism, luminous borders, and fluid micro-animations.
+ * ✦ RATEX · BENTO LIGHT ✦
+ * Sistema generado con ui-ux-pro-max: Bento Grid + Swiss Modernism 2.0,
+ * paleta Banking/Finance (verde bosque de confianza) con un único acento
+ * vibrante (lima) y tipografía Geometric Modern (Outfit + Work Sans).
+ * Lienzo papel, tarjetas blancas con sombra suave, sin glassmorphism.
  */
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* ──── Canvas & Surfaces ──── */
-  --au-void: #030711;
-  --au-canvas: #060b18;
-  --au-surface: rgba(10, 18, 40, 0.65);
-  --au-surface-solid: #0a1228;
-  --au-elevated: rgba(16, 28, 60, 0.55);
-  --au-elevated-solid: #101c3c;
-  --au-card: rgba(8, 14, 32, 0.72);
+  /* ──── Lienzo y superficies ──── */
+  --rx-paper: #f4f3ee;
+  --rx-surface: #ffffff;
+  --rx-sunken: #ecebe4;
+  --rx-line: #e2dfd6;
+  --rx-line-strong: #cbc7ba;
 
-  /* ──── Borders & Lines ──── */
-  --au-border: rgba(255, 255, 255, 0.08);
-  --au-border-subtle: rgba(255, 255, 255, 0.04);
-  --au-border-strong: rgba(255, 255, 255, 0.14);
-  --au-border-glow: rgba(139, 92, 246, 0.35);
-  --au-line: rgba(255, 255, 255, 0.08);
+  /* ──── Tinta (≥ 4.5:1 sobre --rx-paper) ──── */
+  --rx-ink: #0e1a17;
+  --rx-ink-2: #3a4642;
+  --rx-ink-3: #5b6762;
 
-  /* ──── Aurora Accent Palette ──── */
-  --au-violet: #8b5cf6;
-  --au-violet-bright: #a78bfa;
-  --au-purple: #7c3aed;
-  --au-fuchsia: #d946ef;
-  --au-cyan: #06b6d4;
-  --au-cyan-bright: #22d3ee;
-  --au-teal: #14b8a6;
-  --au-emerald: #10b981;
-  --au-emerald-bright: #34d399;
-  --au-rose: #f43f5e;
-  --au-amber: #f59e0b;
-  --au-amber-bright: #fbbf24;
+  /* ──── Marca ──── */
+  --rx-forest: #0f3d35;
+  --rx-forest-2: #17564b;
+  --rx-forest-ink: #e9f5ee;
+  --rx-lime: #c8f169;
+  --rx-lime-strong: #a6d93e;
+  --rx-lime-soft: #eefbd0;
 
-  /* ──── Typography Colors ──── */
-  --au-ink: #f1f5f9;
-  --au-ink-2: #94a3b8;
-  --au-ink-3: #64748b;
-  --au-ink-secondary: #94a3b8;
-  --au-ink-muted: #475569;
-  --au-ink-placeholder: #475569;
-  --au-on-accent: #ffffff;
+  /* ──── Semántica de mercado ──── */
+  --rx-up: #15803d;
+  --rx-up-soft: #dcfce7;
+  --rx-down: #be123c;
+  --rx-down-soft: #ffe4e6;
+  --rx-warn: #b45309;
+  --rx-warn-soft: #fef3c7;
 
-  /* ──── Primary Gradient (for buttons, CTAs) ──── */
-  --au-primary-from: #7c3aed;
-  --au-primary-via: #6366f1;
-  --au-primary-to: #06b6d4;
-
-  /* ──── Semantic Tags ──── */
-  --au-tag-violet: rgba(139, 92, 246, 0.15);
-  --au-tag-violet-ink: #c4b5fd;
-  --au-tag-cyan: rgba(6, 182, 212, 0.15);
-  --au-tag-cyan-ink: #67e8f9;
-  --au-tag-emerald: rgba(16, 185, 129, 0.12);
-  --au-tag-emerald-ink: #6ee7b7;
-  --au-tag-rose: rgba(244, 63, 94, 0.12);
-  --au-tag-rose-ink: #fda4af;
-  --au-tag-amber: rgba(245, 158, 11, 0.12);
-  --au-tag-amber-ink: #fcd34d;
+  /* ──── Escáner (modo cámara) ──── */
+  --rx-night: #0b0f0e;
+  --rx-night-2: #151b19;
 }
 
-/* Hide scrollbars for mobile carousel/chip bars */
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+/* Tokens como utilidades de Tailwind: bg-paper, text-forest, border-line… */
+@theme inline {
+  --font-display: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-work-sans), ui-sans-serif, system-ui, sans-serif;
+
+  --color-paper: var(--rx-paper);
+  --color-surface: var(--rx-surface);
+  --color-sunken: var(--rx-sunken);
+  --color-line: var(--rx-line);
+  --color-line-strong: var(--rx-line-strong);
+  --color-ink: var(--rx-ink);
+  --color-ink-2: var(--rx-ink-2);
+  --color-ink-3: var(--rx-ink-3);
+  --color-forest: var(--rx-forest);
+  --color-forest-2: var(--rx-forest-2);
+  --color-forest-ink: var(--rx-forest-ink);
+  --color-lime: var(--rx-lime);
+  --color-lime-strong: var(--rx-lime-strong);
+  --color-lime-soft: var(--rx-lime-soft);
+  --color-up: var(--rx-up);
+  --color-up-soft: var(--rx-up-soft);
+  --color-down: var(--rx-down);
+  --color-down-soft: var(--rx-down-soft);
+  --color-warn: var(--rx-warn);
+  --color-warn-soft: var(--rx-warn-soft);
+  --color-night: var(--rx-night);
+  --color-night-2: var(--rx-night-2);
+
+  --shadow-tile: 0 1px 2px rgba(14, 26, 23, 0.04), 0 8px 24px -12px rgba(14, 26, 23, 0.12);
+  --shadow-lift: 0 2px 4px rgba(14, 26, 23, 0.05), 0 24px 48px -20px rgba(14, 26, 23, 0.22);
 }
 
-/* ──── Global Reset & Base ──── */
+/* ──── Base ──── */
 html {
   scroll-behavior: smooth;
-  color-scheme: dark;
+  scroll-padding-top: 6rem;
 }
 
 body {
-  background-color: var(--au-void);
-  color: var(--au-ink);
-  font-family: var(--font-dm-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--rx-paper);
+  color: var(--rx-ink);
+  font-family: var(--font-work-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  position: relative;
 }
 
-/* Aurora ambient background — layered radial gradients */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 80% 50% at 20% 10%, rgba(139, 92, 246, 0.12) 0%, transparent 60%),
-    radial-gradient(ellipse 60% 40% at 80% 15%, rgba(6, 182, 212, 0.10) 0%, transparent 55%),
-    radial-gradient(ellipse 70% 35% at 50% 90%, rgba(16, 185, 129, 0.07) 0%, transparent 50%),
-    radial-gradient(ellipse 90% 60% at 65% 50%, rgba(124, 58, 237, 0.05) 0%, transparent 50%),
-    radial-gradient(ellipse 40% 30% at 10% 70%, rgba(217, 70, 239, 0.06) 0%, transparent 50%);
-}
-
-/* Hide app header completely in camera scanner mode */
-body.scanner-active header,
+/* Oculta el header de la app mientras el escáner de cámara está activo */
 body.scanner-active [data-app-header] {
   display: none !important;
   visibility: hidden !important;
@@ -117,172 +99,50 @@ body.scanner-active [data-app-header] {
 }
 
 @layer base {
-  body > * {
-    position: relative;
-    z-index: 1;
+  :focus-visible {
+    outline: 2px solid var(--rx-forest);
+    outline-offset: 2px;
   }
 }
 
-/* ──── Typography Helpers ──── */
+/* ──── Tipografía ──── */
 .font-display {
-  font-family: var(--font-sora), -apple-system, BlinkMacSystemFont, sans-serif;
   letter-spacing: -0.03em;
-}
-
-.font-body {
-  font-family: var(--font-dm-sans), -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* ──── Glass Panel System ──── */
-.aurora-glass {
-  background: var(--au-surface);
-  backdrop-filter: blur(24px) saturate(1.5);
-  -webkit-backdrop-filter: blur(24px) saturate(1.5);
-  border: 1px solid var(--au-border);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+/* ──── Tiles bento ──── */
+.tile {
+  background: var(--rx-surface);
+  border: 1px solid var(--rx-line);
+  border-radius: 1.5rem;
+  box-shadow: var(--shadow-tile);
 }
 
-.aurora-glass:hover {
-  border-color: var(--au-border-glow);
-  box-shadow:
-    0 0 0 1px rgba(139, 92, 246, 0.08),
-    0 16px 48px -12px rgba(139, 92, 246, 0.12),
-    0 0 60px -20px rgba(6, 182, 212, 0.08);
+/* Retícula de puntos para las tiles oscuras */
+.dot-grid {
+  background-image: radial-gradient(rgba(233, 245, 238, 0.12) 1px, transparent 1px);
+  background-size: 18px 18px;
 }
 
-.aurora-card {
-  background: var(--au-card);
-  backdrop-filter: blur(20px) saturate(1.4);
-  -webkit-backdrop-filter: blur(20px) saturate(1.4);
-  border: 1px solid var(--au-border);
-  border-radius: 24px;
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+/* ──── Scrollbars ──── */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
-.aurora-card:hover {
-  border-color: rgba(139, 92, 246, 0.3);
-  transform: translateY(-3px);
-  box-shadow:
-    0 20px 60px -15px rgba(139, 92, 246, 0.15),
-    0 0 40px -20px rgba(6, 182, 212, 0.1);
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
-/* ──── Luminous Glow Effects ──── */
-.glow-violet {
-  box-shadow:
-    0 0 40px -8px rgba(139, 92, 246, 0.3),
-    0 0 80px -20px rgba(124, 58, 237, 0.15);
-}
-
-.glow-cyan {
-  box-shadow:
-    0 0 40px -8px rgba(6, 182, 212, 0.25),
-    0 0 80px -20px rgba(34, 211, 238, 0.1);
-}
-
-.glow-emerald {
-  box-shadow:
-    0 0 30px -5px rgba(16, 185, 129, 0.2);
-}
-
-.glow-aurora {
-  box-shadow:
-    0 0 50px -10px rgba(139, 92, 246, 0.2),
-    0 0 80px -20px rgba(6, 182, 212, 0.15),
-    0 0 120px -30px rgba(16, 185, 129, 0.1);
-}
-
-/* ──── Aurora Gradient Borders (animated) ──── */
-.aurora-border-glow {
-  position: relative;
-  overflow: hidden;
-}
-
-.aurora-border-glow::before {
-  content: '';
-  position: absolute;
-  inset: -2px;
-  z-index: -1;
-  border-radius: inherit;
-  background: conic-gradient(
-    from var(--aurora-angle, 0deg),
-    var(--au-violet),
-    var(--au-cyan),
-    var(--au-emerald),
-    var(--au-fuchsia),
-    var(--au-violet)
-  );
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  animation: aurora-spin 6s linear infinite;
-}
-
-.aurora-border-glow:hover::before {
-  opacity: 0.5;
-}
-
-.aurora-border-glow::after {
-  content: '';
-  position: absolute;
-  inset: 1px;
-  z-index: -1;
-  border-radius: inherit;
-  background: var(--au-canvas);
-}
-
-/* ──── Custom Scrollbar ──── */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(139, 92, 246, 0.2);
-  border-radius: 999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(139, 92, 246, 0.4);
-}
-
-/* ──── Keyframes ──── */
-@keyframes aurora-spin {
-  from { --aurora-angle: 0deg; }
-  to { --aurora-angle: 360deg; }
-}
-
-@keyframes aurora-drift {
-  0%, 100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-}
-
-@keyframes pulse-glow {
-  0%, 100% {
-    opacity: 0.5;
-    box-shadow: 0 0 20px -5px rgba(139, 92, 246, 0.3);
-  }
-  50% {
-    opacity: 1;
-    box-shadow: 0 0 30px -5px rgba(139, 92, 246, 0.5);
-  }
-}
-
+/* ──── Animaciones ──── */
 @keyframes float-up {
   0% {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(12px);
   }
   100% {
     opacity: 1;
@@ -295,102 +155,51 @@ body.scanner-active [data-app-header] {
   100% { background-position: 200% 0; }
 }
 
-@keyframes breath {
-  0%, 100% { transform: scale(1); opacity: 0.7; }
-  50% { transform: scale(1.08); opacity: 1; }
-}
-
 @keyframes ticker-scroll {
   0% { transform: translateX(0%); }
   100% { transform: translateX(-50%); }
 }
 
-/* ──── Animation Utilities ──── */
-.animate-aurora-drift {
-  background-size: 200% 200%;
-  animation: aurora-drift 8s ease-in-out infinite;
-}
-
-.animate-pulse-glow {
-  animation: pulse-glow 3s ease-in-out infinite;
-}
-
 .animate-float-up {
-  animation: float-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: float-up 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .animate-shimmer {
-  background: linear-gradient(
-    90deg,
-    transparent 25%,
-    rgba(139, 92, 246, 0.06) 50%,
-    transparent 75%
-  );
+  background: linear-gradient(90deg, var(--rx-sunken) 25%, #f7f6f1 50%, var(--rx-sunken) 75%);
   background-size: 200% 100%;
-  animation: shimmer 2.5s ease-in-out infinite;
-}
-
-.animate-breath {
-  animation: breath 4s ease-in-out infinite;
+  animation: shimmer 1.8s ease-in-out infinite;
 }
 
 .animate-ticker {
   display: flex;
   width: max-content;
-  animation: ticker-scroll 45s linear infinite;
+  animation: ticker-scroll 55s linear infinite;
 }
 
-.animate-ticker:hover {
+.animate-ticker:hover,
+.animate-ticker:focus-within {
   animation-play-state: paused;
 }
 
-/* ──── Gradient Text Utility ──── */
-.text-aurora {
-  background: linear-gradient(135deg, var(--au-violet-bright), var(--au-cyan-bright), var(--au-emerald-bright));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
+.stagger-1 { animation-delay: 0.06s; }
+.stagger-2 { animation-delay: 0.12s; }
+.stagger-3 { animation-delay: 0.18s; }
+.stagger-4 { animation-delay: 0.24s; }
 
-.text-aurora-warm {
-  background: linear-gradient(135deg, var(--au-fuchsia), var(--au-violet-bright), var(--au-cyan));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 
-/* ──── Gradient Backgrounds ──── */
-.bg-aurora-gradient {
-  background: linear-gradient(135deg, var(--au-primary-from), var(--au-primary-via), var(--au-primary-to));
-}
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 
-.bg-aurora-gradient-soft {
-  background: linear-gradient(135deg, rgba(124, 58, 237, 0.15), rgba(99, 102, 241, 0.1), rgba(6, 182, 212, 0.08));
-}
-
-/* ──── No Scrollbar utility ──── */
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-/* ──── Stagger animation helpers ──── */
-.stagger-1 { animation-delay: 0.05s; }
-.stagger-2 { animation-delay: 0.1s; }
-.stagger-3 { animation-delay: 0.15s; }
-.stagger-4 { animation-delay: 0.2s; }
-.stagger-5 { animation-delay: 0.25s; }
-.stagger-6 { animation-delay: 0.3s; }
-.stagger-7 { animation-delay: 0.35s; }
-.stagger-8 { animation-delay: 0.4s; }
-
-/* ──── Focus ring (accessibility) ──── */
-.focus-aurora:focus-visible {
-  outline: none;
-  box-shadow:
-    0 0 0 2px var(--au-canvas),
-    0 0 0 4px var(--au-violet);
+  .animate-ticker {
+    animation: none;
+  }
 }

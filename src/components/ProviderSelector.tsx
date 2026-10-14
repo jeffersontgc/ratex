@@ -13,23 +13,61 @@ import {
   ExternalLink,
   ShieldCheck,
   SlidersHorizontal,
+  type LucideIcon,
 } from 'lucide-react'
 import { useRatesStore } from '../store/useRatesStore'
-import {
-  ProviderId,
-  PROVIDERS_LIST,
-  ProviderInfo,
-} from '../types/provider.types'
+import { ProviderId, PROVIDERS_LIST, ProviderInfo, ProviderStatus } from '../types/provider.types'
 
 export interface ProviderSelectorProps {
   className?: string
 }
 
-export const ProviderSelector: React.FC<ProviderSelectorProps> = ({
-  className = '',
-}) => {
+const PROVIDER_ICONS: Record<ProviderId, LucideIcon> = {
+  frankfurter: ShieldCheck,
+  currency_api: Globe2,
+  exchangerate_api: Zap,
+  local_cache: HardDrive,
+}
+
+const DEFAULT_PROVIDER_STATUS: ProviderStatus = {
+  isAvailable: true,
+  isLimitReached: false,
+  statusLabel: 'Disponible',
+}
+
+const getQuotaBadge = (isLimitReached: boolean, hasRateLimit: boolean): { label: string; className: string } => {
+  if (isLimitReached) return { label: 'Límite', className: 'bg-down-soft text-down' }
+  if (hasRateLimit) return { label: '1,500/m', className: 'bg-warn-soft text-warn' }
+  return { label: 'Ilimitado', className: 'bg-lime-soft text-forest' }
+}
+
+const getTriggerClasses = (isLimitReached: boolean, isOpen: boolean): string => {
+  if (isLimitReached) return 'border-down bg-down-soft text-down'
+  if (isOpen) return 'border-ink bg-surface text-ink'
+  return 'border-line bg-surface text-ink-2 hover:border-ink hover:text-ink'
+}
+
+const getProviderCardClasses = (isLimit: boolean, isSelected: boolean): string => {
+  if (isLimit) return 'cursor-not-allowed border-down/30 bg-down-soft opacity-80'
+  if (isSelected) return 'cursor-pointer border-forest bg-lime-soft'
+  return 'cursor-pointer border-line hover:border-ink'
+}
+
+const StatusDot = ({ isLoading, isLimitReached }: { isLoading: boolean; isLimitReached: boolean }): React.JSX.Element => {
+  if (isLoading) return <RefreshCw className="h-3 w-3 animate-spin text-ink-3" aria-hidden="true" />
+
+  const colorClass = isLimitReached ? 'bg-down' : 'bg-up'
+  return (
+    <span className="relative flex h-2 w-2" aria-hidden="true">
+      <span className={`absolute inline-flex h-full w-full animate-ping rounded-full opacity-60 ${colorClass}`} />
+      <span className={`relative inline-flex h-2 w-2 rounded-full ${colorClass}`} />
+    </span>
+  )
+}
+
+export const ProviderSelector = ({ className = '' }: ProviderSelectorProps): React.JSX.Element => {
   const [isOpen, setIsOpen] = useState(false)
-  const [showSimulateDrawer, setShowSimulateDrawer] = useState(false)
+  const [isSimulatorShown, setIsSimulatorShown] = useState(false)
   const dropdownRef = useRef<HTMLDivElement>(null)
 
   const activeProviderId = useRatesStore((state) => state.activeProviderId)
@@ -39,334 +77,181 @@ export const ProviderSelector: React.FC<ProviderSelectorProps> = ({
   const toggleSimulatedLimit = useRatesStore((state) => state.toggleSimulatedLimit)
   const activeProvider = useRatesStore((state) => state.getActiveProviderInfo())
 
-  const activeStatus = providerStatuses[activeProviderId] || {
-    isAvailable: true,
-    isLimitReached: false,
-    statusLabel: 'Disponible',
-  }
+  const activeStatus = providerStatuses[activeProviderId] ?? DEFAULT_PROVIDER_STATUS
+  const quotaBadge = getQuotaBadge(activeStatus.isLimitReached, activeProvider.hasRateLimit)
+  const isExchangeRateLimited = providerStatuses.exchangerate_api.isLimitReached
 
-  // Close dropdown on click outside
   useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (
-        dropdownRef.current &&
-        !dropdownRef.current.contains(event.target as Node)
-      ) {
-        setIsOpen(false)
-      }
+    if (!isOpen) return
+
+    const handleClickOutside = (event: MouseEvent): void => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) setIsOpen(false)
+    }
+    const handleKeyDown = (event: KeyboardEvent): void => {
+      if (event.key === 'Escape') setIsOpen(false)
     }
 
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setIsOpen(false)
-      }
-    }
-
-    if (isOpen) {
-      document.addEventListener('mousedown', handleClickOutside)
-      document.addEventListener('keydown', handleKeyDown)
-    }
-
+    document.addEventListener('mousedown', handleClickOutside)
+    document.addEventListener('keydown', handleKeyDown)
     return () => {
       document.removeEventListener('mousedown', handleClickOutside)
       document.removeEventListener('keydown', handleKeyDown)
     }
   }, [isOpen])
 
-  const handleSelect = async (provider: ProviderInfo) => {
-    const status = providerStatuses[provider.id]
-    if (status?.isLimitReached) {
-      return
-    }
-
-    if (provider.id === activeProviderId) {
-      setIsOpen(false)
-      return
-    }
-
-    await switchProvider(provider.id)
+  const handleSelect = async (provider: ProviderInfo): Promise<void> => {
+    if (providerStatuses[provider.id]?.isLimitReached) return
+    if (provider.id !== activeProviderId) await switchProvider(provider.id)
     setIsOpen(false)
-  }
-
-  // Icon mapping
-  const getProviderIcon = (id: ProviderId) => {
-    switch (id) {
-      case 'frankfurter':
-        return <ShieldCheck className="h-4 w-4 text-indigo-400" />
-      case 'currency_api':
-        return <Globe2 className="h-4 w-4 text-cyan-400" />
-      case 'exchangerate_api':
-        return <Zap className="h-4 w-4 text-amber-400" />
-      case 'local_cache':
-        return <HardDrive className="h-4 w-4 text-slate-400" />
-    }
   }
 
   return (
     <div className={`relative z-50 ${className}`} ref={dropdownRef}>
-      {/* Trigger Button */}
       <button
         type="button"
         id="api-provider-switch"
-        aria-label="Cambiar proveedor de API"
+        aria-label={`Proveedor de tasas: ${activeProvider.name}. Cambiar proveedor`}
         aria-expanded={isOpen}
-        aria-haspopup="listbox"
-        onClick={() => setIsOpen(!isOpen)}
-        className={`group flex cursor-pointer items-center gap-2.5 rounded-xl border px-3 py-1.5 text-xs transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-violet-500/40 ${
-          activeStatus.isLimitReached
-            ? 'border-rose-500/40 bg-rose-950/80 text-rose-300'
-            : isOpen
-              ? 'border-violet-500 bg-[#101c3c] text-white shadow-lg shadow-violet-500/15'
-              : 'border-white/10 bg-[#0a1228] text-slate-300 hover:border-violet-500/40 hover:text-white hover:bg-[#101c3c]'
-        }`}
+        aria-controls="provider-panel"
+        onClick={() => setIsOpen((wasOpen) => !wasOpen)}
+        className={`group flex h-11 cursor-pointer items-center gap-2 rounded-full border px-3.5 text-sm transition-colors duration-200 ${getTriggerClasses(activeStatus.isLimitReached, isOpen)}`}
       >
-        {/* Status Indicator Dot */}
-        <span className="relative flex h-2 w-2">
-          {isLoading ? (
-            <RefreshCw className="h-2 w-2 animate-spin text-violet-400" />
-          ) : activeStatus.isLimitReached ? (
-            <>
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-rose-500 opacity-75"></span>
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-rose-500"></span>
-            </>
-          ) : (
-            <>
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60"></span>
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
-            </>
-          )}
+        <StatusDot isLoading={isLoading} isLimitReached={activeStatus.isLimitReached} />
+        <span className="hidden text-xs text-ink-3 xl:inline">Fuente:</span>
+        <span className="max-w-[6.5rem] truncate font-semibold text-ink">{activeProvider.shortName}</span>
+        <span className={`hidden rounded-full px-2 py-0.5 text-[11px] font-semibold leading-none xl:inline-block ${quotaBadge.className}`}>
+          {quotaBadge.label}
         </span>
-
-        {/* Active Provider Tag */}
-        <span className="flex items-center gap-1.5 font-medium">
-          <span className="hidden text-[11px] text-slate-400 md:inline">
-            API:
-          </span>
-          <span className="font-semibold text-white">
-            {activeProvider.shortName}
-          </span>
-        </span>
-
-        {/* Small Limit Badge */}
-        <span
-          className={`hidden sm:inline-block rounded-md px-1.5 py-0.5 text-[10px] font-semibold leading-none ${
-            activeStatus.isLimitReached
-              ? 'bg-rose-500/20 text-rose-300'
-              : activeProvider.hasRateLimit
-                ? 'bg-amber-500/20 text-amber-300'
-                : 'bg-violet-500/20 text-violet-300'
-          }`}
-        >
-          {activeStatus.isLimitReached
-            ? 'Límite'
-            : activeProvider.hasRateLimit
-              ? '1,500/m'
-              : 'Ilimitado'}
-        </span>
-
-        {/* Dropdown Chevron */}
         <ChevronDown
-          className={`h-3.5 w-3.5 text-slate-400 transition-transform duration-200 group-hover:text-white ${
-            isOpen ? 'rotate-180' : ''
-          }`}
+          className={`h-4 w-4 text-ink-3 transition-transform duration-200 group-hover:text-ink ${isOpen ? 'rotate-180' : ''}`}
+          aria-hidden="true"
         />
       </button>
 
-      {/* Dropdown Menu Modal */}
       {isOpen && (
         <div
-          role="listbox"
+          id="provider-panel"
           aria-label="Proveedores de datos de tasas"
-          className="fixed inset-x-3 top-16 z-[100] sm:absolute sm:inset-auto sm:right-0 sm:top-full mt-2 max-w-sm origin-top-right rounded-2xl border border-violet-500/30 bg-[#060b18] p-3.5 shadow-2xl shadow-black sm:w-[380px]"
+          className="fixed inset-x-3 top-[4.5rem] z-[100] max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-3xl border border-line bg-surface p-4 shadow-lift sm:absolute sm:inset-auto sm:right-0 sm:top-full sm:mt-2 sm:w-[380px]"
         >
-          {/* Header */}
-          <div className="flex items-center justify-between border-b border-white/10 px-1 pb-2.5">
-            <div className="flex items-center gap-2">
-              <Server className="h-4 w-4 text-violet-400" />
+          <div className="flex items-center justify-between gap-3 border-b border-line pb-3">
+            <div className="flex items-center gap-2.5">
+              <Server className="h-4 w-4 text-forest" aria-hidden="true" />
               <div>
-                <h4 className="text-xs font-bold uppercase tracking-wider text-white">
-                  Proveedor de Tasas (APIs)
-                </h4>
-                <p className="text-[11px] text-slate-400">
-                  Múltiples fuentes en vivo y control de cuotas
-                </p>
+                <p className="font-display text-base font-semibold text-ink">Proveedor de tasas</p>
+                <p className="text-xs text-ink-3">Fuentes en vivo y control de cuotas</p>
               </div>
             </div>
-
             <button
               type="button"
-              onClick={() => setShowSimulateDrawer(!showSimulateDrawer)}
-              title="Ajustes de prueba y simulación de límites"
-              className={`cursor-pointer rounded-lg p-1.5 text-xs transition-colors ${
-                showSimulateDrawer
-                  ? 'bg-violet-600/30 text-violet-300'
-                  : 'text-slate-400 hover:bg-[#101c3c] hover:text-white'
+              onClick={() => setIsSimulatorShown((isShown) => !isShown)}
+              aria-label="Ajustes de simulación de límites"
+              aria-pressed={isSimulatorShown}
+              className={`flex h-10 w-10 cursor-pointer items-center justify-center rounded-full transition-colors ${
+                isSimulatorShown ? 'bg-forest text-lime' : 'text-ink-3 hover:bg-sunken hover:text-ink'
               }`}
             >
-              <SlidersHorizontal className="h-3.5 w-3.5" />
+              <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
 
-          {/* Test / Simulación Drawer */}
-          {showSimulateDrawer && (
-            <div className="my-2.5 rounded-xl border border-white/10 bg-[#0a1228] p-2.5 text-xs">
-              <div className="flex items-center justify-between">
-                <div>
-                  <span className="font-semibold text-white">
-                    Simular límite en ExchangeRate-API
-                  </span>
-                  <p className="text-[10px] text-slate-400">
-                    Prueba el failover automático ante cuota superada
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => toggleSimulatedLimit('exchangerate_api')}
-                  className={`cursor-pointer rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-all ${
-                    providerStatuses.exchangerate_api.isLimitReached
-                      ? 'bg-rose-500 text-white hover:bg-rose-600'
-                      : 'border border-white/10 bg-[#060b18] text-slate-300 hover:border-rose-500 hover:text-rose-400'
-                  }`}
-                >
-                  {providerStatuses.exchangerate_api.isLimitReached
-                    ? 'Quitar límite'
-                    : 'Probar límite'}
-                </button>
+          {isSimulatorShown && (
+            <div className="mt-3 flex items-center justify-between gap-3 rounded-2xl bg-sunken p-3 text-xs">
+              <div>
+                <p className="font-semibold text-ink">Simular límite en ExchangeRate-API</p>
+                <p className="text-ink-3">Prueba el failover ante cuota superada</p>
               </div>
+              <button
+                type="button"
+                onClick={() => toggleSimulatedLimit('exchangerate_api')}
+                className={`min-h-9 shrink-0 cursor-pointer rounded-full px-3 font-semibold transition-colors ${
+                  isExchangeRateLimited
+                    ? 'bg-down text-white'
+                    : 'border border-line-strong bg-surface text-ink hover:border-down hover:text-down'
+                }`}
+              >
+                {isExchangeRateLimited ? 'Quitar límite' : 'Probar límite'}
+              </button>
             </div>
           )}
 
-          {/* Provider List */}
-          <div className="mt-2 space-y-1.5">
+          <ul className="mt-3 space-y-2">
             {PROVIDERS_LIST.map((provider) => {
               const isSelected = provider.id === activeProviderId
-              const status = providerStatuses[provider.id] || {
-                isAvailable: true,
-                isLimitReached: false,
-                statusLabel: 'Disponible',
-              }
+              const status = providerStatuses[provider.id] ?? DEFAULT_PROVIDER_STATUS
               const isLimit = status.isLimitReached
+              const ProviderIcon = PROVIDER_ICONS[provider.id]
 
               return (
-                <div
-                  key={provider.id}
-                  onClick={() => handleSelect(provider)}
-                  className={`group relative flex flex-col rounded-xl border p-2.5 text-left transition-all ${
-                    isLimit
-                      ? 'cursor-not-allowed border-rose-500/30 bg-rose-950/30 opacity-80'
-                      : isSelected
-                        ? 'cursor-pointer border-violet-500/60 bg-violet-600/15 shadow-sm'
-                        : 'cursor-pointer border-white/5 bg-[#0a1228]/50 hover:border-white/15 hover:bg-[#101c3c]'
-                  }`}
-                >
-                  {/* Top Row: Icon, Name, and Status Badge */}
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <div className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-[#060b18]">
-                        {getProviderIcon(provider.id)}
-                      </div>
-                      <div>
-                        <div className="flex items-center gap-1.5">
-                          <span
-                            className={`text-xs font-semibold ${
-                              isSelected
-                                ? 'text-white'
-                                : 'text-slate-300 group-hover:text-white'
-                            }`}
-                          >
+                <li key={provider.id}>
+                  <button
+                    type="button"
+                    onClick={() => handleSelect(provider)}
+                    disabled={isLimit}
+                    aria-pressed={isSelected}
+                    className={`flex w-full flex-col rounded-2xl border p-3 text-left transition-colors ${getProviderCardClasses(isLimit, isSelected)}`}
+                  >
+                    <span className="flex w-full items-center justify-between gap-2">
+                      <span className="flex items-center gap-2.5">
+                        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-surface text-forest ring-1 ring-line">
+                          <ProviderIcon className="h-4 w-4" aria-hidden="true" />
+                        </span>
+                        <span>
+                          <span className="flex items-center gap-1.5 text-sm font-semibold text-ink">
                             {provider.name}
+                            {isSelected && <Check className="h-3.5 w-3.5 text-forest" aria-hidden="true" />}
                           </span>
-                          {isSelected && (
-                            <Check className="h-3.5 w-3.5 text-violet-400" />
-                          )}
-                        </div>
-                        <span className="text-[10px] text-slate-400">
-                          {provider.source}
+                          <span className="block text-[11px] text-ink-3">{provider.source}</span>
                         </span>
-                      </div>
-                    </div>
-
-                    {/* Availability / Limit Indicator */}
-                    <div className="flex flex-col items-end gap-1">
-                      {isLimit ? (
-                        <span className="inline-flex items-center gap-1 rounded-md bg-rose-500/20 px-2 py-0.5 text-[10px] font-bold text-rose-400">
-                          <AlertTriangle className="h-2.5 w-2.5" />
-                          Límite alcanzado
-                        </span>
-                      ) : (
-                        <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-400">
-                          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
-                          Disponible
-                        </span>
-                      )}
-
-                      <span
-                        className={`text-[9px] font-medium ${
-                          provider.hasRateLimit
-                            ? isLimit
-                              ? 'text-rose-400'
-                              : 'text-amber-400'
-                            : 'text-violet-400'
-                        }`}
-                      >
-                        {provider.rateLimitLabel}
                       </span>
-                    </div>
-                  </div>
 
-                  {/* Provider Description */}
-                  <p className="mt-1.5 text-[10.5px] leading-relaxed text-slate-400">
-                    {provider.description}
-                  </p>
+                      <span className="flex flex-col items-end gap-1">
+                        {isLimit ? (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-down-soft px-2 py-0.5 text-[11px] font-semibold text-down">
+                            <AlertTriangle className="h-3 w-3" aria-hidden="true" />
+                            Límite alcanzado
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-up-soft px-2 py-0.5 text-[11px] font-semibold text-up">
+                            <span className="h-1.5 w-1.5 rounded-full bg-up" aria-hidden="true" />
+                            Disponible
+                          </span>
+                        )}
+                        <span className="text-[11px] text-ink-3">{provider.rateLimitLabel}</span>
+                      </span>
+                    </span>
 
-                  {/* Quota Details for Providers with Rate Limit */}
-                  {provider.hasRateLimit && (
-                    <div className="mt-2 rounded-lg border border-white/10 bg-[#060b18] p-2">
-                      <div className="flex items-center justify-between text-[10px]">
-                        <span className="text-slate-400">
-                          {isLimit ? 'Cuota mensual agotada' : 'Peticiones usadas:'}
+                    <span className="mt-2 block text-xs leading-relaxed text-ink-3">{provider.description}</span>
+
+                    {provider.hasRateLimit && (
+                      <span className="mt-2 block rounded-xl bg-surface p-2 ring-1 ring-line">
+                        <span className="flex items-center justify-between text-[11px]">
+                          <span className="text-ink-3">{isLimit ? 'Cuota mensual agotada' : 'Peticiones usadas'}</span>
+                          <span className={`font-semibold ${isLimit ? 'text-down' : 'text-ink'}`}>
+                            {status.usedRequests ?? 342} / {provider.monthlyLimit} req
+                          </span>
                         </span>
-                        <span
-                          className={`font-semibold ${
-                            isLimit ? 'text-rose-400' : 'text-white'
-                          }`}
-                        >
-                          {status.usedRequests ?? 342} / {provider.monthlyLimit} req
+                        <span className="mt-1.5 block h-1.5 w-full overflow-hidden rounded-full bg-sunken">
+                          <span className={`block h-full ${isLimit ? 'w-full bg-down' : 'w-[23%] bg-warn'}`} />
                         </span>
-                      </div>
-                      {/* Progress Bar */}
-                      <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
-                        <div
-                          className={`h-full transition-all duration-300 ${
-                            isLimit
-                              ? 'w-full bg-rose-500'
-                              : 'w-[23%] bg-amber-400'
-                          }`}
-                        />
-                      </div>
-                      {isLimit && (
-                        <span className="mt-1 block text-[9.5px] text-rose-400">
-                          No disponible por cuota. Usa un proveedor ilimitado como Frankfurter.
-                        </span>
-                      )}
-                    </div>
-                  )}
-                </div>
+                      </span>
+                    )}
+                  </button>
+                </li>
               )
             })}
-          </div>
+          </ul>
 
-          {/* Footer note inside dropdown */}
-          <div className="mt-3 flex items-center justify-between border-t border-white/10 pt-2 text-[10px] text-slate-400">
-            <span>Cambio instantáneo en conversor y tablas</span>
+          <div className="mt-3 flex items-center justify-between border-t border-line pt-3 text-xs text-ink-3">
+            <span>Cambia conversor y tablas al instante</span>
             {activeProvider.sourceUrl !== '#' && (
               <a
                 href={activeProvider.sourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1 text-violet-400 hover:underline"
+                className="flex min-h-9 items-center gap-1 font-semibold text-forest hover:underline"
               >
-                Docs <ExternalLink className="h-2.5 w-2.5" />
+                Docs <ExternalLink className="h-3 w-3" aria-hidden="true" />
               </a>
             )}
           </div>

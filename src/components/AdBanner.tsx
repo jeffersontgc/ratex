@@ -49,15 +49,11 @@ export const AdBanner: React.FC<AdBannerProps> = ({
       aria-label="Espacio publicitario"
       className={`mx-auto my-6 w-full max-w-5xl px-4 ${className}`}
     >
-      <div className="relative overflow-hidden rounded-2xl border border-[var(--au-line)] bg-[var(--au-surface)]/60 p-3 text-center backdrop-blur-md">
+      <div className="rounded-3xl border border-dashed border-line-strong bg-surface/60 p-3 text-center">
         {/* Etiqueta requerida por las políticas de Google AdSense */}
-        <div className="mb-2 flex items-center justify-center gap-2">
-          <span className="h-px w-6 bg-gradient-to-r from-transparent to-violet-500/40" />
-          <span className="text-[10px] font-semibold uppercase tracking-widest text-[var(--au-ink-muted)]">
-            {label}
-          </span>
-          <span className="h-px w-6 bg-gradient-to-l from-transparent to-violet-500/40" />
-        </div>
+        <p className="mb-2 text-[11px] font-medium uppercase tracking-[0.16em] text-ink-3">
+          {label}
+        </p>
 
         {/* Contenedor del anuncio */}
         <div className="flex min-h-[90px] w-full items-center justify-center overflow-hidden">

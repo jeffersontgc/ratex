@@ -1,365 +1,171 @@
-"use client";
+"use client"
 
-import React, { useState } from "react";
-import { useConverterStore } from "../store/useConverterStore";
-import { useRatesStore } from "../store/useRatesStore";
-import { DEFAULT_BASE_CURRENCY } from "../utils/constants";
-import { UI_TEXTS } from "../utils/data";
+import React, { useMemo, useState } from 'react'
+import { ArrowDownUp, Check, Clock, Copy } from 'lucide-react'
+import { useConverterStore } from '../store/useConverterStore'
+import { useRatesStore } from '../store/useRatesStore'
+import { useCopyFeedback } from '../hooks/useCopyFeedback'
+import { DEFAULT_BASE_CURRENCY } from '../utils/constants'
+import { UI_TEXTS } from '../utils/data'
 import {
   calculateInverseRate,
   convertCurrency,
   formatCurrencyAmount,
   formatDisplayDate,
-  formatExchangeRate,
   getCurrencyMeta,
   getSingleRate,
-  sanitizeAmountInput,
-} from "../utils/util";
-import CurrencySelect from "./CurrencySelect";
-import {
-  ArrowLeftRight,
-  Copy,
-  Check,
-  Clock,
-  ShieldCheck,
-  Camera,
-} from "lucide-react";
-import PriceScannerModal from "./PriceScannerModal";
-import QuickAmounts from "./QuickAmounts";
+} from '../utils/util'
+import AmountField from './AmountField'
+import CurrencySelect from './CurrencySelect'
+import QuickAmounts from './QuickAmounts'
+import RateSummary from './RateSummary'
 
 export interface ConverterCardProps {
-  rates: Record<string, number>;
-  date: string;
-  base?: string;
+  rates: Record<string, number>
+  date: string
+  base?: string
 }
 
-const ConverterCard: React.FC<ConverterCardProps> = ({
+const SWAP_ROTATION_STEP_DEG = 180
+
+// Móvil: [etiqueta | divisa] arriba y el monto ocupa toda la fila inferior.
+// Desde sm la divisa pasa a la derecha del monto, ocupando ambas filas.
+const PANEL_GRID_CLASSES =
+  'grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-3 rounded-2xl p-4 sm:gap-y-2 sm:p-5 lg:p-7'
+const SELECT_SLOT_CLASSES = 'col-start-2 row-start-1 w-[8.5rem] sm:row-span-2 sm:w-40 sm:self-end'
+const AMOUNT_SLOT_CLASSES = 'col-span-2 row-start-2 min-w-0 sm:col-span-1'
+
+const ConverterCard = ({
   rates,
   date,
   base = DEFAULT_BASE_CURRENCY,
-}) => {
-  const activeProvider = useRatesStore((state) =>
-    state.getActiveProviderInfo(),
-  );
-  const amount = useConverterStore((state) => state.amount);
-  const sourceCurrency = useConverterStore((state) => state.sourceCurrency);
-  const targetCurrency = useConverterStore((state) => state.targetCurrency);
-  const setAmount = useConverterStore((state) => state.setAmount);
-  const setSourceCurrency = useConverterStore(
-    (state) => state.setSourceCurrency,
-  );
-  const setTargetCurrencyAction = useConverterStore(
-    (state) => state.setTargetCurrency,
-  );
-  const swapCurrencies = useConverterStore((state) => state.swapCurrencies);
+}: ConverterCardProps): React.JSX.Element => {
+  const activeProvider = useRatesStore((state) => state.getActiveProviderInfo())
+  const amount = useConverterStore((state) => state.amount)
+  const sourceCurrency = useConverterStore((state) => state.sourceCurrency)
+  const targetCurrency = useConverterStore((state) => state.targetCurrency)
+  const setSourceCurrency = useConverterStore((state) => state.setSourceCurrency)
+  const setTargetCurrency = useConverterStore((state) => state.setTargetCurrency)
+  const swapCurrencies = useConverterStore((state) => state.swapCurrencies)
 
-  const [rawInputValue, setRawInputValue] = useState<string>(amount.toString());
-  const [copied, setCopied] = useState<boolean>(false);
-  const [copiedBreakdown, setCopiedBreakdown] = useState<boolean>(false);
-  const [showInverseInBadge, setShowInverseInBadge] = useState<boolean>(false);
-  const [isSwapping, setIsSwapping] = useState<boolean>(false);
-  const [scannerOpen, setScannerOpen] = useState<boolean>(false);
+  const [swapRotationDeg, setSwapRotationDeg] = useState<number>(0)
+  const { isCopied, copyText } = useCopyFeedback()
 
-  React.useEffect(() => {
-    setRawInputValue(amount.toString());
-  }, [amount]);
+  const convertedValue = useMemo(
+    () => convertCurrency(amount, sourceCurrency, targetCurrency, rates, base),
+    [amount, sourceCurrency, targetCurrency, rates, base],
+  )
+  const singleUnitRate = useMemo(
+    () => getSingleRate(sourceCurrency, targetCurrency, rates, base),
+    [sourceCurrency, targetCurrency, rates, base],
+  )
+  const inverseUnitRate = calculateInverseRate(singleUnitRate)
+  const sourceMeta = getCurrencyMeta(sourceCurrency)
+  const formattedResult = formatCurrencyAmount(convertedValue)
 
-  const handleAmountInputChange = (
-    event: React.ChangeEvent<HTMLInputElement>,
-  ): void => {
-    const raw = event.target.value;
-    setRawInputValue(raw);
-    const sanitized = sanitizeAmountInput(raw);
-    setAmount(sanitized);
-  };
+  const handleSwap = (): void => {
+    swapCurrencies()
+    setSwapRotationDeg((rotation) => rotation + SWAP_ROTATION_STEP_DEG)
+  }
 
-  const handleClearInput = () => {
-    setRawInputValue("0");
-    setAmount(0);
-  };
-
-  const handleSwapWithAnimation = () => {
-    setIsSwapping(true);
-    swapCurrencies();
-    setTimeout(() => setIsSwapping(false), 400);
-  };
-
-  const convertedValue = React.useMemo(() => {
-    return convertCurrency(amount, sourceCurrency, targetCurrency, rates, base);
-  }, [amount, sourceCurrency, targetCurrency, rates, base]);
-
-  const singleUnitRate = React.useMemo(() => {
-    return getSingleRate(sourceCurrency, targetCurrency, rates, base);
-  }, [sourceCurrency, targetCurrency, rates, base]);
-
-  const inverseUnitRate = React.useMemo(() => {
-    return calculateInverseRate(singleUnitRate);
-  }, [singleUnitRate]);
-
-  const sourceMeta = getCurrencyMeta(sourceCurrency);
-  const targetMeta = getCurrencyMeta(targetCurrency);
-
-  // Copy converted amount
-  const handleCopyAmount = async () => {
-    try {
-      const formatted = formatCurrencyAmount(convertedValue);
-      await navigator.clipboard.writeText(`${formatted} ${targetCurrency}`);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      // Ignore clipboard error
-    }
-  };
-
-  // Copy full breakdown
-  const handleCopyBreakdown = async () => {
-    try {
-      const text = `${formatCurrencyAmount(amount)} ${sourceCurrency} = ${formatCurrencyAmount(convertedValue)} ${targetCurrency} (Tasa: 1 ${sourceCurrency} = ${formatExchangeRate(singleUnitRate)} ${targetCurrency} vía ${activeProvider.name})`;
-      await navigator.clipboard.writeText(text);
-      setCopiedBreakdown(true);
-      setTimeout(() => setCopiedBreakdown(false), 2000);
-    } catch {
-      // Ignore clipboard error
-    }
-  };
+  const handleCopyResult = (): void => {
+    copyText(`${formattedResult} ${targetCurrency}`)
+  }
 
   return (
-    <div className="relative rounded-[20px] sm:rounded-[32px] border border-[var(--au-border)] bg-[var(--au-card)] p-4 shadow-2xl sm:p-8 backdrop-blur-2xl overflow-hidden">
-      {/* ── Aurora decorative gradient line ── */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-violet-500/60 to-transparent" />
-      {/* Background ambient glow */}
-      <div className="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 h-40 w-[60%] rounded-full bg-gradient-to-b from-violet-600/8 via-cyan-500/5 to-transparent blur-3xl" />
+    <section aria-labelledby="converter-title" className="tile flex h-full flex-col p-4 sm:p-7 lg:p-8">
+      {/* ── Cabecera ── */}
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+        <h2 id="converter-title" className="font-display text-xl font-semibold text-ink sm:text-2xl">
+          {UI_TEXTS.converterTitle}
+        </h2>
+        <p className="flex items-center gap-1.5 text-xs text-ink-3">
+          <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+          {formatDisplayDate(date)} · {activeProvider.shortName}
+        </p>
+      </div>
 
-      {/* ── Card Header ── */}
-      <div className="relative flex flex-col justify-between gap-3 sm:gap-4 border-b border-[var(--au-border)] pb-4 sm:pb-6 sm:flex-row sm:items-center">
-        <div>
-          <div className="flex items-center gap-2 sm:gap-3">
-            <h2 className="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-white md:text-3xl">
-              {UI_TEXTS.converterTitle}
-            </h2>
-            <span className="flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[10px] font-bold text-emerald-400 border border-emerald-500/20 shrink-0">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-              En directo
-            </span>
-          </div>
-          <p className="mt-1 text-xs text-[var(--au-ink-2)] sm:text-sm">
-            {UI_TEXTS.converterSubtitle}
-          </p>
+      {/* ── Envías ── móvil: etiqueta + divisa arriba, monto a todo el ancho debajo */}
+      <div className={`mt-4 bg-sunken sm:mt-6 ${PANEL_GRID_CLASSES}`}>
+        <label htmlFor="amount-input" className="col-start-1 row-start-1 text-xs font-medium text-ink-3">
+          Envías
+        </label>
+        <div className={SELECT_SLOT_CLASSES}>
+          <CurrencySelect
+            id="source-currency"
+            label={UI_TEXTS.fromCurrencyLabel}
+            value={sourceCurrency}
+            onChange={setSourceCurrency}
+            isLabelHidden
+          />
         </div>
-
-        {/* Status micro-badges */}
-        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
-          <div className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--au-border)] bg-[var(--au-void)]/50 px-2.5 py-1 sm:px-3 sm:py-1.5 text-[11px] font-medium text-[var(--au-ink-2)] backdrop-blur-lg shrink-0">
-            <span className="h-1.5 w-1.5 rounded-full bg-violet-400 animate-pulse"></span>
-            <span>Fuente:</span>
-            <strong className="text-white font-semibold">
-              {activeProvider.shortName}
-            </strong>
-          </div>
-          <div className="flex items-center gap-1.5 rounded-xl border border-[var(--au-border)] bg-[var(--au-void)]/50 px-2.5 py-1 sm:px-3 sm:py-1.5 text-[11px] text-[var(--au-ink-3)] backdrop-blur-lg shrink-0">
-            <Clock className="h-3 w-3 text-cyan-400" />
-            <span>{formatDisplayDate(date)}</span>
-          </div>
+        <div className={AMOUNT_SLOT_CLASSES}>
+          <AmountField id="amount-input" currencySymbol={sourceMeta.symbol} />
         </div>
       </div>
 
-      {/* ── Conversion Cockpit ── */}
-      <div className="relative mt-4 sm:mt-6 flex flex-col gap-3 lg:grid lg:grid-cols-12 lg:items-center lg:gap-4">
-        {/* ── PANEL: TÚ ENVÍAS ── */}
-        <div className="group rounded-[20px] sm:rounded-[24px] border border-[var(--au-border)] bg-[var(--au-void)]/60 p-4 sm:p-5 transition-all duration-300 hover:border-violet-500/30 hover:shadow-lg hover:shadow-violet-500/5 lg:col-span-5">
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--au-ink-3)]">
-              Tú envías
-            </span>
-            <div className="flex items-center gap-1.5 sm:gap-2">
-              <button
-                type="button"
-                onClick={() => setScannerOpen(true)}
-                title="Escanear precio de carta o etiqueta con cámara"
-                className="hidden sm:flex items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-950/40 px-2 py-0.5 text-[11px] font-semibold text-emerald-300 transition-all hover:bg-emerald-900/50 hover:text-white active:scale-95 cursor-pointer shadow-sm"
-              >
-                <Camera className="h-3 w-3 text-emerald-400" />
-                <span>Escanear precio</span>
-              </button>
-              <span className="text-[11px] font-semibold text-violet-400 shrink-0">
-                Moneda base
-              </span>
-            </div>
-          </div>
+      {/* ── Intercambiar ── */}
+      <div className="relative z-10 -my-3 flex justify-center">
+        <button
+          type="button"
+          onClick={handleSwap}
+          aria-label={UI_TEXTS.swapCurrenciesAria}
+          className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border-4 border-surface bg-lime text-forest shadow-tile transition-colors duration-200 hover:bg-lime-strong"
+        >
+          <ArrowDownUp
+            className="h-5 w-5 transition-transform duration-500 ease-out"
+            style={{ transform: `rotate(${swapRotationDeg}deg)` }}
+            aria-hidden="true"
+          />
+        </button>
+      </div>
 
-          <div className="mt-3 flex items-center justify-between gap-3">
-            <div className="relative flex-1">
-              <div className="flex items-baseline">
-                <span className="mr-1.5 font-display text-2xl font-bold text-[var(--au-ink-3)]">
-                  {sourceMeta.symbol}
-                </span>
-                <input
-                  id="amount-input"
-                  type="text"
-                  inputMode="decimal"
-                  value={rawInputValue}
-                  placeholder="0.00"
-                  onChange={handleAmountInputChange}
-                  className="w-full bg-transparent font-display text-2xl sm:text-3xl font-extrabold text-white tabular-nums outline-none md:text-4xl placeholder:text-[var(--au-ink-muted)] focus-aurora"
-                />
-              </div>
-            </div>
-
-            {rawInputValue && rawInputValue !== "0" && (
-              <button
-                type="button"
-                onClick={handleClearInput}
-                className="rounded-lg p-1.5 text-[var(--au-ink-3)] transition-colors hover:bg-[var(--au-elevated)] hover:text-white"
-                title="Limpiar monto"
-              >
-                ✕
-              </button>
-            )}
-          </div>
-
-          <div className="mt-4 pt-3 border-t border-[var(--au-border)]">
-            <CurrencySelect
-              id="source-currency"
-              label={UI_TEXTS.fromCurrencyLabel}
-              value={sourceCurrency}
-              onChange={setSourceCurrency}
-            />
-          </div>
+      {/* ── Recibes ── */}
+      <div className={`bg-forest text-forest-ink ${PANEL_GRID_CLASSES}`}>
+        <span className="col-start-1 row-start-1 text-xs font-medium text-forest-ink/80">Recibes</span>
+        <div className={SELECT_SLOT_CLASSES}>
+          <CurrencySelect
+            id="target-currency"
+            label={UI_TEXTS.toCurrencyLabel}
+            value={targetCurrency}
+            onChange={setTargetCurrency}
+            isLabelHidden
+          />
         </div>
-
-        {/* ── CENTRAL SWAP ORB ── */}
-        <div className="flex justify-center py-1 lg:col-span-2">
+        <div className={`${AMOUNT_SLOT_CLASSES} flex items-center gap-2`}>
+          <output
+            htmlFor="amount-input source-currency target-currency"
+            aria-live="polite"
+            className="font-display min-w-0 flex-1 truncate text-[2.25rem] font-semibold leading-tight text-lime tabular-nums sm:text-5xl lg:text-6xl"
+          >
+            {formattedResult}
+          </output>
           <button
             type="button"
-            onClick={handleSwapWithAnimation}
-            aria-label={UI_TEXTS.swapCurrenciesAria}
-            className={`group relative flex h-12 w-12 sm:h-16 sm:w-16 cursor-pointer items-center justify-center rounded-2xl border border-violet-500/30 bg-aurora-gradient text-white shadow-xl glow-violet transition-all duration-400 hover:scale-110 hover:shadow-2xl active:scale-95 ${
-              isSwapping ? "rotate-180" : ""
-            }`}
-            style={{
-              transition:
-                "transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease",
-            }}
+            onClick={handleCopyResult}
+            aria-label={isCopied ? 'Resultado copiado' : 'Copiar resultado'}
+            className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full text-lime transition-colors duration-200 hover:bg-forest-ink/10"
           >
-            <ArrowLeftRight className="h-5 w-5 transition-transform duration-300 group-hover:rotate-180" />
-            <span className="pointer-events-none absolute -bottom-7 hidden text-[10px] font-bold text-violet-300 opacity-0 transition-opacity duration-200 group-hover:opacity-100 sm:block">
-              Invertir
-            </span>
-          </button>
-        </div>
-
-        {/* ── PANEL: TÚ RECIBES ── */}
-        <div className="group rounded-[20px] sm:rounded-[24px] border border-cyan-500/20 bg-gradient-to-b from-[var(--au-elevated)]/40 to-[var(--au-void)]/60 p-4 sm:p-5 shadow-lg shadow-cyan-500/5 transition-all duration-300 hover:border-cyan-400/40 hover:shadow-xl hover:shadow-cyan-500/10 lg:col-span-5">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-cyan-400">
-              Tú recibes
-            </span>
-            <button
-              type="button"
-              onClick={handleCopyAmount}
-              className="flex items-center gap-1.5 rounded-lg border border-[var(--au-border)] bg-[var(--au-surface)] px-2.5 py-1 text-[11px] font-medium text-[var(--au-ink-2)] transition-all hover:border-violet-500/40 hover:text-white"
-            >
-              {copied ? (
-                <>
-                  <Check className="h-3 w-3 text-emerald-400" />
-                  <span className="text-emerald-400">Copiado</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="h-3 w-3" />
-                  <span>Copiar</span>
-                </>
-              )}
-            </button>
-          </div>
-
-          <div className="mt-3 flex items-baseline justify-between gap-2 overflow-hidden">
-            <div className="flex items-baseline gap-2 min-w-0">
-              <span className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-white md:text-4xl tabular-nums truncate">
-                {formatCurrencyAmount(convertedValue)}
-              </span>
-              <span className="font-display text-base font-bold text-cyan-400 shrink-0">
-                {targetCurrency}
-              </span>
-            </div>
-          </div>
-
-          <div className="mt-4 pt-3 border-t border-[var(--au-border)]">
-            <CurrencySelect
-              id="target-currency"
-              label={UI_TEXTS.toCurrencyLabel}
-              value={targetCurrency}
-              onChange={setTargetCurrencyAction}
-            />
-          </div>
-        </div>
-      </div>
-
-      {/* ── Quick Amounts ── */}
-      <div className="mt-4 sm:mt-5 rounded-2xl border border-[var(--au-border)] bg-[var(--au-void)]/40 p-2.5 sm:p-3 backdrop-blur-lg">
-        <QuickAmounts />
-      </div>
-
-      {/* ── Rate Breakdown Bar ── */}
-      <div className="mt-4 sm:mt-5 rounded-[16px] sm:rounded-2xl border border-[var(--au-border)] bg-[var(--au-surface)] p-3.5 sm:p-4 backdrop-blur-xl md:p-5">
-        <div className="flex flex-col justify-between gap-3 sm:gap-4 sm:flex-row sm:items-center">
-          {/* Rate info with toggle */}
-          <div className="flex flex-col gap-1.5">
-            <div className="flex items-center gap-2 flex-wrap">
-              <span className="text-xs font-semibold text-[var(--au-ink-3)]">
-                Tipo de cambio oficial:
-              </span>
-              <button
-                type="button"
-                onClick={() => setShowInverseInBadge(!showInverseInBadge)}
-                title="Alternar cálculo directo / inverso"
-                className="group flex cursor-pointer items-center gap-1.5 rounded-xl border border-violet-500/20 bg-violet-500/8 px-2.5 py-1 sm:px-3 sm:py-1.5 text-[11px] sm:text-xs font-semibold text-violet-300 transition-all hover:border-violet-400/40 hover:bg-violet-500/15 hover:text-white"
-              >
-                <span className="font-display tabular-nums">
-                  {showInverseInBadge
-                    ? `1 ${targetCurrency} = ${formatExchangeRate(inverseUnitRate)} ${sourceCurrency}`
-                    : `1 ${sourceCurrency} = ${formatExchangeRate(singleUnitRate)} ${targetCurrency}`}
-                </span>
-                <ArrowLeftRight className="h-3 w-3 opacity-60 group-hover:opacity-100" />
-              </button>
-            </div>
-
-            <div className="flex items-center gap-2 text-[11px] text-emerald-400">
-              <ShieldCheck className="h-3.5 w-3.5" />
-              <span>0% sobreprecio oculto · Tasa real de mercado</span>
-            </div>
-          </div>
-
-          {/* Copy full breakdown */}
-          <button
-            type="button"
-            onClick={handleCopyBreakdown}
-            className="flex w-full sm:w-auto justify-center cursor-pointer items-center gap-2 rounded-xl border border-[var(--au-border)] bg-[var(--au-void)]/50 px-4 py-2.5 text-xs font-medium text-[var(--au-ink-2)] transition-all hover:border-violet-500/40 hover:bg-[var(--au-elevated)] hover:text-white active:scale-95"
-          >
-            {copiedBreakdown ? (
-              <>
-                <Check className="h-3.5 w-3.5 text-emerald-400" />
-                <span className="text-emerald-400 font-semibold">
-                  ¡Desglose copiado!
-                </span>
-              </>
-            ) : (
-              <>
-                <Copy className="h-3.5 w-3.5" />
-                <span>Copiar cotización</span>
-              </>
-            )}
+            {isCopied ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
           </button>
         </div>
       </div>
 
-      {/* Camera Price Scanner Modal */}
-      <PriceScannerModal
-        isOpen={scannerOpen}
-        onClose={() => setScannerOpen(false)}
-      />
-    </div>
-  );
-};
+      <QuickAmounts className="mt-5 lg:mt-7" />
 
-export default ConverterCard;
+      <div className="mt-5 border-t border-line pt-5 lg:mt-auto">
+        <RateSummary
+          amount={amount}
+          convertedValue={convertedValue}
+          sourceCurrency={sourceCurrency}
+          targetCurrency={targetCurrency}
+          singleUnitRate={singleUnitRate}
+          inverseUnitRate={inverseUnitRate}
+          providerName={activeProvider.name}
+        />
+      </div>
+    </section>
+  )
+}
+
+export default ConverterCard

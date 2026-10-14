@@ -465,3 +465,82 @@ export const UI_TEXTS = {
   footerApiNotice: "Datos provistos por Frankfurter API (referencia del Banco Central Europeo).",
   liveStatusText: "En línea",
 } as const;
+
+// ──── Home page: hero, ticker y filtros ────
+
+export interface HeroStat {
+  id: string;
+  value: string;
+  label: string;
+}
+
+export const HERO_STATS: readonly HeroStat[] = [
+  { id: "currencies", value: "160+", label: "Monedas soportadas" },
+  { id: "source", value: "BCE", label: "Fuente oficial" },
+  { id: "margin", value: "0%", label: "Margen oculto" },
+];
+
+export interface CurrencyPairRef {
+  from: string;
+  to: string;
+}
+
+export const TICKER_PAIRS: readonly CurrencyPairRef[] = [
+  { from: "USD", to: "EUR" },
+  { from: "EUR", to: "USD" },
+  { from: "USD", to: "MXN" },
+  { from: "USD", to: "COP" },
+  { from: "USD", to: "BRL" },
+  { from: "GBP", to: "USD" },
+  { from: "USD", to: "JPY" },
+  { from: "USD", to: "CAD" },
+  { from: "USD", to: "CLP" },
+  { from: "USD", to: "PEN" },
+];
+
+// Mutable a propósito: useHistoricalRates ordena el arreglo que recibe
+export const TICKER_HISTORY_SYMBOLS: string[] = ["EUR", "GBP", "MXN", "BRL", "JPY", "CAD"];
+
+export const POPULAR_PAIRS_SYMBOLS: string[] = Array.from(
+  new Set(POPULAR_PAIRS_LIST.flatMap((pair) => [pair.from, pair.to])),
+);
+
+export const LATAM_CURRENCY_CODES: ReadonlySet<string> = new Set([
+  "MXN", "BRL", "COP", "ARS", "CLP", "PEN", "UYU", "PYG", "BOB", "VES",
+  "CRC", "GTQ", "HNL", "NIO", "PAB", "DOP", "CUP", "HTG", "JMD", "TTD", "SVC", "BZD", "GYD", "SRD", "BSD", "BBD",
+]);
+
+export const G10_CURRENCY_CODES: ReadonlySet<string> = new Set([
+  "USD", "EUR", "GBP", "JPY", "CAD", "AUD", "CHF", "SEK", "NOK", "NZD",
+]);
+
+export type PairFilter = "all" | "majors" | "latam";
+
+export const PAIR_FILTER_OPTIONS: readonly { id: PairFilter; label: string }[] = [
+  { id: "all", label: "Todos" },
+  { id: "majors", label: "Globales" },
+  { id: "latam", label: "LatAm" },
+];
+
+export const HISTORY_RANGE_OPTIONS: readonly { id: number; label: string }[] = [
+  { id: 7, label: "7D" },
+  { id: 14, label: "14D" },
+  { id: 30, label: "30D" },
+];
+
+export type RegionFilter = "all" | "latam" | "g10";
+
+export const REGION_FILTER_OPTIONS: readonly { id: RegionFilter; label: string }[] = [
+  { id: "all", label: `Todas (${CURRENCY_INFO_LIST.length})` },
+  {
+    id: "latam",
+    label: `Latinoamérica (${CURRENCY_INFO_LIST.filter((currency) => LATAM_CURRENCY_CODES.has(currency.code)).length})`,
+  },
+  { id: "g10", label: "G10 / Reservas" },
+];
+
+// Las selecciones del gráfico se limitan a las divisas más líquidas
+export const CHART_CURRENCY_OPTIONS: readonly CurrencyInfo[] = CURRENCY_INFO_LIST.slice(0, 24);
+
+// Destinos rápidos del escáner (cambio de divisa con un toque)
+export const SCANNER_QUICK_TARGETS: readonly string[] = ["USD", "EUR", "MXN", "COP", "GBP", "BRL", "JPY"];

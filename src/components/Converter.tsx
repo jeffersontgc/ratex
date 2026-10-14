@@ -1,15 +1,18 @@
 "use client"
 
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
+import { AlertTriangle, ScanLine } from 'lucide-react'
+import { useRatesStore } from '../store/useRatesStore'
+import { CONVERTER_ANCHOR_ID } from '../utils/constants'
+import AdBanner from './AdBanner'
 import ConverterCard from './ConverterCard'
 import HeroSection from './HeroSection'
-import PopularPairs from './PopularPairs'
-import RatesTable from './RatesTable'
-import AdBanner from './AdBanner'
+import HeroStats from './HeroStats'
 import HistoricalChartSection from './HistoricalChartSection'
-import { useRatesStore } from '../store/useRatesStore'
-import { AlertTriangle, Camera } from 'lucide-react'
+import MarketTicker from './MarketTicker'
+import PopularPairs from './PopularPairs'
 import PriceScannerModal from './PriceScannerModal'
+import RatesTable from './RatesTable'
 
 export interface ConverterProps {
   rates: Record<string, number>
@@ -27,89 +30,62 @@ const Converter = ({
   const storeDate = useRatesStore((state) => state.date)
   const storeBase = useRatesStore((state) => state.base)
   const error = useRatesStore((state) => state.error)
-  const [scannerOpen, setScannerOpen] = React.useState(false)
+  const [isScannerOpen, setIsScannerOpen] = useState(false)
 
   useEffect(() => {
     setInitialRates(initialRates, initialDate, initialBase)
   }, [initialRates, initialDate, initialBase, setInitialRates])
 
-  const activeRates =
-    storeRates && Object.keys(storeRates).length > 0 ? storeRates : initialRates
+  const activeRates = storeRates && Object.keys(storeRates).length > 0 ? storeRates : initialRates
   const activeDate = storeDate || initialDate
-  const activeBase = storeBase || initialBase
+  const activeBase = storeBase || initialBase || 'USD'
 
   return (
-    <main className="flex-1 text-[var(--au-ink)]">
-      <div className="mx-auto max-w-7xl px-3 py-6 sm:px-6 sm:py-14 lg:px-8">
-        {/* Hero Section */}
-        <HeroSection
-          rates={activeRates}
-          base={activeBase}
-          className="mb-6 sm:mb-14"
-        />
-
-        {/* Error Banner */}
+    <main id="main" className="flex-1 scroll-mt-24">
+      {/* ── Hero bento: titular, conversor y métricas ── */}
+      <section aria-labelledby="hero-title" className="mx-auto max-w-7xl px-3 pb-6 pt-3 sm:px-6 sm:pt-6 lg:px-8 lg:pb-12 lg:pt-8">
         {error && (
-          <div className="mb-5 flex items-center gap-3 rounded-2xl border border-rose-500/30 bg-rose-950/20 p-3.5 sm:p-4 text-xs text-rose-300 shadow-xl backdrop-blur-lg animate-float-up">
-            <AlertTriangle className="h-4 w-4 shrink-0 text-rose-400" />
-            <div className="flex-1">
-              <span className="font-semibold">Aviso de cuota / proveedor: </span>
-              <span>{error}</span>
-            </div>
+          <div role="alert" className="mb-3 flex items-start gap-3 rounded-2xl border border-warn/30 bg-warn-soft p-4 text-sm text-ink">
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-warn" aria-hidden="true" />
+            <p>
+              <span className="font-semibold">Aviso del proveedor: </span>
+              {error}
+            </p>
           </div>
         )}
 
-        {/* Converter Card */}
-        <div id="converter" className="scroll-mt-24">
-          <ConverterCard
-            rates={activeRates}
-            date={activeDate}
-            base={activeBase}
-          />
+        <div className="grid grid-cols-1 gap-3 sm:gap-4 lg:grid-cols-12">
+          <HeroSection className="animate-float-up lg:col-span-5" />
+          <div id={CONVERTER_ANCHOR_ID} className="animate-float-up stagger-1 scroll-mt-24 lg:col-span-7 lg:row-span-2">
+            <ConverterCard rates={activeRates} date={activeDate} base={activeBase} />
+          </div>
+          <HeroStats className="animate-float-up stagger-2 lg:col-span-5" />
         </div>
+      </section>
 
-        {/* Popular Pairs */}
-        <PopularPairs
-          rates={activeRates}
-          base={activeBase}
-          className="mt-10 sm:mt-20"
-        />
+      <MarketTicker rates={activeRates} base={activeBase} />
 
-        {/* Real Historical Rates Chart Section (ECB Data) */}
-        <HistoricalChartSection
-          defaultBase={activeBase}
-          className="mt-10 sm:mt-20"
-        />
-
-        {/* AdSense Banner: Ratex - Banner Principal */}
-        <AdBanner dataAdSlot="7591577720" className="mt-8 sm:mt-16" />
-
-        {/* Rates Table */}
-        <RatesTable
-          rates={activeRates}
-          base={activeBase}
-          className="mt-10 sm:mt-16"
-        />
+      <div className="mx-auto flex max-w-7xl flex-col gap-16 px-4 pb-28 pt-14 sm:px-6 md:pb-20 lg:gap-24 lg:px-8 lg:pt-20">
+        <PopularPairs rates={activeRates} base={activeBase} />
+        <HistoricalChartSection defaultBase={activeBase} />
+        {/* AdSense: Ratex - Banner Principal */}
+        <AdBanner dataAdSlot="7591577720" className="!my-0 !max-w-7xl !px-0" />
+        <RatesTable rates={activeRates} base={activeBase} />
       </div>
 
-      {/* Mobile Floating Action Button (FAB) for Instant Camera Price Scanner */}
-      <div className="fixed bottom-6 right-5 z-40 md:hidden">
-        <button
-          type="button"
-          onClick={() => setScannerOpen(true)}
-          aria-label="Escanear precio con cámara"
-          className="flex items-center gap-2 rounded-full border border-emerald-400/50 bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 px-4 py-3 font-display text-xs font-black text-black shadow-2xl shadow-emerald-500/40 backdrop-blur-xl transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
-        >
-          <Camera className="h-4 w-4 text-black" />
-          <span>Escanear Precio</span>
-        </button>
-      </div>
+      {/* ── Escáner de precios (acceso rápido en móvil) ── */}
+      <button
+        type="button"
+        onClick={() => setIsScannerOpen(true)}
+        className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 z-40 flex min-h-14 -translate-x-1/2 cursor-pointer items-center gap-2.5 whitespace-nowrap rounded-full bg-forest pl-2.5 pr-6 text-sm font-semibold text-forest-ink shadow-lift transition-colors duration-200 hover:bg-forest-2 md:hidden"
+      >
+        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-lime text-forest">
+          <ScanLine className="h-4 w-4" aria-hidden="true" />
+        </span>
+        Escanear un precio
+      </button>
 
-      {/* Instant Camera Price Scanner Modal */}
-      <PriceScannerModal
-        isOpen={scannerOpen}
-        onClose={() => setScannerOpen(false)}
-      />
+      <PriceScannerModal isOpen={isScannerOpen} onClose={() => setIsScannerOpen(false)} />
     </main>
   )
 }

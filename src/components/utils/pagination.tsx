@@ -1,6 +1,8 @@
 "use client";
 
 import React from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { getVisiblePageSlots } from "./pagination.helpers";
 
 export interface PaginationProps {
   currentPage: number;
@@ -13,6 +15,22 @@ export interface PaginationProps {
   itemLabel?: string;
   className?: string;
 }
+
+const ARROW_BUTTON_CLASSES =
+  "flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-line-strong text-ink transition-colors hover:border-ink disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:border-line-strong";
+
+const getRange = (
+  safeCurrentPage: number,
+  { startIndex, endIndex, totalItems, itemsPerPage }: Pick<PaginationProps, "startIndex" | "endIndex" | "totalItems" | "itemsPerPage">,
+): { start: number; end: number } | null => {
+  if (startIndex !== undefined && endIndex !== undefined) return { start: startIndex, end: endIndex };
+  if (totalItems === undefined || itemsPerPage === undefined) return null;
+  if (totalItems === 0) return { start: 0, end: 0 };
+  return {
+    start: (safeCurrentPage - 1) * itemsPerPage + 1,
+    end: Math.min(safeCurrentPage * itemsPerPage, totalItems),
+  };
+};
 
 export const Pagination = ({
   currentPage,
@@ -30,140 +48,66 @@ export const Pagination = ({
   }
 
   const safeCurrentPage = Math.min(Math.max(1, currentPage), totalPages);
-
-  const computedStartIndex =
-    startIndex !== undefined
-      ? startIndex
-      : totalItems !== undefined && itemsPerPage !== undefined
-        ? totalItems === 0
-          ? 0
-          : (safeCurrentPage - 1) * itemsPerPage + 1
-        : undefined;
-
-  const computedEndIndex =
-    endIndex !== undefined
-      ? endIndex
-      : totalItems !== undefined && itemsPerPage !== undefined
-        ? Math.min(safeCurrentPage * itemsPerPage, totalItems)
-        : undefined;
-
-  const handlePrev = (): void => {
-    if (safeCurrentPage > 1) {
-      onPageChange(safeCurrentPage - 1);
-    }
-  };
-
-  const handleNext = (): void => {
-    if (safeCurrentPage < totalPages) {
-      onPageChange(safeCurrentPage + 1);
-    }
-  };
+  const range = getRange(safeCurrentPage, { startIndex, endIndex, totalItems, itemsPerPage });
+  const pageSlots = getVisiblePageSlots(safeCurrentPage, totalPages);
 
   return (
     <nav
       aria-label="Paginación"
-      className={`flex flex-col items-center justify-between gap-3 border-t border-[var(--au-line)] bg-[var(--au-void)]/90 px-5 py-4 backdrop-blur-md sm:flex-row ${className}`}
+      className={`flex flex-col items-center justify-between gap-3 border-t border-line px-4 py-4 sm:flex-row sm:px-6 ${className}`}
     >
-      {/* Texto descriptivo de registros */}
-      {totalItems !== undefined &&
-      computedStartIndex !== undefined &&
-      computedEndIndex !== undefined ? (
-        <div className="text-xs text-[var(--au-ink-muted)]">
-          Mostrando{" "}
-          <span className="font-semibold text-white tabular-nums">
-            {computedStartIndex}
-          </span>
-          -
-          <span className="font-semibold text-white tabular-nums">
-            {computedEndIndex}
-          </span>{" "}
-          de{" "}
-          <span className="font-semibold text-white tabular-nums">
-            {totalItems}
-          </span>{" "}
-          {itemLabel}
-        </div>
-      ) : (
-        <div className="text-xs text-[var(--au-ink-muted)]">
-          Página{" "}
-          <span className="font-semibold text-white">{safeCurrentPage}</span> de{" "}
-          <span className="font-semibold text-white">{totalPages}</span>
-        </div>
-      )}
+      <p className="text-sm text-ink-3 tabular-nums">
+        {range && totalItems !== undefined ? (
+          <>
+            <span className="font-semibold text-ink">{range.start}–{range.end}</span> de {totalItems} {itemLabel}
+          </>
+        ) : (
+          <>
+            Página <span className="font-semibold text-ink">{safeCurrentPage}</span> de {totalPages}
+          </>
+        )}
+      </p>
 
-      {/* Navegación con flechas e indicador de página actual */}
-      <div className="flex items-center gap-2">
-        {/* Botón Anterior */}
+      <div className="flex items-center gap-1.5">
         <button
           type="button"
-          onClick={handlePrev}
+          onClick={() => onPageChange(safeCurrentPage - 1)}
           disabled={safeCurrentPage === 1}
           aria-label="Página anterior"
-          className="flex h-9 cursor-pointer items-center gap-1.5 rounded-xl border border-[var(--au-line)] bg-[var(--au-surface)] px-3 text-xs font-semibold text-[var(--au-ink-secondary)] transition-all hover:border-violet-500/40 hover:bg-[var(--au-elevated)] hover:text-white disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:border-[var(--au-line)] disabled:hover:bg-[var(--au-surface)]"
+          className={ARROW_BUTTON_CLASSES}
         >
-          <svg
-            className="h-3.5 w-3.5"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            strokeWidth={2}
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M15 19l-7-7 7-7"
-            />
-          </svg>
-          <span className="hidden sm:inline">Anterior</span>
+          <ChevronLeft className="h-4 w-4" aria-hidden="true" />
         </button>
 
-        {/* Contenedor de números */}
-        <div className="flex items-center gap-1 rounded-xl border border-[var(--au-line)] bg-[var(--au-surface)] p-1">
-          {Array.from({ length: totalPages }, (_, index) => index + 1).map(
-            (pageNum) => {
-              const isActive = pageNum === safeCurrentPage;
+        {pageSlots.map((slot) =>
+          typeof slot === "number" ? (
+            <button
+              key={slot}
+              type="button"
+              onClick={() => onPageChange(slot)}
+              aria-current={slot === safeCurrentPage ? "page" : undefined}
+              aria-label={`Página ${slot}`}
+              className={`h-10 min-w-10 cursor-pointer items-center justify-center rounded-full px-2 text-sm font-medium tabular-nums transition-colors ${
+                slot === safeCurrentPage ? "flex bg-forest text-lime" : "hidden text-ink-2 hover:bg-sunken hover:text-ink sm:flex"
+              }`}
+            >
+              {slot}
+            </button>
+          ) : (
+            <span key={slot} className="hidden w-6 text-center text-ink-3 sm:inline" aria-hidden="true">
+              …
+            </span>
+          ),
+        )}
 
-              return (
-                <button
-                  key={pageNum}
-                  type="button"
-                  onClick={(): void => onPageChange(pageNum)}
-                  aria-current={isActive ? "page" : undefined}
-                  className={`flex h-8 min-w-[32px] cursor-pointer items-center justify-center rounded-lg px-2 text-xs tabular-nums transition-all ${
-                    isActive
-                      ? "bg-gradient-to-r from-violet-600 to-indigo-600 font-bold text-white shadow-md shadow-violet-500/25 ring-1 ring-violet-400/40"
-                      : "text-[var(--au-ink-muted)] hover:bg-[var(--au-elevated)] hover:text-white"
-                  }`}
-                >
-                  {pageNum}
-                </button>
-              );
-            },
-          )}
-        </div>
-
-        {/* Botón Siguiente */}
         <button
           type="button"
-          onClick={handleNext}
+          onClick={() => onPageChange(safeCurrentPage + 1)}
           disabled={safeCurrentPage === totalPages}
           aria-label="Página siguiente"
-          className="flex h-9 cursor-pointer items-center gap-1.5 rounded-xl border border-[var(--au-line)] bg-[var(--au-surface)] px-3 text-xs font-semibold text-[var(--au-ink-secondary)] transition-all hover:border-violet-500/40 hover:bg-[var(--au-elevated)] hover:text-white disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:border-[var(--au-line)] disabled:hover:bg-[var(--au-surface)]"
+          className={ARROW_BUTTON_CLASSES}
         >
-          <span className="hidden sm:inline">Siguiente</span>
-          <svg
-            className="h-3.5 w-3.5"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            strokeWidth={2}
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M9 5l7 7-7 7"
-            />
-          </svg>
+          <ChevronRight className="h-4 w-4" aria-hidden="true" />
         </button>
       </div>
     </nav>
