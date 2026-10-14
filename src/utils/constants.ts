@@ -36,3 +36,7 @@ export const QUICK_AMOUNT_RESET_VALUE = 100
 export const QUICK_AMOUNT_STEPS = [50, 100] as const
 export const COPY_FEEDBACK_DURATION_MS = 2000
 export const CONVERTER_ANCHOR_ID = 'converter'
+
+// Splash de carga inicial: tiempo mínimo visible (evita parpadeo) y duración del fundido
+export const SPLASH_MIN_VISIBLE_MS = 700
+export const SPLASH_FADE_MS = 400

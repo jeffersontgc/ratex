@@ -3,6 +3,7 @@ import { Outfit, Work_Sans } from 'next/font/google'
 import Script from 'next/script'
 import React from 'react'
 import { APP_DESCRIPTION, APP_NAME, APP_TAGLINE } from '../src/utils/constants'
+import SplashScreen from '../src/components/SplashScreen'
 import './globals.css'
 
 const outfit = Outfit({
@@ -149,6 +150,8 @@ const RootLayout = ({ children }: RootLayoutProps): React.JSX.Element => {
         <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
       </head>
       <body className="flex min-h-full flex-col font-body selection:bg-lime selection:text-forest">
+        <SplashScreen />
+
         {/* Structured Data JSON-LD (en el body, como indica la guía de JSON-LD de Next.js) */}
         <script
           type="application/ld+json"
