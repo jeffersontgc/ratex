@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react'
 import { AlertTriangle, ScanLine } from 'lucide-react'
 import { useRatesStore } from '../store/useRatesStore'
-import { CONVERTER_ANCHOR_ID } from '../utils/constants'
+import { ADSENSE_SLOTS, CONVERTER_ANCHOR_ID } from '../utils/constants'
 import AdBanner from './AdBanner'
 import ConverterCard from './ConverterCard'
 import HeroSection from './HeroSection'
@@ -69,7 +69,7 @@ const Converter = ({
         <PopularPairs rates={activeRates} base={activeBase} />
         <HistoricalChartSection defaultBase={activeBase} />
         {/* AdSense: Ratex - Banner Principal */}
-        <AdBanner dataAdSlot="7591577720" className="!my-0 !max-w-7xl !px-0" />
+        <AdBanner dataAdSlot={ADSENSE_SLOTS.home} className="!my-0 !max-w-7xl !px-0" />
         <RatesTable rates={activeRates} base={activeBase} />
       </div>
 

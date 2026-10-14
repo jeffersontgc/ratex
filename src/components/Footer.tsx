@@ -2,7 +2,7 @@
 
 import React from 'react'
 import { ArrowUpRight } from 'lucide-react'
-import { API_DOCS_URL, APP_COPYRIGHT, APP_NAME, GITHUB_REPO_URL } from '../utils/constants'
+import { ADSENSE_SLOTS, API_DOCS_URL, APP_COPYRIGHT, APP_NAME, GITHUB_REPO_URL } from '../utils/constants'
 import { NAV_ITEMS, UI_TEXTS } from '../utils/data'
 import { useRatesStore } from '../store/useRatesStore'
 import AdBanner from './AdBanner'
@@ -20,7 +20,7 @@ const Footer = ({ className = '' }: FooterProps): React.JSX.Element => {
 
   return (
     <footer className={`w-full px-3 pb-3 sm:px-6 sm:pb-6 lg:px-8 ${className}`}>
-      <AdBanner dataAdSlot="7328777287" className="!mt-0 !mb-4 !max-w-7xl !px-0" />
+      <AdBanner dataAdSlot={ADSENSE_SLOTS.footer} className="!mt-0 !mb-4 !max-w-7xl !px-0" />
 
       <div className="dot-grid mx-auto max-w-7xl overflow-hidden rounded-3xl bg-forest px-6 pb-8 pt-10 text-forest-ink sm:px-10 lg:px-12 lg:pt-14">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">

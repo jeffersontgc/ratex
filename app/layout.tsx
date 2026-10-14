@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { Outfit, Work_Sans } from 'next/font/google'
 import Script from 'next/script'
 import React from 'react'
-import { APP_DESCRIPTION, APP_NAME, APP_TAGLINE } from '../src/utils/constants'
+import { ADSENSE_SCRIPT_URL, APP_DESCRIPTION, APP_NAME, APP_TAGLINE } from '../src/utils/constants'
 import SplashScreen from '../src/components/SplashScreen'
 import './globals.css'
 
@@ -28,7 +28,6 @@ export const viewport: Viewport = {
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://coinvert-five.vercel.app'
 const GA_MEASUREMENT_ID = 'G-HJ0TY847SG'
-const ADSENSE_CLIENT_ID = 'ca-pub-1043527544055863'
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -163,7 +162,7 @@ const RootLayout = ({ children }: RootLayoutProps): React.JSX.Element => {
             de que React hidratara y provocaba un hydration mismatch. */}
         <Script
           id="google-adsense"
-          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`}
+          src={ADSENSE_SCRIPT_URL}
           strategy="afterInteractive"
           crossOrigin="anonymous"
         />
