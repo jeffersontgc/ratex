@@ -73,7 +73,8 @@ const PopularPairs = ({
         </div>
       </SectionHeading>
 
-      <ul className="no-scrollbar -mx-4 mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 lg:grid-cols-4">
+      {/* Móvil: bloques en 2 columnas · Escritorio: tarjetas completas en 4 columnas */}
+      <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {filteredPairs.map((pair) => {
           const rate = getSingleRate(pair.from, pair.to, rates, base)
           const fromMeta = getCurrencyMeta(pair.from)
@@ -82,37 +83,37 @@ const PopularPairs = ({
           const trendHistory = pairHistory?.hasHistoricalData && pairHistory.svgPath ? pairHistory : null
 
           return (
-            <li key={pair.id} className="w-[78%] shrink-0 snap-start sm:w-auto">
+            <li key={pair.id}>
               <button
                 type="button"
                 onClick={() => handleSelectPair(pair)}
                 aria-label={`Convertir ${pair.from} a ${pair.to}`}
-                className="tile group flex h-full w-full cursor-pointer flex-col p-5 text-left transition-[box-shadow,border-color] duration-200 hover:border-ink hover:shadow-lift"
+                className="tile group flex h-full w-full cursor-pointer flex-col p-4 text-left sm:p-5 transition-[box-shadow,border-color] duration-200 hover:border-ink hover:shadow-lift"
               >
                 <div className="flex items-start justify-between">
                   <div className="flex -space-x-2">
-                    <FlagIcon countryCode={fromMeta.flag} alt={fromMeta.name} size="md" className="!h-8 !w-8 rounded-full ring-2 ring-surface" />
-                    <FlagIcon countryCode={toMeta.flag} alt={toMeta.name} size="md" className="!h-8 !w-8 rounded-full ring-2 ring-surface" />
+                    <FlagIcon countryCode={fromMeta.flag} alt={fromMeta.name} size="md" className="!h-7 !w-7 rounded-full ring-2 ring-surface sm:!h-8 sm:!w-8" />
+                    <FlagIcon countryCode={toMeta.flag} alt={toMeta.name} size="md" className="!h-7 !w-7 rounded-full ring-2 ring-surface sm:!h-8 sm:!w-8" />
                   </div>
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-sunken text-ink transition-colors duration-200 group-hover:bg-lime">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-sunken sm:h-9 sm:w-9 text-ink transition-colors duration-200 group-hover:bg-lime">
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </span>
                 </div>
 
-                <p className="font-display mt-5 text-lg font-semibold text-ink">
+                <p className="font-display mt-4 text-base font-semibold text-ink sm:mt-5 sm:text-lg">
                   {pair.from}
                   <span className="text-ink-3"> / </span>
                   {pair.to}
                 </p>
-                <p className="font-display mt-1 text-3xl font-semibold tabular-nums text-ink">
+                <p className="font-display mt-1 truncate text-2xl font-semibold tabular-nums text-ink sm:text-3xl">
                   {formatExchangeRate(rate)}
                 </p>
 
-                <div className="mt-4 flex h-8 items-center justify-between gap-3">
+                <div className="mt-3 flex min-h-8 flex-col items-start gap-2 sm:mt-4 sm:h-8 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
                   {isLoading && <span className="animate-shimmer h-6 w-full rounded-md" aria-hidden="true" />}
                   {!isLoading && trendHistory && (
                     <>
-                      <svg width="96" height="28" viewBox="0 0 80 24" className="overflow-visible" aria-hidden="true">
+                      <svg viewBox="0 0 80 24" preserveAspectRatio="none" className="h-7 w-full overflow-visible sm:w-24" aria-hidden="true">
                         <path
                           d={trendHistory.svgPath}
                           fill="none"
@@ -120,6 +121,7 @@ const PopularPairs = ({
                           strokeWidth="2"
                           strokeLinecap="round"
                           strokeLinejoin="round"
+                          vectorEffect="non-scaling-stroke"
                         />
                       </svg>
                       <TrendBadge changePercent={trendHistory.changePercent} isPositive={trendHistory.isPositive} />

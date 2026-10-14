@@ -7,6 +7,7 @@ import {
   MIN_AMOUNT_VALUE,
 } from './constants'
 import { CURRENCY_INFO_LIST, CurrencyInfo } from './data'
+import { scrollToElement } from './smoothScroll'
 
 export const getCurrencyMeta = (code: string): CurrencyInfo => {
   const match = CURRENCY_INFO_LIST.find(
@@ -144,7 +145,8 @@ export const sanitizeAmountInput = (rawInput: string): number => {
  */
 export const scrollToConverter = (): void => {
   if (typeof window === 'undefined') return
-  document.getElementById(CONVERTER_ANCHOR_ID)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  const converter = document.getElementById(CONVERTER_ANCHOR_ID)
+  if (converter) scrollToElement(converter)
 }
 
 const CURRENCY_SEARCH_LIMIT = 24

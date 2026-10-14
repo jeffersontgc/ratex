@@ -76,8 +76,9 @@
 }
 
 /* ──── Base ──── */
+/* El scroll suave de anclas lo hace utils/smoothScroll.ts (duración controlada);
+   scroll-padding queda como respaldo para enlaces directos con #hash */
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 6rem;
 }
 
@@ -156,8 +157,8 @@ body.scanner-active [data-app-header] {
 }
 
 @keyframes ticker-scroll {
-  0% { transform: translateX(0%); }
-  100% { transform: translateX(-50%); }
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
 }
 
 .animate-float-up {
@@ -174,6 +175,9 @@ body.scanner-active [data-app-header] {
   display: flex;
   width: max-content;
   animation: ticker-scroll 55s linear infinite;
+  /* Capa propia en GPU: desplazamiento continuo sin repintar el texto en cada frame */
+  will-change: transform;
+  backface-visibility: hidden;
 }
 
 .animate-ticker:hover,
@@ -187,10 +191,6 @@ body.scanner-active [data-app-header] {
 .stagger-4 { animation-delay: 0.24s; }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
   *,
   *::before,
   *::after {

@@ -58,9 +58,13 @@ const MarketTicker = ({ rates, base, className = '' }: MarketTickerProps): React
                     {currentRate !== null && (
                       <span className="tabular-nums text-ink-2">{formatExchangeRate(currentRate)}</span>
                     )}
-                    {history?.hasHistoricalData && (
-                      <TrendBadge changePercent={history.changePercent} isPositive={history.isPositive} />
-                    )}
+                    {/* Hueco de ancho fijo: si el badge apareciera después, la cinta cambiaría
+                        de ancho a mitad de animación y daría un salto */}
+                    <span className="inline-flex w-[4.75rem] shrink-0">
+                      {history?.hasHistoricalData && (
+                        <TrendBadge changePercent={history.changePercent} isPositive={history.isPositive} />
+                      )}
+                    </span>
                   </button>
                 </li>
               )
