@@ -1,58 +1,55 @@
-"use client"
+"use client";
 
-import React from 'react'
-import { APP_NAME } from '../utils/constants'
-import { NAV_ITEMS } from '../utils/data'
-import ProviderSelector from './ProviderSelector'
-import PriceScannerModal from './PriceScannerModal'
-import { useRatesStore } from '../store/useRatesStore'
-import { RefreshCw, Menu, X, ScanLine } from 'lucide-react'
+import React from "react";
+import { APP_NAME } from "../utils/constants";
+import { NAV_ITEMS } from "../utils/data";
+import ProviderSelector from "./ProviderSelector";
+import PriceScannerModal from "./PriceScannerModal";
+import { useRatesStore } from "../store/useRatesStore";
+import { RefreshCw, Menu, X, ScanLine } from "lucide-react";
+import Image from "next/image";
+import LogoApp from "@/public/logo.png";
 
 export interface HeaderProps {
-  className?: string
+  className?: string;
 }
 
 const ICON_BUTTON_CLASSES =
-  'h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-line bg-surface text-ink-2 transition-colors duration-200 hover:border-ink hover:text-ink disabled:cursor-not-allowed disabled:opacity-40'
+  "h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-line bg-surface text-ink-2 transition-colors duration-200 hover:border-ink hover:text-ink disabled:cursor-not-allowed disabled:opacity-40";
 
-const Header = ({ className = '' }: HeaderProps): React.JSX.Element => {
-  const isLoading = useRatesStore((state) => state.isLoading)
-  const refreshRates = useRatesStore((state) => state.refreshRates)
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false)
-  const [isScannerOpen, setIsScannerOpen] = React.useState(false)
+const Header = ({ className = "" }: HeaderProps): React.JSX.Element => {
+  const isLoading = useRatesStore((state) => state.isLoading);
+  const refreshRates = useRatesStore((state) => state.refreshRates);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false);
+  const [isScannerOpen, setIsScannerOpen] = React.useState(false);
 
-  const handleToggleMenu = (): void => setIsMobileMenuOpen((isOpen) => !isOpen)
-  const handleCloseMenu = (): void => setIsMobileMenuOpen(false)
+  const handleToggleMenu = (): void => setIsMobileMenuOpen((isOpen) => !isOpen);
+  const handleCloseMenu = (): void => setIsMobileMenuOpen(false);
 
   const handleOpenScanner = (): void => {
-    setIsMobileMenuOpen(false)
-    setIsScannerOpen(true)
-  }
+    setIsMobileMenuOpen(false);
+    setIsScannerOpen(true);
+  };
 
   const handleRefresh = (): void => {
-    refreshRates()
-    setIsMobileMenuOpen(false)
-  }
+    refreshRates();
+    setIsMobileMenuOpen(false);
+  };
 
   return (
     <header
       data-app-header
-      className={`sticky top-0 z-50 w-full border-b border-line bg-paper/90 backdrop-blur-md ${isScannerOpen ? 'pointer-events-none hidden' : ''} ${className}`}
+      className={`sticky top-0 z-50 w-full border-b border-line bg-paper/90 backdrop-blur-md ${isScannerOpen ? "pointer-events-none hidden" : ""} ${className}`}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:h-[72px] lg:px-8">
         {/* ── Marca ── */}
-        <a href="#main" className="flex min-h-11 items-center gap-2.5" aria-label={`${APP_NAME}, ir al inicio`}>
-          <span
-            className="font-display flex h-9 w-9 items-center justify-center rounded-xl bg-forest text-lg font-bold text-lime"
-            aria-hidden="true"
-          >
-            R
-          </span>
-          <span className="font-display text-xl font-semibold text-ink">{APP_NAME}</span>
-        </a>
+        <Image src={LogoApp} alt="Logo App" width={150} height={100} />
 
         {/* ── Navegación (escritorio) ── */}
-        <nav aria-label="Secciones" className="hidden items-center gap-1 lg:flex">
+        <nav
+          aria-label="Secciones"
+          className="hidden items-center gap-1 lg:flex"
+        >
           {NAV_ITEMS.map((item) => (
             <a
               key={item.id}
@@ -74,7 +71,10 @@ const Header = ({ className = '' }: HeaderProps): React.JSX.Element => {
             title="Actualizar cotizaciones"
             className={`hidden sm:flex ${ICON_BUTTON_CLASSES}`}
           >
-            <RefreshCw className={`h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} aria-hidden="true" />
+            <RefreshCw
+              className={`h-4 w-4 ${isLoading ? "animate-spin" : ""}`}
+              aria-hidden="true"
+            />
           </button>
 
           <ProviderSelector />
@@ -90,20 +90,28 @@ const Header = ({ className = '' }: HeaderProps): React.JSX.Element => {
 
           <button
             type="button"
-            aria-label={isMobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
+            aria-label={isMobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-menu"
             onClick={handleToggleMenu}
             className={`flex lg:hidden ${ICON_BUTTON_CLASSES}`}
           >
-            {isMobileMenuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+            {isMobileMenuOpen ? (
+              <X className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <Menu className="h-5 w-5" aria-hidden="true" />
+            )}
           </button>
         </div>
       </div>
 
       {/* ── Menú móvil ── */}
       {isMobileMenuOpen && (
-        <nav id="mobile-menu" aria-label="Menú principal" className="animate-float-up border-t border-line bg-paper px-4 pb-4 pt-2 lg:hidden">
+        <nav
+          id="mobile-menu"
+          aria-label="Menú principal"
+          className="animate-float-up border-t border-line bg-paper px-4 pb-4 pt-2 lg:hidden"
+        >
           <ul className="divide-y divide-line">
             {NAV_ITEMS.map((item) => (
               <li key={item.id}>
@@ -133,16 +141,22 @@ const Header = ({ className = '' }: HeaderProps): React.JSX.Element => {
               disabled={isLoading}
               className="flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full border border-line-strong bg-surface text-sm font-medium text-ink disabled:opacity-50"
             >
-              <RefreshCw className={`h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} aria-hidden="true" />
+              <RefreshCw
+                className={`h-4 w-4 ${isLoading ? "animate-spin" : ""}`}
+                aria-hidden="true"
+              />
               Actualizar
             </button>
           </div>
         </nav>
       )}
 
-      <PriceScannerModal isOpen={isScannerOpen} onClose={() => setIsScannerOpen(false)} />
+      <PriceScannerModal
+        isOpen={isScannerOpen}
+        onClose={() => setIsScannerOpen(false)}
+      />
     </header>
-  )
-}
+  );
+};
 
-export default Header
+export default Header;

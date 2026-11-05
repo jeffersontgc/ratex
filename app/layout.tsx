@@ -1,33 +1,39 @@
-import type { Metadata, Viewport } from 'next'
-import { Outfit, Work_Sans } from 'next/font/google'
-import Script from 'next/script'
-import React from 'react'
-import { ADSENSE_SCRIPT_URL, APP_DESCRIPTION, APP_NAME, APP_TAGLINE } from '../src/utils/constants'
-import SplashScreen from '../src/components/SplashScreen'
-import './globals.css'
+import type { Metadata, Viewport } from "next";
+import { Outfit, Work_Sans } from "next/font/google";
+import Script from "next/script";
+import React from "react";
+import {
+  ADSENSE_SCRIPT_URL,
+  APP_DESCRIPTION,
+  APP_NAME,
+  APP_TAGLINE,
+} from "../src/utils/constants";
+import SplashScreen from "../src/components/SplashScreen";
+import "./globals.css";
 
 const outfit = Outfit({
-  subsets: ['latin'],
-  variable: '--font-outfit',
-  weight: ['400', '500', '600', '700', '800'],
-  display: 'swap',
-})
+  subsets: ["latin"],
+  variable: "--font-outfit",
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+});
 
 const workSans = Work_Sans({
-  subsets: ['latin'],
-  variable: '--font-work-sans',
-  weight: ['400', '500', '600', '700'],
-  display: 'swap',
-})
+  subsets: ["latin"],
+  variable: "--font-work-sans",
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
 
 export const viewport: Viewport = {
-  themeColor: '#f4f3ee',
-  width: 'device-width',
+  themeColor: "#f4f3ee",
+  width: "device-width",
   initialScale: 1,
-}
+};
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://coinvert-five.vercel.app'
-const GA_MEASUREMENT_ID = 'G-HJ0TY847SG'
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://ratex-exchange.vercel.app";
+const GA_MEASUREMENT_ID = "G-HJ0TY847SG";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -36,41 +42,41 @@ export const metadata: Metadata = {
     template: `%s | ${APP_NAME}`,
   },
   description:
-    'Conversor de divisas inteligente con tasas de cambio oficiales del Banco Central Europeo. Cotizaciones precisas para más de 160 monedas y Latinoamérica sin comisiones ocultas.',
+    "Conversor de divisas inteligente con tasas de cambio oficiales del Banco Central Europeo. Cotizaciones precisas para más de 160 monedas y Latinoamérica sin comisiones ocultas.",
   keywords: [
-    'ratex',
-    'ratex app',
-    'conversor de divisas',
-    'tipo de cambio',
-    'tasas de cambio oficiales',
-    'usd a mxn',
-    'eur a usd',
-    'dolar a peso',
-    'cambio de moneda',
-    'banco central europeo',
-    'fintech',
-    'forex',
+    "ratex",
+    "ratex app",
+    "conversor de divisas",
+    "tipo de cambio",
+    "tasas de cambio oficiales",
+    "usd a mxn",
+    "eur a usd",
+    "dolar a peso",
+    "cambio de moneda",
+    "banco central europeo",
+    "fintech",
+    "forex",
   ],
-  authors: [{ name: 'Ratex' }],
-  creator: 'Ratex',
-  publisher: 'Ratex',
+  authors: [{ name: "Ratex" }],
+  creator: "Ratex",
+  publisher: "Ratex",
   alternates: {
-    canonical: '/',
+    canonical: "/",
   },
   openGraph: {
     title: `${APP_NAME} - ${APP_TAGLINE}`,
     description:
-      'Conversor de divisas oficial con datos en tiempo real del Banco Central Europeo y redes financieras globales.',
+      "Conversor de divisas oficial con datos en tiempo real del Banco Central Europeo y redes financieras globales.",
     url: siteUrl,
     siteName: APP_NAME,
-    locale: 'es_LA',
-    type: 'website',
+    locale: "es_LA",
+    type: "website",
   },
   twitter: {
-    card: 'summary_large_image',
+    card: "summary_large_image",
     title: `${APP_NAME} - ${APP_TAGLINE}`,
     description:
-      'Cotizaciones oficiales y conversión de divisas en tiempo real sin márgenes bancarios inflados.',
+      "Cotizaciones oficiales y conversión de divisas en tiempo real sin márgenes bancarios inflados.",
   },
   robots: {
     index: true,
@@ -78,60 +84,61 @@ export const metadata: Metadata = {
     googleBot: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
     },
   },
-}
+};
 
 // Structured Data: Schema.org JSON-LD
 const jsonLd = {
-  '@context': 'https://schema.org',
-  '@graph': [
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      '@type': 'WebApplication',
-      '@id': `${siteUrl}/#app`,
+      "@type": "WebApplication",
+      "@id": `${siteUrl}/#app`,
       name: APP_NAME,
       url: siteUrl,
-      applicationCategory: 'FinanceApplication',
-      operatingSystem: 'All',
-      browserRequirements: 'Requires JavaScript. Requires HTML5.',
+      applicationCategory: "FinanceApplication",
+      operatingSystem: "All",
+      browserRequirements: "Requires JavaScript. Requires HTML5.",
       description: APP_DESCRIPTION,
       offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'USD',
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "USD",
       },
       featureList: [
-        'Conversión en tiempo real de más de 160 monedas mundiales',
-        'Tasas oficiales del Banco Central Europeo (BCE)',
-        'Series de tiempo históricas reales sin datos simulados',
-        'Cálculo inverso inmediato',
+        "Conversión en tiempo real de más de 160 monedas mundiales",
+        "Tasas oficiales del Banco Central Europeo (BCE)",
+        "Series de tiempo históricas reales sin datos simulados",
+        "Cálculo inverso inmediato",
       ],
     },
     {
-      '@type': 'FinancialService',
-      '@id': `${siteUrl}/#service`,
+      "@type": "FinancialService",
+      "@id": `${siteUrl}/#service`,
       name: APP_NAME,
       url: siteUrl,
-      description: 'Plataforma de consulta y conversión de tipos de cambio de divisas de referencia.',
-      currenciesAccepted: 'USD, EUR, GBP, MXN, BRL, COP, CLP, PEN, ARS',
-      priceRange: 'Gratuito',
+      description:
+        "Plataforma de consulta y conversión de tipos de cambio de divisas de referencia.",
+      currenciesAccepted: "USD, EUR, GBP, MXN, BRL, COP, CLP, PEN, ARS",
+      priceRange: "Gratuito",
     },
     {
-      '@type': 'WebSite',
-      '@id': `${siteUrl}/#website`,
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
       url: siteUrl,
       name: APP_NAME,
       description: APP_TAGLINE,
-      inLanguage: 'es',
+      inLanguage: "es",
     },
   ],
-}
+};
 
 export interface RootLayoutProps {
-  children: React.ReactNode
+  children: React.ReactNode;
 }
 
 const RootLayout = ({ children }: RootLayoutProps): React.JSX.Element => {
@@ -145,7 +152,11 @@ const RootLayout = ({ children }: RootLayoutProps): React.JSX.Element => {
         <link rel="preconnect" href="https://api.frankfurter.dev" />
         <link rel="preconnect" href="https://flagicons.lipis.dev" />
         <link rel="preconnect" href="https://www.googletagmanager.com" />
-        <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossOrigin="anonymous" />
+        <link
+          rel="preconnect"
+          href="https://pagead2.googlesyndication.com"
+          crossOrigin="anonymous"
+        />
         <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
       </head>
       <body className="flex min-h-full flex-col font-body selection:bg-lime selection:text-forest">
@@ -154,7 +165,9 @@ const RootLayout = ({ children }: RootLayoutProps): React.JSX.Element => {
         {/* Structured Data JSON-LD (en el body, como indica la guía de JSON-LD de Next.js) */}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
         />
 
         {/* Google AdSense (verificación y Auto Ads). Con next/script se inyecta tras la
@@ -184,7 +197,7 @@ const RootLayout = ({ children }: RootLayoutProps): React.JSX.Element => {
         {children}
       </body>
     </html>
-  )
-}
+  );
+};
 
-export default RootLayout
+export default RootLayout;
