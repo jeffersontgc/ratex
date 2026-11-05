@@ -44,7 +44,7 @@ export const SPLASH_FADE_MS = 400
 // ──── Google AdSense ────
 // Único lugar con el ID de editor: lo usan el script global (layout) y cada bloque de anuncio.
 // Si cambias de cuenta, actualiza también public/ads.txt con el mismo número (sin "ca-").
-export const ADSENSE_CLIENT_ID = 'ca-pub-1601303816236361'
+export const ADSENSE_CLIENT_ID = 'ca-pub-1043527544055863'
 export const ADSENSE_SCRIPT_URL = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`
 
 // IDs de los bloques de anuncio (AdSense → Anuncios → Por bloque de anuncios → «data-ad-slot»).

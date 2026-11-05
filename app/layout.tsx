@@ -83,6 +83,9 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
+  other: {
+    'google-adsense-account': 'ca-pub-1043527544055863',
+  },
 }
 
 // Structured Data: Schema.org JSON-LD
@@ -162,7 +165,7 @@ const RootLayout = ({ children }: RootLayoutProps): React.JSX.Element => {
             de que React hidratara y provocaba un hydration mismatch. */}
         <Script
           id="google-adsense"
-          src={ADSENSE_SCRIPT_URL}
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1043527544055863"
           strategy="afterInteractive"
           crossOrigin="anonymous"
         />
